@@ -20,20 +20,55 @@
 
 ---
 
-## 2. 향후 추가 예정 산출물
+## 2. 개발 컨벤션 (`conventions/`)
 
-- `conventions/`: FE/BE 코딩 컨벤션, 폴더·패키지 구조, 공통 응답 및 예외 처리 규격
-- `api/`: REST API 명세서, WebSocket/STOMP 메시지 규격서, 공통 에러 코드 표
+| 파일 | 설명 | 비고 |
+| --- | --- | --- |
+| [project-structure.md](./conventions/project-structure.md) | BE(`main-server`)·FE(`main-client`) 폴더·패키지 구조 및 도메인 경계 규칙 | BE 확정 / FE 유진 확인 예정 |
+| [backend-convention.md](./conventions/backend-convention.md) | Java 21 · Spring Boot 4.2.0 · Maven · MyBatis 4.1.0 코딩 컨벤션 | 확정 |
+| [frontend-convention.md](./conventions/frontend-convention.md) | Vue 3 · Vite · JavaScript · Pinia · Axios 코딩 컨벤션 초안 | 유진 확인·컨펌 필요 |
+| [api-convention.md](./conventions/api-convention.md) | REST API URL·HTTP 상태코드·`ApiResponse`·페이징·JWT/쿠키·업로드·2인 도메인 계약 | 확정 |
+| [error-handling.md](./conventions/error-handling.md) | `ErrorResponse`·`ErrorCode`·`GlobalExceptionHandler`·Security 필터 예외 및 도메인별 에러 코드 표 | 확정 |
+| [coderabbit-ci-test.md](./conventions/coderabbit-ci-test.md) | CodeRabbit 세부 리뷰 기준(`.coderabbit.yaml`) · GitHub Actions CI · 핵심 불변식 테스트 범위 | BE 확정 / FE 유진 확인 예정 |
+
+---
+
+## 3. API 명세서 (`api/`)
+
+| 파일 | 설명 | 담당 |
+| --- | --- | :---: |
+| [api/README.md](./api/README.md) | 배형준 담당 P0 REST API 41개 전체 인덱스 및 도메인 경계 안내 | 배형준 |
+| [auth-user-notice.md](./api/auth-user-notice.md) | 회원·인증(`AUTH` 9) · 프로필·검색·탈퇴(`USER` 8) · 공지사항(`NOTICE` 5) | 배형준 |
+| [place-feed.md](./api/place-feed.md) | 장소 탐색·상세·요약·저장(`PLACE` 6) · 여행 피드·좋아요(`FEED` 7) · 초기 구축(`BOOT`) | 배형준 |
+| [ai-itinerary.md](./api/ai-itinerary.md) | AI 추천 일정 생성·재생성·저장·조회·삭제(`AI` 6) + 유진 `apply-ai` 연동 계약 | 배형준 |
+
+---
+
+## 4. 향후 추가 예정 산출물
+
+- `api/`: 양유진 담당 REST API 명세서(`trip-invitation`, `plan`) 및 WebSocket/STOMP 메시지 규격서(`chat-stomp`)
 - `presentation/`: 최종 발표 자료(PPT/PDF), 시연 시나리오, 최종 프로젝트 보고서
 
 ---
 
-## 3. 저장소 구조
+## 5. 저장소 구조
 
 ```text
 docs/
 ├── README.md
 ├── .gitignore
+├── api/
+│   ├── README.md
+│   ├── auth-user-notice.md
+│   ├── place-feed.md
+│   └── ai-itinerary.md
+├── conventions/
+│   ├── project-structure.md
+│   ├── backend-convention.md
+│   ├── frontend-convention.md
+│   ├── api-convention.md
+│   ├── error-handling.md
+│   └── coderabbit-ci-test.md
 └── database/
     ├── 논리적_ERD_설계서.md
     ├── schema.dbml
