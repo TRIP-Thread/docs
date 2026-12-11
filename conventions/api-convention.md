@@ -45,11 +45,11 @@ public record ApiResponse<T>(
         T data,
         OffsetDateTime timestamp
 ) {
-    public static <T> ApiResponse<T> success(T data) {
+    public static <T> ApiResponse<T> ok(T data) {
         return new ApiResponse<>(true, data, OffsetDateTime.now(ZoneId.of("Asia/Seoul")));
     }
 
-    public static ApiResponse<Void> success() {
+    public static ApiResponse<Void> ok() {
         return new ApiResponse<>(true, null, OffsetDateTime.now(ZoneId.of("Asia/Seoul")));
     }
 }
