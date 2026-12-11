@@ -50,7 +50,7 @@ reviews:
         - Controller에 비즈니스 로직이 들어가 있거나 Mapper를 직접 주입·호출하는지 점검하세요.
         - 요청 DTO는 @Valid 검증이 걸려 있는지, 인증 사용자는 @AuthenticationPrincipal AuthPrincipal로 받는지 확인하세요.
         - DB 도메인 모델(User, Post, Trip 등)을 직접 반환하지 않고 Java record 응답 DTO와 ApiResponse<T>로 감싸 반환하는지 확인하세요.
-        - 삭제·로그아웃 등 반환값이 없는 성공 응답도 200 OK + ApiResponse.success() 규격을 따르는지 확인하세요.
+        - 삭제·로그아웃 등 반환값이 없는 성공 응답도 200 OK + ApiResponse.ok() 규격을 따르는지 확인하세요.
 
     - path: "src/main/java/**/service/**/*.java"
       instructions: |

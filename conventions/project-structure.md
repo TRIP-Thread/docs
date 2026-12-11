@@ -1,7 +1,7 @@
 # TRIP Thread · 프로젝트 폴더 및 패키지 구조
 
 > **기준일**: 2026-12-11 · **상태**: BE 확정 / FE 초안 *(유진 님 확인 후 최종 확정)*  
-> **기반 기술**: Backend(`Java 21`, `Spring Boot 3.5.x`, `Maven(mvnw)`, `MyBatis`, `MySQL 8.x`, `Spring Security`, `Spring AI`) · Frontend(`Vue 3`, `Vite`, `JavaScript`, `Vue Router`, `Pinia`, `Axios`)  
+> **기반 기술**: Backend(`Java 21`, `Spring Boot 4.2.0`, `Maven(mvnw)`, `MyBatis 4.1.0`, `MySQL 8.x`, `Spring Security`, `Spring AI 2.0.2`) · Frontend(`Vue 3`, `Vite`, `JavaScript`, `Vue Router`, `Pinia`, `Axios`)  
 > **연관 문서**: [Backend 코딩 컨벤션](./backend-convention.md) · [Frontend 코딩 컨벤션](./frontend-convention.md) · [논리적 ERD 설계서](../database/논리적_ERD_설계서.md)
 
 ---
@@ -29,6 +29,8 @@
 - **빌드 도구**: Maven + **Maven Wrapper (`mvnw`, `mvnw.cmd`)** — STS `Existing Maven Projects` 임포트와 터미널·CI(`./mvnw test`) 환경의 Maven 버전을 동일하게 유지합니다.
 
 ### 2.2 전체 디렉터리 트리
+
+#### Backend (`main-server`) — Maven · Java 21 · Spring Boot 4.2.0 · MyBatis 4.1.0
 
 ```text
 main-server/

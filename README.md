@@ -25,7 +25,7 @@
 | 파일 | 설명 | 비고 |
 | --- | --- | --- |
 | [project-structure.md](./conventions/project-structure.md) | BE(`main-server`)·FE(`main-client`) 폴더·패키지 구조 및 도메인 경계 규칙 | BE 확정 / FE 유진 확인 예정 |
-| [backend-convention.md](./conventions/backend-convention.md) | Java 21 · Spring Boot 3.5 · Maven · MyBatis 코딩 컨벤션 | 확정 |
+| [backend-convention.md](./conventions/backend-convention.md) | Java 21 · Spring Boot 4.2.0 · Maven · MyBatis 4.1.0 코딩 컨벤션 | 확정 |
 | [frontend-convention.md](./conventions/frontend-convention.md) | Vue 3 · Vite · JavaScript · Pinia · Axios 코딩 컨벤션 초안 | 유진 확인·컨펌 필요 |
 | [api-convention.md](./conventions/api-convention.md) | REST API URL·HTTP 상태코드·`ApiResponse`·페이징·JWT/쿠키·업로드·2인 도메인 계약 | 확정 |
 | [error-handling.md](./conventions/error-handling.md) | `ErrorResponse`·`ErrorCode`·`GlobalExceptionHandler`·Security 필터 예외 및 도메인별 에러 코드 표 | 확정 |

@@ -530,5 +530,5 @@
 ### 3.5 공지사항 삭제
 - **Method / Path**: `DELETE /api/v1/notices/{noticeId}`
 - **권한**: **`ADMIN` 전용** · **요구사항**: `NOTICE-02`
-- **성공 응답 (`200 OK`)**: `ApiResponse.success()` (`data: null`)
+- **성공 응답 (`200 OK`)**: `ApiResponse.ok()` (`data: null`)
 - **주요 에러**: `COMMON_UNAUTHORIZED` (`401`), `COMMON_FORBIDDEN` (`403`), `NOTICE_NOT_FOUND` (`404`)

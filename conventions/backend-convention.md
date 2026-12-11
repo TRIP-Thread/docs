@@ -1,7 +1,7 @@
 # TRIP Thread · Backend 코딩 컨벤션
 
 > **기준일**: 2026-12-11 · **상태**: 확정  
-> **적용 대상**: `TRIP-Thread/main-server` (`Java 21`, `Spring Boot 3.5.x`, `Maven`, `MyBatis`, `MySQL 8.x`, `Spring Security`, `Spring AI`)  
+> **적용 대상**: `TRIP-Thread/main-server` (`Java 21`, `Spring Boot 4.2.0`, `Maven`, `MyBatis 4.1.0`, `MySQL 8.x`, `Spring Security`, `Spring AI 2.0.2`)  
 > **연관 문서**: [프로젝트 폴더 및 패키지 구조](./project-structure.md) · [비즈니스 정책서](../../plan/02-specs/TRIP_Thread_비즈니스_정책서.md) *(plan 레포)* · [논리적 ERD 설계서](../database/논리적_ERD_설계서.md)
 
 ---
@@ -78,7 +78,7 @@ public class FeedController {
     ) {
         PostDetailResponse response = feedService.createPost(principal.userId(), request);
         return ResponseEntity.status(HttpStatus.CREATED)
-                .body(ApiResponse.success(response));
+                .body(ApiResponse.ok(response));
     }
 }
 ```

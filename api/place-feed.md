@@ -292,7 +292,7 @@
 - **비즈니스 규칙**:
   - 작성자 본인 검증 후 `posts.deleted_at = NOW()` 기록.
   - 이미 채팅방에 공유된 `chat_messages`와 `chat_message_places` 스냅샷 및 로컬 이미지 파일(MVP)은 보존합니다.
-- **성공 응답 (`200 OK`)**: `ApiResponse.success()` (`data: null`)
+- **성공 응답 (`200 OK`)**: `ApiResponse.ok()` (`data: null`)
 - **주요 에러**: `COMMON_UNAUTHORIZED` (`401`), `FEED_FORBIDDEN` (`403`), `FEED_POST_NOT_FOUND` (`404`)
 
 ---

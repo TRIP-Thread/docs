@@ -204,7 +204,7 @@
 - **비즈니스 규칙**:
   - 해당 `tripId` 소속 `ai_itineraries` 행을 삭제합니다(`ai_itinerary_places`는 FK `ON DELETE CASCADE`로 자동 삭제, 이 일정을 참조하던 재생성본의 `base_itinerary_id`는 `ON DELETE SET NULL`).
   - 이미 적용된 공동 일정(`trip_plan_places`) 및 다른 저장 AI 일정에는 전혀 영향을 주지 않습니다.
-- **성공 응답 (`200 OK`)**: `ApiResponse.success()` (`data: null`)
+- **성공 응답 (`200 OK`)**: `ApiResponse.ok()` (`data: null`)
 - **주요 에러**: `COMMON_UNAUTHORIZED` (`401`), `TRIP_FORBIDDEN` (`403`), `TRIP_NOT_FOUND` (`404`), `AI_ITINERARY_NOT_FOUND` (`404`)
 
 ---
