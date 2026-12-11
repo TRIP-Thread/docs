@@ -33,19 +33,35 @@
 
 ---
 
-## 3. 향후 추가 예정 산출물
+## 3. API 명세서 (`api/`)
 
-- `api/`: REST API 명세서, WebSocket/STOMP 메시지 규격서
+| 파일 | 설명 | 담당 |
+| --- | --- | :---: |
+| [api/README.md](./api/README.md) | 배형준 담당 P0 REST API 41개 전체 인덱스 및 도메인 경계 안내 | 배형준 |
+| [auth-user-notice.md](./api/auth-user-notice.md) | 회원·인증(`AUTH` 9) · 프로필·검색·탈퇴(`USER` 8) · 공지사항(`NOTICE` 5) | 배형준 |
+| [place-feed.md](./api/place-feed.md) | 장소 탐색·상세·요약·저장(`PLACE` 6) · 여행 피드·좋아요(`FEED` 7) · 초기 구축(`BOOT`) | 배형준 |
+| [ai-itinerary.md](./api/ai-itinerary.md) | AI 추천 일정 생성·재생성·저장·조회·삭제(`AI` 6) + 유진 `apply-ai` 연동 계약 | 배형준 |
+
+---
+
+## 4. 향후 추가 예정 산출물
+
+- `api/`: 양유진 담당 REST API 명세서(`trip-invitation`, `plan`) 및 WebSocket/STOMP 메시지 규격서(`chat-stomp`)
 - `presentation/`: 최종 발표 자료(PPT/PDF), 시연 시나리오, 최종 프로젝트 보고서
 
 ---
 
-## 4. 저장소 구조
+## 5. 저장소 구조
 
 ```text
 docs/
 ├── README.md
 ├── .gitignore
+├── api/
+│   ├── README.md
+│   ├── auth-user-notice.md
+│   ├── place-feed.md
+│   └── ai-itinerary.md
 ├── conventions/
 │   ├── project-structure.md
 │   ├── backend-convention.md
