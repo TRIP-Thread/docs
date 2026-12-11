@@ -161,7 +161,7 @@ public record CursorResponse<T>(
 
 - **재발급 (`POST /api/v1/auth/reissue`)**: 쿠키의 `refreshToken` 해시를 DB에서 조회해 유효(`revoked_at IS NULL` & 미만료) & 활성 회원(`users.deleted_at IS NULL`)인지 검증한 뒤, 기존 Refresh Token에 `revoked_at`을 기록하고 새 Access + 새 Refresh Token을 발급합니다.
 - **로그아웃 (`POST /api/v1/auth/logout`)**: 현재 Refresh Token의 `revoked_at`을 기록하고 `Set-Cookie: refreshToken=; Max-Age=0; Path=/api/v1/auth; HttpOnly`로 쿠키를 즉시 만료시킵니다.
-- **회원 탈퇴 (`DELETE /api/v1/users/me`)**: 해당 회원의 모든 활성 Refresh Token을 일괄 `revoked_at` 처리하고 쿠키를 만료시킵니다.
+- **회원 탈퇴 (`POST /api/v1/users/me/withdraw`)**: 현재 비밀번호 재입력 본인 확인 후 해당 회원의 모든 활성 Refresh Token을 일괄 `revoked_at` 처리하고 쿠키를 만료시킵니다.
 
 ### 4.3 WebSocket / STOMP 인증 (채팅 연동)
 
