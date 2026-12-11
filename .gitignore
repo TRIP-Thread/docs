@@ -1,0 +1,9 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# MS Office / 한글 임시 잠금 파일
+~$*
+*.tmp
+*.bak
