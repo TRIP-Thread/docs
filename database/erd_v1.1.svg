@@ -1,0 +1,833 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2600" height="1750" viewBox="0 0 2600 1750">
+<defs>
+  <style>
+    text { font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Segoe UI", sans-serif; }
+    .mono { font-family: "Cascadia Code", "Consolas", "Malgun Gothic", monospace; }
+  </style>
+  <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="110%">
+    <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.08"/>
+  </filter>
+  <marker id="arrowSolid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+  </marker>
+  <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/>
+  </marker>
+  <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#B45309"/>
+  </marker>
+  <marker id="arrowTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0F766E"/>
+  </marker>
+  <marker id="arrowRose" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#9D174D"/>
+  </marker>
+  <marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6">
+    <circle cx="4" cy="4" r="3" fill="#475569"/>
+  </marker>
+</defs>
+
+<!-- Background -->
+<rect width="2600" height="1750" fill="#F8FAFC"/>
+<pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+  <circle cx="2" cy="2" r="0.8" fill="#E2E8F0"/>
+</pattern>
+<rect width="2600" height="1750" fill="url(#grid)"/>
+
+<!-- Title Bar -->
+<rect x="0" y="0" width="2600" height="82" fill="#0F172A"/>
+<text x="54" y="38" font-size="25" font-weight="800" fill="#FFFFFF">TRIP Thread Logical ERD v1.1</text>
+<text x="54" y="64" font-size="13.5" fill="#94A3B8">최종 기준선(2026-12-10) · MySQL 8.x · Spring Boot + MyBatis + Spring AI · 총 19개 테이블 / 7개 도메인</text>
+
+<!-- Legend -->
+<g transform="translate(1580, 21)">
+  <rect x="0" y="0" width="966" height="40" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+  <rect x="16" y="11" width="28" height="18" rx="4" fill="#FEF3C7" stroke="#F59E0B"/><text x="30" y="24" text-anchor="middle" font-size="10" font-weight="700" fill="#B45309">PK</text>
+  <text x="52" y="24" font-size="12" fill="#E2E8F0">기본키</text>
+  <rect x="108" y="11" width="28" height="18" rx="4" fill="#DBEAFE" stroke="#60A5FA"/><text x="122" y="24" text-anchor="middle" font-size="10" font-weight="700" fill="#1D4ED8">FK</text>
+  <text x="144" y="24" font-size="12" fill="#E2E8F0">외래키</text>
+  <rect x="200" y="11" width="28" height="18" rx="4" fill="#EDE9FE" stroke="#A78BFA"/><text x="214" y="24" text-anchor="middle" font-size="10" font-weight="700" fill="#6D28D9">UK</text>
+  <text x="236" y="24" font-size="12" fill="#E2E8F0">유니크 제약</text>
+  <rect x="322" y="11" width="28" height="18" rx="4" fill="#F1F5F9" stroke="#CBD5E1"/><text x="336" y="24" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">NN</text>
+  <text x="358" y="24" font-size="12" fill="#E2E8F0">NOT NULL</text>
+  <line x1="442" y1="20" x2="482" y2="20" stroke="#38BDF8" stroke-width="2.2"/>
+  <text x="490" y="24" font-size="12" fill="#E2E8F0">핵심 관계 (1:N / 1:1)</text>
+  <line x1="634" y1="20" x2="674" y2="20" stroke="#F59E0B" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="682" y="24" font-size="12" fill="#E2E8F0">Place / Post 교차 참조</text>
+  <text x="832" y="24" font-size="11.5" fill="#94A3B8">users FK는 행에 표기</text>
+</g>
+
+<rect x="36" y="113" width="506" height="1291" rx="14" fill="#F2F6FC" stroke="#C5D7EE" stroke-width="1.8"/><rect x="48" y="123" width="181.2" height="24" rx="6" fill="#2D4F7C"/><text x="60" y="139" font-size="12" font-weight="700" fill="#FFFFFF">01. 회원 · 인증 · 공지</text>
+<rect x="612" y="113" width="561" height="848" rx="14" fill="#FDF8F0" stroke="#E8D3B3" stroke-width="1.8"/><rect x="624" y="123" width="202.79999999999998" height="24" rx="6" fill="#9E6826"/><text x="636" y="139" font-size="12" font-weight="700" fill="#FFFFFF">02. 장소 · AI 요약 · 저장</text>
+<rect x="612" y="983" width="561" height="733" rx="14" fill="#FDF4F1" stroke="#ECC6BA" stroke-width="1.8"/><rect x="624" y="993" width="237.19999999999993" height="24" rx="6" fill="#B54B2E"/><text x="636" y="1009" font-size="12" font-weight="700" fill="#FFFFFF">03. 여행 피드 · 이미지 · 좋아요</text>
+<rect x="1267" y="113" width="591" height="904" rx="14" fill="#F0F9F8" stroke="#B5DEDA" stroke-width="1.8"/><rect x="1279" y="123" width="268.1999999999999" height="24" rx="6" fill="#1E6B6A"/><text x="1291" y="139" font-size="12" font-weight="700" fill="#FFFFFF">04. 여행방 · 멤버 · 초대 (필수 1:1)</text>
+<rect x="1267" y="1038" width="591" height="601" rx="14" fill="#F4F2FC" stroke="#CBC4EB" stroke-width="1.8"/><rect x="1279" y="1048" width="249.39999999999992" height="24" rx="6" fill="#564B94"/><text x="1291" y="1064" font-size="12" font-weight="700" fill="#FFFFFF">05. 실시간 채팅 · 공유 장소 스냅샷</text>
+<rect x="1947" y="113" width="601" height="329" rx="14" fill="#F0F9F4" stroke="#B7DEC8" stroke-width="1.8"/><rect x="1959" y="123" width="243.7999999999999" height="24" rx="6" fill="#226B44"/><text x="1971" y="139" font-size="12" font-weight="700" fill="#FFFFFF">06. 공동 일정 (후보지 + DAY 통합)</text>
+<rect x="1947" y="498" width="601" height="1098" rx="14" fill="#FCF2F6" stroke="#E5BDD0" stroke-width="1.8"/><rect x="1959" y="508" width="214.99999999999997" height="24" rx="6" fill="#963B5C"/><text x="1971" y="524" font-size="12" font-weight="700" fill="#FFFFFF">07. AI 여행 일정 · 호출 로그</text>
+<path d="M 54,223 L 28,223 L 28,612 L 54,612" fill="none" stroke="#2D4F7C" stroke-width="2.0" stroke-linejoin="round" marker-start="url(#dot)" marker-end="url(#arrowBlue)"/>
+<path d="M 54,235 L 16,235 L 16,1272 L 54,1272" fill="none" stroke="#2D4F7C" stroke-width="1.8" stroke-linejoin="round" marker-start="url(#dot)" marker-end="url(#arrowBlue)"/>
+<path d="M 630,223 L 594,223 L 594,583 L 630,583" fill="none" stroke="#9E6826" stroke-width="2.2" stroke-linejoin="round" marker-start="url(#dot)" marker-end="url(#arrowAmber)"/>
+<path d="M 630,231 L 574,231 L 574,887 L 630,887" fill="none" stroke="#9E6826" stroke-width="1.8" stroke-linejoin="round" marker-start="url(#dot)" marker-end="url(#arrowAmber)"/>
+<path d="M 630,239 L 554,239 L 554,1446 L 630,1446" fill="none" stroke="#B45309" stroke-width="2.0" stroke-dasharray="6,4" stroke-linejoin="round" marker-start="url(#dot)" marker-end="url(#arrowAmber)"/>
+<path d="M 1155,1093 L 1186,1093 L 1186,1417 L 1155,1417" fill="none" stroke="#B54B2E" stroke-width="2.2" stroke-linejoin="round" marker-start="url(#dot)" marker-end="url(#arrowSolid)"/>
+<path d="M 1155,1101 L 1202,1101 L 1202,1642 L 1155,1642" fill="none" stroke="#B54B2E" stroke-width="1.8" stroke-linejoin="round" marker-start="url(#dot)" marker-end="url(#arrowSolid)"/>
+<path d="M 1155,1109 L 1228,1109 L 1228,1293 L 1285,1293" fill="none" stroke="#B54B2E" stroke-width="1.9" stroke-dasharray="6,4" stroke-linejoin="round" marker-start="url(#dot)" marker-end="url(#arrowSolid)"/>
+<path d="M 1285,223 L 1256,223 L 1256,552 L 1285,552" fill="none" stroke="#1E6B6A" stroke-width="2.2" stroke-linejoin="round" marker-start="url(#dot)" marker-end="url(#arrowTeal)"/>
+<path d="M 1285,231 L 1244,231 L 1244,827 L 1285,827" fill="none" stroke="#1E6B6A" stroke-width="2.0" stroke-linejoin="round" marker-start="url(#dot)" marker-end="url(#arrowTeal)"/>
+<path d="M 1285,239 L 1232,239 L 1232,1177 L 1285,1177" fill="none" stroke="#564B94" stroke-width="2.0" stroke-linejoin="round" marker-start="url(#dot)" marker-end="url(#arrowSolid)"/>
+<path d="M 1840,1148 L 1870,1148 L 1870,1536 L 1840,1536" fill="none" stroke="#564B94" stroke-width="2.2" stroke-linejoin="round" marker-start="url(#dot)" marker-end="url(#arrowSolid)"/>
+<path d="M 1840,1140 L 1870,1140 L 1870,668 L 1840,668" fill="none" stroke="#564B94" stroke-width="1.7" stroke-dasharray="6,4" stroke-linejoin="round" marker-start="url(#dot)" marker-end="url(#arrowSolid)"/>
+<path d="M 1840,223 L 1900,223 L 1900,252 L 1965,252" fill="none" stroke="#226B44" stroke-width="2.3" stroke-linejoin="round" marker-start="url(#dot)" marker-end="url(#arrowTeal)"/>
+<path d="M 1840,233 L 1914,233 L 1914,637 L 1965,637" fill="none" stroke="#963B5C" stroke-width="2.2" stroke-linejoin="round" marker-start="url(#dot)" marker-end="url(#arrowRose)"/>
+<path d="M 1840,243 L 1928,243 L 1928,1406 L 1965,1406" fill="none" stroke="#963B5C" stroke-width="1.7" stroke-dasharray="6,4" stroke-linejoin="round" marker-start="url(#dot)" marker-end="url(#arrowRose)"/>
+<path d="M 2530,608 L 2564,608 L 2564,1052 L 2530,1052" fill="none" stroke="#963B5C" stroke-width="2.3" stroke-linejoin="round" marker-start="url(#dot)" marker-end="url(#arrowRose)"/>
+<path d="M 2530,620 L 2580,620 L 2580,695 L 2530,695" fill="none" stroke="#963B5C" stroke-width="1.7" stroke-dasharray="6,4" stroke-linejoin="round" marker-start="url(#dot)" marker-end="url(#arrowRose)"/>
+<path d="M 1155,223 L 1188,223 L 1188,100 L 1942,100 L 1942,281 L 1965,281" fill="none" stroke="#B45309" stroke-width="1.9" stroke-dasharray="6,4" stroke-linejoin="round" marker-start="url(#dot)" marker-end="url(#arrowAmber)"/>
+<path d="M 1942,281 L 1942,1081 L 1965,1081" fill="none" stroke="#B45309" stroke-width="1.7" stroke-dasharray="6,4" stroke-linejoin="round" marker-start="url(#dot)" marker-end="url(#arrowAmber)"/>
+<path d="M 1155,235 L 1198,235 L 1198,1565 L 1285,1565" fill="none" stroke="#B45309" stroke-width="1.8" stroke-dasharray="6,4" stroke-linejoin="round" marker-start="url(#dot)" marker-end="url(#arrowAmber)"/>
+<g filter="url(#cardShadow)">
+<rect x="54" y="155" width="470" height="298" rx="10" fill="#FFFFFF" stroke="#2D4F7C" stroke-width="1.6"/>
+<path d="M 64,155 H 514 Q 524,155 524,165 V 209 H 54 V 165 Q 54,155 64,155 Z" fill="#2D4F7C"/>
+<text x="68" y="179" font-size="15" font-weight="800" fill="#FFFFFF" class="mono">users</text>
+<text x="68" y="198" font-size="11" fill="#E2E8F0">회원 마스터 · 프로필(선택) · 논리 삭제</text>
+<rect x="64" y="214" width="26" height="17" rx="3.5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.9"/><text x="77.0" y="226.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B45309">PK</text>
+<text x="130" y="227" font-size="12" font-weight="700" fill="#0F172A" class="mono">id</text>
+<text x="512" y="227" text-anchor="end" font-size="11" fill="#64748B" class="mono">BIGINT</text>
+<rect x="55" y="238" width="468" height="29" fill="#F8FAFC"/>
+<line x1="55" y1="238" x2="523" y2="238" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="64" y="243" width="26" height="17" rx="3.5" fill="#EDE9FE" stroke="#A78BFA" stroke-width="0.9"/><text x="77.0" y="255.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#6D28D9">UK</text>
+<rect x="94" y="243" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="107.0" y="255.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="130" y="256" font-size="12" font-weight="500" fill="#0F172A" class="mono">email</text>
+<text x="512" y="256" text-anchor="end" font-size="11" fill="#64748B" class="mono">VARCHAR(255)</text>
+<line x1="55" y1="267" x2="523" y2="267" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="64" y="272" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="77.0" y="284.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="130" y="285" font-size="12" font-weight="500" fill="#0F172A" class="mono">password_hash</text>
+<text x="512" y="285" text-anchor="end" font-size="11" fill="#64748B" class="mono">VARCHAR(255)</text>
+<rect x="55" y="296" width="468" height="29" fill="#F8FAFC"/>
+<line x1="55" y1="296" x2="523" y2="296" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="64" y="301" width="26" height="17" rx="3.5" fill="#EDE9FE" stroke="#A78BFA" stroke-width="0.9"/><text x="77.0" y="313.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#6D28D9">UK</text>
+<rect x="94" y="301" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="107.0" y="313.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="130" y="314" font-size="12" font-weight="500" fill="#0F172A" class="mono">nickname</text>
+<text x="512" y="314" text-anchor="end" font-size="11" fill="#64748B" class="mono">VARCHAR(50)</text>
+<line x1="55" y1="325" x2="523" y2="325" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="130" y="343" font-size="12" font-weight="500" fill="#0F172A" class="mono">profile_image_url</text>
+<text x="512" y="343" text-anchor="end" font-size="10.5" font-weight="600" fill="#2D4F7C">선택</text>
+<text x="474.8" y="343" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">VARCHAR(500)</text>
+<rect x="55" y="354" width="468" height="29" fill="#F8FAFC"/>
+<line x1="55" y1="354" x2="523" y2="354" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="64" y="359" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="77.0" y="371.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="130" y="372" font-size="12" font-weight="500" fill="#0F172A" class="mono">role</text>
+<text x="512" y="372" text-anchor="end" font-size="11" fill="#64748B" class="mono">USER | ADMIN</text>
+<line x1="55" y1="383" x2="523" y2="383" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="130" y="401" font-size="12" font-weight="500" fill="#0F172A" class="mono">deleted_at</text>
+<text x="512" y="401" text-anchor="end" font-size="10.5" font-weight="600" fill="#2D4F7C">논리 탈퇴</text>
+<text x="447.2" y="401" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">DATETIME</text>
+<rect x="55" y="412" width="468" height="29" fill="#F8FAFC"/>
+<line x1="55" y1="412" x2="523" y2="412" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="64" y="417" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="77.0" y="429.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="130" y="430" font-size="12" font-weight="500" fill="#0F172A" class="mono">created_at / updated_at</text>
+<text x="512" y="430" text-anchor="end" font-size="11" fill="#64748B" class="mono">DATETIME</text>
+</g>
+<g filter="url(#cardShadow)">
+<rect x="54" y="515" width="470" height="240" rx="10" fill="#FFFFFF" stroke="#2D4F7C" stroke-width="1.6"/>
+<path d="M 64,515 H 514 Q 524,515 524,525 V 569 H 54 V 525 Q 54,515 64,515 Z" fill="#2D4F7C"/>
+<text x="68" y="539" font-size="15" font-weight="800" fill="#FFFFFF" class="mono">refresh_tokens</text>
+<text x="68" y="558" font-size="11" fill="#E2E8F0">JWT Refresh DB 저장 · 즉시 무효화</text>
+<rect x="64" y="574" width="26" height="17" rx="3.5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.9"/><text x="77.0" y="586.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B45309">PK</text>
+<text x="130" y="587" font-size="12" font-weight="700" fill="#0F172A" class="mono">id</text>
+<text x="512" y="587" text-anchor="end" font-size="11" fill="#64748B" class="mono">BIGINT</text>
+<rect x="55" y="598" width="468" height="29" fill="#F8FAFC"/>
+<line x1="55" y1="598" x2="523" y2="598" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="64" y="603" width="26" height="17" rx="3.5" fill="#DBEAFE" stroke="#60A5FA" stroke-width="0.9"/><text x="77.0" y="615.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">FK</text>
+<rect x="94" y="603" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="107.0" y="615.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="130" y="616" font-size="12" font-weight="500" fill="#0F172A" class="mono">user_id</text>
+<text x="512" y="616" text-anchor="end" font-size="10.5" font-weight="600" fill="#2D4F7C">→ users</text>
+<text x="447.0" y="616" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">BIGINT</text>
+<line x1="55" y1="627" x2="523" y2="627" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="64" y="632" width="26" height="17" rx="3.5" fill="#EDE9FE" stroke="#A78BFA" stroke-width="0.9"/><text x="77.0" y="644.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#6D28D9">UK</text>
+<rect x="94" y="632" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="107.0" y="644.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="130" y="645" font-size="12" font-weight="500" fill="#0F172A" class="mono">token_hash</text>
+<text x="512" y="645" text-anchor="end" font-size="10.5" font-weight="600" fill="#2D4F7C">SHA-256</text>
+<text x="451.2" y="645" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">CHAR(64)</text>
+<rect x="55" y="656" width="468" height="29" fill="#F8FAFC"/>
+<line x1="55" y1="656" x2="523" y2="656" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="64" y="661" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="77.0" y="673.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="130" y="674" font-size="12" font-weight="500" fill="#0F172A" class="mono">expires_at</text>
+<text x="512" y="674" text-anchor="end" font-size="11" fill="#64748B" class="mono">DATETIME</text>
+<line x1="55" y1="685" x2="523" y2="685" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="130" y="703" font-size="12" font-weight="500" fill="#0F172A" class="mono">revoked_at</text>
+<text x="512" y="703" text-anchor="end" font-size="10.5" font-weight="600" fill="#2D4F7C">무효화</text>
+<text x="464.2" y="703" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">DATETIME</text>
+<rect x="55" y="714" width="468" height="29" fill="#F8FAFC"/>
+<line x1="55" y1="714" x2="523" y2="714" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="64" y="719" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="77.0" y="731.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="130" y="732" font-size="12" font-weight="500" fill="#0F172A" class="mono">created_at</text>
+<text x="512" y="732" text-anchor="end" font-size="11" fill="#64748B" class="mono">DATETIME</text>
+</g>
+<g filter="url(#cardShadow)">
+<rect x="54" y="815" width="470" height="298" rx="10" fill="#FFFFFF" stroke="#2D4F7C" stroke-width="1.6"/>
+<path d="M 64,815 H 514 Q 524,815 524,825 V 869 H 54 V 825 Q 54,815 64,815 Z" fill="#2D4F7C"/>
+<text x="68" y="839" font-size="15" font-weight="800" fill="#FFFFFF" class="mono">email_verification_codes</text>
+<text x="68" y="858" font-size="11" fill="#E2E8F0">SMTP 회원가입 · 비밀번호 재설정 공용 인증</text>
+<rect x="64" y="874" width="26" height="17" rx="3.5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.9"/><text x="77.0" y="886.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B45309">PK</text>
+<text x="130" y="887" font-size="12" font-weight="700" fill="#0F172A" class="mono">id</text>
+<text x="512" y="887" text-anchor="end" font-size="11" fill="#64748B" class="mono">BIGINT</text>
+<rect x="55" y="898" width="468" height="29" fill="#F8FAFC"/>
+<line x1="55" y1="898" x2="523" y2="898" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="64" y="903" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="77.0" y="915.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="130" y="916" font-size="12" font-weight="500" fill="#0F172A" class="mono">email</text>
+<text x="512" y="916" text-anchor="end" font-size="10.5" font-weight="600" fill="#2D4F7C">조회 키</text>
+<text x="457.8" y="916" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">VARCHAR(255)</text>
+<line x1="55" y1="927" x2="523" y2="927" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="64" y="932" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="77.0" y="944.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="130" y="945" font-size="12" font-weight="500" fill="#0F172A" class="mono">code_hash</text>
+<text x="512" y="945" text-anchor="end" font-size="10.5" font-weight="600" fill="#2D4F7C">해시</text>
+<text x="474.8" y="945" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">CHAR(64)</text>
+<rect x="55" y="956" width="468" height="29" fill="#F8FAFC"/>
+<line x1="55" y1="956" x2="523" y2="956" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="64" y="961" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="77.0" y="973.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="130" y="974" font-size="12" font-weight="500" fill="#0F172A" class="mono">purpose</text>
+<text x="512" y="974" text-anchor="end" font-size="10.5" font-weight="600" fill="#2D4F7C">목적 구분</text>
+<text x="447.2" y="974" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">SIGNUP|RESET</text>
+<line x1="55" y1="985" x2="523" y2="985" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="64" y="990" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="77.0" y="1002.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="130" y="1003" font-size="12" font-weight="500" fill="#0F172A" class="mono">expires_at</text>
+<text x="512" y="1003" text-anchor="end" font-size="10.5" font-weight="600" fill="#2D4F7C">만료 시각</text>
+<text x="447.2" y="1003" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">DATETIME</text>
+<rect x="55" y="1014" width="468" height="29" fill="#F8FAFC"/>
+<line x1="55" y1="1014" x2="523" y2="1014" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="130" y="1032" font-size="12" font-weight="500" fill="#0F172A" class="mono">verified_at</text>
+<text x="512" y="1032" text-anchor="end" font-size="10.5" font-weight="600" fill="#2D4F7C">인증 완료</text>
+<text x="447.2" y="1032" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">DATETIME</text>
+<line x1="55" y1="1043" x2="523" y2="1043" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="130" y="1061" font-size="12" font-weight="500" fill="#0F172A" class="mono">used_at</text>
+<text x="512" y="1061" text-anchor="end" font-size="10.5" font-weight="600" fill="#2D4F7C">1회 사용</text>
+<text x="451.4" y="1061" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">DATETIME</text>
+<rect x="55" y="1072" width="468" height="29" fill="#F8FAFC"/>
+<line x1="55" y1="1072" x2="523" y2="1072" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="64" y="1077" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="77.0" y="1089.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="130" y="1090" font-size="12" font-weight="500" fill="#0F172A" class="mono">created_at</text>
+<text x="512" y="1090" text-anchor="end" font-size="11" fill="#64748B" class="mono">DATETIME</text>
+</g>
+<g filter="url(#cardShadow)">
+<rect x="54" y="1175" width="470" height="211" rx="10" fill="#FFFFFF" stroke="#2D4F7C" stroke-width="1.6"/>
+<path d="M 64,1175 H 514 Q 524,1175 524,1185 V 1229 H 54 V 1185 Q 54,1175 64,1175 Z" fill="#2D4F7C"/>
+<text x="68" y="1199" font-size="15" font-weight="800" fill="#FFFFFF" class="mono">notices</text>
+<text x="68" y="1218" font-size="11" fill="#E2E8F0">공지사항 · ADMIN 전용 쓰기</text>
+<rect x="64" y="1234" width="26" height="17" rx="3.5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.9"/><text x="77.0" y="1246.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B45309">PK</text>
+<text x="130" y="1247" font-size="12" font-weight="700" fill="#0F172A" class="mono">id</text>
+<text x="512" y="1247" text-anchor="end" font-size="11" fill="#64748B" class="mono">BIGINT</text>
+<rect x="55" y="1258" width="468" height="29" fill="#F8FAFC"/>
+<line x1="55" y1="1258" x2="523" y2="1258" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="64" y="1263" width="26" height="17" rx="3.5" fill="#DBEAFE" stroke="#60A5FA" stroke-width="0.9"/><text x="77.0" y="1275.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">FK</text>
+<rect x="94" y="1263" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="107.0" y="1275.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="130" y="1276" font-size="12" font-weight="500" fill="#0F172A" class="mono">author_id</text>
+<text x="512" y="1276" text-anchor="end" font-size="10.5" font-weight="600" fill="#2D4F7C">→ users</text>
+<text x="447.0" y="1276" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">BIGINT</text>
+<line x1="55" y1="1287" x2="523" y2="1287" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="64" y="1292" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="77.0" y="1304.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="130" y="1305" font-size="12" font-weight="500" fill="#0F172A" class="mono">title</text>
+<text x="512" y="1305" text-anchor="end" font-size="11" fill="#64748B" class="mono">VARCHAR(200)</text>
+<rect x="55" y="1316" width="468" height="29" fill="#F8FAFC"/>
+<line x1="55" y1="1316" x2="523" y2="1316" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="64" y="1321" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="77.0" y="1333.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="130" y="1334" font-size="12" font-weight="500" fill="#0F172A" class="mono">content</text>
+<text x="512" y="1334" text-anchor="end" font-size="11" fill="#64748B" class="mono">TEXT</text>
+<line x1="55" y1="1345" x2="523" y2="1345" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="64" y="1350" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="77.0" y="1362.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="130" y="1363" font-size="12" font-weight="500" fill="#0F172A" class="mono">created_at / updated_at</text>
+<text x="512" y="1363" text-anchor="end" font-size="11" fill="#64748B" class="mono">DATETIME</text>
+</g>
+<g filter="url(#cardShadow)">
+<rect x="630" y="155" width="525" height="327" rx="10" fill="#FFFFFF" stroke="#9E6826" stroke-width="1.6"/>
+<path d="M 640,155 H 1145 Q 1155,155 1155,165 V 209 H 630 V 165 Q 630,155 640,155 Z" fill="#9E6826"/>
+<text x="644" y="179" font-size="15" font-weight="800" fill="#FFFFFF" class="mono">places</text>
+<text x="644" y="198" font-size="11" fill="#E2E8F0">TourAPI 정제 장소 마스터 · 단일 Place ID</text>
+<rect x="640" y="214" width="26" height="17" rx="3.5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.9"/><text x="653.0" y="226.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B45309">PK</text>
+<text x="706" y="227" font-size="12" font-weight="700" fill="#0F172A" class="mono">id</text>
+<text x="1143" y="227" text-anchor="end" font-size="11" fill="#64748B" class="mono">BIGINT</text>
+<rect x="631" y="238" width="523" height="29" fill="#F8FAFC"/>
+<line x1="631" y1="238" x2="1154" y2="238" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="640" y="243" width="26" height="17" rx="3.5" fill="#EDE9FE" stroke="#A78BFA" stroke-width="0.9"/><text x="653.0" y="255.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#6D28D9">UK</text>
+<rect x="670" y="243" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="683.0" y="255.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="706" y="256" font-size="12" font-weight="500" fill="#0F172A" class="mono">external_provider</text>
+<text x="1143" y="256" text-anchor="end" font-size="10.5" font-weight="600" fill="#9E6826">TOUR_API</text>
+<text x="1075.8" y="256" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">VARCHAR(30)</text>
+<line x1="631" y1="267" x2="1154" y2="267" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="640" y="272" width="26" height="17" rx="3.5" fill="#EDE9FE" stroke="#A78BFA" stroke-width="0.9"/><text x="653.0" y="284.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#6D28D9">UK</text>
+<rect x="670" y="272" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="683.0" y="284.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="706" y="285" font-size="12" font-weight="500" fill="#0F172A" class="mono">external_id</text>
+<text x="1143" y="285" text-anchor="end" font-size="10.5" font-weight="600" fill="#9E6826">contentId</text>
+<text x="1069.4" y="285" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">VARCHAR(100)</text>
+<rect x="631" y="296" width="523" height="29" fill="#F8FAFC"/>
+<line x1="631" y1="296" x2="1154" y2="296" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="640" y="301" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="653.0" y="313.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="706" y="314" font-size="12" font-weight="500" fill="#0F172A" class="mono">name</text>
+<text x="1143" y="314" text-anchor="end" font-size="11" fill="#64748B" class="mono">VARCHAR(200)</text>
+<line x1="631" y1="325" x2="1154" y2="325" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="640" y="330" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="653.0" y="342.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="706" y="343" font-size="12" font-weight="500" fill="#0F172A" class="mono">region / category</text>
+<text x="1143" y="343" text-anchor="end" font-size="11" fill="#64748B" class="mono">VARCHAR(100)</text>
+<rect x="631" y="354" width="523" height="29" fill="#F8FAFC"/>
+<line x1="631" y1="354" x2="1154" y2="354" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="640" y="359" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="653.0" y="371.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="706" y="372" font-size="12" font-weight="500" fill="#0F172A" class="mono">address</text>
+<text x="1143" y="372" text-anchor="end" font-size="11" fill="#64748B" class="mono">VARCHAR(500)</text>
+<line x1="631" y1="383" x2="1154" y2="383" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="640" y="388" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="653.0" y="400.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="706" y="401" font-size="12" font-weight="500" fill="#0F172A" class="mono">latitude / longitude</text>
+<text x="1143" y="401" text-anchor="end" font-size="10.5" font-weight="600" fill="#9E6826">카카오맵</text>
+<text x="1084.6" y="401" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">DEC(10,7)</text>
+<rect x="631" y="412" width="523" height="29" fill="#F8FAFC"/>
+<line x1="631" y1="412" x2="1154" y2="412" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="640" y="417" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="653.0" y="429.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="706" y="430" font-size="12" font-weight="500" fill="#0F172A" class="mono">thumbnail_url</text>
+<text x="1143" y="430" text-anchor="end" font-size="10.5" font-weight="600" fill="#9E6826">필수</text>
+<text x="1105.8" y="430" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">VARCHAR(1000)</text>
+<line x1="631" y1="441" x2="1154" y2="441" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="706" y="459" font-size="12" font-weight="500" fill="#0F172A" class="mono">description</text>
+<text x="1143" y="459" text-anchor="end" font-size="11" fill="#64748B" class="mono">TEXT</text>
+</g>
+<g filter="url(#cardShadow)">
+<rect x="630" y="515" width="525" height="240" rx="10" fill="#FFFFFF" stroke="#9E6826" stroke-width="1.6"/>
+<path d="M 640,515 H 1145 Q 1155,515 1155,525 V 569 H 630 V 525 Q 630,515 640,515 Z" fill="#9E6826"/>
+<text x="644" y="539" font-size="15" font-weight="800" fill="#FFFFFF" class="mono">place_ai_summaries</text>
+<text x="644" y="558" font-size="11" fill="#E2E8F0">1:1 AI 장소 요약 · P0 선생성 / P1 후기</text>
+<rect x="640" y="574" width="26" height="17" rx="3.5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.9"/><text x="653.0" y="586.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B45309">PK</text>
+<rect x="670" y="574" width="26" height="17" rx="3.5" fill="#DBEAFE" stroke="#60A5FA" stroke-width="0.9"/><text x="683.0" y="586.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">FK</text>
+<text x="706" y="587" font-size="12" font-weight="700" fill="#0F172A" class="mono">place_id</text>
+<text x="1143" y="587" text-anchor="end" font-size="10.5" font-weight="600" fill="#9E6826">1:1 → places</text>
+<text x="1046.0" y="587" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">BIGINT</text>
+<rect x="631" y="598" width="523" height="29" fill="#F8FAFC"/>
+<line x1="631" y1="598" x2="1154" y2="598" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="640" y="603" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="653.0" y="615.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="706" y="616" font-size="12" font-weight="500" fill="#0F172A" class="mono">summary_text</text>
+<text x="1143" y="616" text-anchor="end" font-size="11" fill="#64748B" class="mono">TEXT</text>
+<line x1="631" y1="627" x2="1154" y2="627" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="640" y="632" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="653.0" y="644.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="706" y="645" font-size="12" font-weight="500" fill="#0F172A" class="mono">summary_type</text>
+<text x="1143" y="645" text-anchor="end" font-size="10.5" font-weight="600" fill="#9E6826">P0 / P1</text>
+<text x="1082.2" y="645" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">INIT | REV</text>
+<rect x="631" y="656" width="523" height="29" fill="#F8FAFC"/>
+<line x1="631" y1="656" x2="1154" y2="656" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="640" y="661" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="653.0" y="673.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="706" y="674" font-size="12" font-weight="500" fill="#0F172A" class="mono">source_post_count</text>
+<text x="1143" y="674" text-anchor="end" font-size="11" fill="#64748B" class="mono">INT</text>
+<line x1="631" y1="685" x2="1154" y2="685" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="706" y="703" font-size="12" font-weight="500" fill="#0F172A" class="mono">model_name</text>
+<text x="1143" y="703" text-anchor="end" font-size="11" fill="#64748B" class="mono">VARCHAR(100)</text>
+<rect x="631" y="714" width="523" height="29" fill="#F8FAFC"/>
+<line x1="631" y1="714" x2="1154" y2="714" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="640" y="719" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="653.0" y="731.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="706" y="732" font-size="12" font-weight="500" fill="#0F172A" class="mono">generated_at / updated_at</text>
+<text x="1143" y="732" text-anchor="end" font-size="11" fill="#64748B" class="mono">DATETIME</text>
+</g>
+<g filter="url(#cardShadow)">
+<rect x="630" y="790" width="525" height="153" rx="10" fill="#FFFFFF" stroke="#9E6826" stroke-width="1.6"/>
+<path d="M 640,790 H 1145 Q 1155,790 1155,800 V 844 H 630 V 800 Q 630,790 640,790 Z" fill="#9E6826"/>
+<text x="644" y="814" font-size="15" font-weight="800" fill="#FFFFFF" class="mono">place_bookmarks</text>
+<text x="644" y="833" font-size="11" fill="#E2E8F0">개인 장소 저장 (P0)</text>
+<rect x="640" y="849" width="26" height="17" rx="3.5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.9"/><text x="653.0" y="861.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B45309">PK</text>
+<rect x="670" y="849" width="26" height="17" rx="3.5" fill="#DBEAFE" stroke="#60A5FA" stroke-width="0.9"/><text x="683.0" y="861.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">FK</text>
+<text x="706" y="862" font-size="12" font-weight="700" fill="#0F172A" class="mono">user_id</text>
+<text x="1143" y="862" text-anchor="end" font-size="10.5" font-weight="600" fill="#9E6826">→ users</text>
+<text x="1078.0" y="862" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">BIGINT</text>
+<rect x="631" y="873" width="523" height="29" fill="#F8FAFC"/>
+<line x1="631" y1="873" x2="1154" y2="873" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="640" y="878" width="26" height="17" rx="3.5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.9"/><text x="653.0" y="890.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B45309">PK</text>
+<rect x="670" y="878" width="26" height="17" rx="3.5" fill="#DBEAFE" stroke="#60A5FA" stroke-width="0.9"/><text x="683.0" y="890.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">FK</text>
+<text x="706" y="891" font-size="12" font-weight="700" fill="#0F172A" class="mono">place_id</text>
+<text x="1143" y="891" text-anchor="end" font-size="10.5" font-weight="600" fill="#9E6826">→ places</text>
+<text x="1071.6" y="891" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">BIGINT</text>
+<line x1="631" y1="902" x2="1154" y2="902" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="640" y="907" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="653.0" y="919.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="706" y="920" font-size="12" font-weight="500" fill="#0F172A" class="mono">created_at</text>
+<text x="1143" y="920" text-anchor="end" font-size="11" fill="#64748B" class="mono">DATETIME</text>
+</g>
+<g filter="url(#cardShadow)">
+<rect x="630" y="1025" width="525" height="269" rx="10" fill="#FFFFFF" stroke="#B54B2E" stroke-width="1.6"/>
+<path d="M 640,1025 H 1145 Q 1155,1025 1155,1035 V 1079 H 630 V 1035 Q 630,1025 640,1025 Z" fill="#B54B2E"/>
+<text x="644" y="1049" font-size="15" font-weight="800" fill="#FFFFFF" class="mono">posts</text>
+<text x="644" y="1068" font-size="11" fill="#E2E8F0">여행 피드 · AI 배지 · 본문만 수정 · 논리 삭제</text>
+<rect x="640" y="1084" width="26" height="17" rx="3.5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.9"/><text x="653.0" y="1096.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B45309">PK</text>
+<text x="706" y="1097" font-size="12" font-weight="700" fill="#0F172A" class="mono">id</text>
+<text x="1143" y="1097" text-anchor="end" font-size="11" fill="#64748B" class="mono">BIGINT</text>
+<rect x="631" y="1108" width="523" height="29" fill="#F8FAFC"/>
+<line x1="631" y1="1108" x2="1154" y2="1108" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="640" y="1113" width="26" height="17" rx="3.5" fill="#DBEAFE" stroke="#60A5FA" stroke-width="0.9"/><text x="653.0" y="1125.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">FK</text>
+<text x="706" y="1126" font-size="12" font-weight="500" fill="#0F172A" class="mono">author_id</text>
+<text x="1143" y="1126" text-anchor="end" font-size="10.5" font-weight="600" fill="#B54B2E">→ users (AI=NULL)</text>
+<text x="1014.0" y="1126" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">BIGINT</text>
+<line x1="631" y1="1137" x2="1154" y2="1137" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="640" y="1142" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="653.0" y="1154.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="706" y="1155" font-size="12" font-weight="500" fill="#0F172A" class="mono">content</text>
+<text x="1143" y="1155" text-anchor="end" font-size="10.5" font-weight="600" fill="#B54B2E">본문만 수정</text>
+<text x="1067.6" y="1155" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">VARCHAR(1000)</text>
+<rect x="631" y="1166" width="523" height="29" fill="#F8FAFC"/>
+<line x1="631" y1="1166" x2="1154" y2="1166" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="640" y="1171" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="653.0" y="1183.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="706" y="1184" font-size="12" font-weight="500" fill="#0F172A" class="mono">is_ai_generated</text>
+<text x="1143" y="1184" text-anchor="end" font-size="10.5" font-weight="600" fill="#B54B2E">AI 배지</text>
+<text x="1086.6" y="1184" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">BOOLEAN</text>
+<line x1="631" y1="1195" x2="1154" y2="1195" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="640" y="1200" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="653.0" y="1212.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="706" y="1213" font-size="12" font-weight="500" fill="#0F172A" class="mono">place_mode</text>
+<text x="1143" y="1213" text-anchor="end" font-size="11" fill="#64748B" class="mono">SINGLE | MULTI</text>
+<rect x="631" y="1224" width="523" height="29" fill="#F8FAFC"/>
+<line x1="631" y1="1224" x2="1154" y2="1224" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="706" y="1242" font-size="12" font-weight="500" fill="#0F172A" class="mono">deleted_at</text>
+<text x="1143" y="1242" text-anchor="end" font-size="10.5" font-weight="600" fill="#B54B2E">논리 삭제</text>
+<text x="1078.2" y="1242" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">DATETIME</text>
+<line x1="631" y1="1253" x2="1154" y2="1253" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="640" y="1258" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="653.0" y="1270.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="706" y="1271" font-size="12" font-weight="500" fill="#0F172A" class="mono">created_at / updated_at</text>
+<text x="1143" y="1271" text-anchor="end" font-size="11" fill="#64748B" class="mono">DATETIME</text>
+</g>
+<g filter="url(#cardShadow)">
+<rect x="630" y="1320" width="525" height="211" rx="10" fill="#FFFFFF" stroke="#B54B2E" stroke-width="1.6"/>
+<path d="M 640,1320 H 1145 Q 1155,1320 1155,1330 V 1374 H 630 V 1330 Q 630,1320 640,1320 Z" fill="#B54B2E"/>
+<text x="644" y="1344" font-size="15" font-weight="800" fill="#FFFFFF" class="mono">post_images</text>
+<text x="644" y="1363" font-size="11" fill="#E2E8F0">이미지 1~5장 · 모든 이미지 장소 필수 (SSOT)</text>
+<rect x="640" y="1379" width="26" height="17" rx="3.5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.9"/><text x="653.0" y="1391.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B45309">PK</text>
+<text x="706" y="1392" font-size="12" font-weight="700" fill="#0F172A" class="mono">id</text>
+<text x="1143" y="1392" text-anchor="end" font-size="11" fill="#64748B" class="mono">BIGINT</text>
+<rect x="631" y="1403" width="523" height="29" fill="#F8FAFC"/>
+<line x1="631" y1="1403" x2="1154" y2="1403" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="640" y="1408" width="26" height="17" rx="3.5" fill="#DBEAFE" stroke="#60A5FA" stroke-width="0.9"/><text x="653.0" y="1420.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">FK</text>
+<rect x="670" y="1408" width="26" height="17" rx="3.5" fill="#EDE9FE" stroke="#A78BFA" stroke-width="0.9"/><text x="683.0" y="1420.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#6D28D9">UK</text>
+<text x="706" y="1421" font-size="12" font-weight="500" fill="#0F172A" class="mono">post_id</text>
+<text x="1143" y="1421" text-anchor="end" font-size="10.5" font-weight="600" fill="#B54B2E">→ posts</text>
+<text x="1078.0" y="1421" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">BIGINT</text>
+<line x1="631" y1="1432" x2="1154" y2="1432" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="640" y="1437" width="26" height="17" rx="3.5" fill="#DBEAFE" stroke="#60A5FA" stroke-width="0.9"/><text x="653.0" y="1449.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">FK</text>
+<rect x="670" y="1437" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="683.0" y="1449.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="706" y="1450" font-size="12" font-weight="500" fill="#0F172A" class="mono">place_id</text>
+<text x="1143" y="1450" text-anchor="end" font-size="10.5" font-weight="600" fill="#B54B2E">→ places (필수)</text>
+<text x="1031.2" y="1450" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">BIGINT</text>
+<rect x="631" y="1461" width="523" height="29" fill="#F8FAFC"/>
+<line x1="631" y1="1461" x2="1154" y2="1461" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="640" y="1466" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="653.0" y="1478.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="706" y="1479" font-size="12" font-weight="500" fill="#0F172A" class="mono">image_url</text>
+<text x="1143" y="1479" text-anchor="end" font-size="10.5" font-weight="600" fill="#B54B2E">로컬 5MB</text>
+<text x="1080.2" y="1479" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">VARCHAR(1000)</text>
+<line x1="631" y1="1490" x2="1154" y2="1490" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="640" y="1495" width="26" height="17" rx="3.5" fill="#EDE9FE" stroke="#A78BFA" stroke-width="0.9"/><text x="653.0" y="1507.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#6D28D9">UK</text>
+<rect x="670" y="1495" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="683.0" y="1507.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="706" y="1508" font-size="12" font-weight="500" fill="#0F172A" class="mono">sort_order</text>
+<text x="1143" y="1508" text-anchor="end" font-size="10.5" font-weight="600" fill="#B54B2E">1~5</text>
+<text x="1107.8" y="1508" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">TINYINT</text>
+</g>
+<g filter="url(#cardShadow)">
+<rect x="630" y="1545" width="525" height="153" rx="10" fill="#FFFFFF" stroke="#B54B2E" stroke-width="1.6"/>
+<path d="M 640,1545 H 1145 Q 1155,1545 1155,1555 V 1599 H 630 V 1555 Q 630,1545 640,1545 Z" fill="#B54B2E"/>
+<text x="644" y="1569" font-size="15" font-weight="800" fill="#FFFFFF" class="mono">post_likes</text>
+<text x="644" y="1588" font-size="11" fill="#E2E8F0">게시물 좋아요 (P0)</text>
+<rect x="640" y="1604" width="26" height="17" rx="3.5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.9"/><text x="653.0" y="1616.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B45309">PK</text>
+<rect x="670" y="1604" width="26" height="17" rx="3.5" fill="#DBEAFE" stroke="#60A5FA" stroke-width="0.9"/><text x="683.0" y="1616.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">FK</text>
+<text x="706" y="1617" font-size="12" font-weight="700" fill="#0F172A" class="mono">user_id</text>
+<text x="1143" y="1617" text-anchor="end" font-size="10.5" font-weight="600" fill="#B54B2E">→ users</text>
+<text x="1078.0" y="1617" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">BIGINT</text>
+<rect x="631" y="1628" width="523" height="29" fill="#F8FAFC"/>
+<line x1="631" y1="1628" x2="1154" y2="1628" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="640" y="1633" width="26" height="17" rx="3.5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.9"/><text x="653.0" y="1645.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B45309">PK</text>
+<rect x="670" y="1633" width="26" height="17" rx="3.5" fill="#DBEAFE" stroke="#60A5FA" stroke-width="0.9"/><text x="683.0" y="1645.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">FK</text>
+<text x="706" y="1646" font-size="12" font-weight="700" fill="#0F172A" class="mono">post_id</text>
+<text x="1143" y="1646" text-anchor="end" font-size="10.5" font-weight="600" fill="#B54B2E">→ posts</text>
+<text x="1078.0" y="1646" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">BIGINT</text>
+<line x1="631" y1="1657" x2="1154" y2="1657" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="640" y="1662" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="653.0" y="1674.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="706" y="1675" font-size="12" font-weight="500" fill="#0F172A" class="mono">created_at</text>
+<text x="1143" y="1675" text-anchor="end" font-size="11" fill="#64748B" class="mono">DATETIME</text>
+</g>
+<g filter="url(#cardShadow)">
+<rect x="1285" y="155" width="555" height="269" rx="10" fill="#FFFFFF" stroke="#1E6B6A" stroke-width="1.6"/>
+<path d="M 1295,155 H 1830 Q 1840,155 1840,165 V 209 H 1285 V 165 Q 1285,155 1295,155 Z" fill="#1E6B6A"/>
+<text x="1299" y="179" font-size="15" font-weight="800" fill="#FFFFFF" class="mono">trips</text>
+<text x="1299" y="198" font-size="11" fill="#E2E8F0">여행방=채팅방=공동일정 필수 1:1 루트</text>
+<rect x="1295" y="214" width="26" height="17" rx="3.5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.9"/><text x="1308.0" y="226.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B45309">PK</text>
+<text x="1361" y="227" font-size="12" font-weight="700" fill="#0F172A" class="mono">id</text>
+<text x="1828" y="227" text-anchor="end" font-size="11" fill="#64748B" class="mono">BIGINT</text>
+<rect x="1286" y="238" width="553" height="29" fill="#F8FAFC"/>
+<line x1="1286" y1="238" x2="1839" y2="238" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="1295" y="243" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="1308.0" y="255.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="1361" y="256" font-size="12" font-weight="500" fill="#0F172A" class="mono">title</text>
+<text x="1828" y="256" text-anchor="end" font-size="11" fill="#64748B" class="mono">VARCHAR(100)</text>
+<line x1="1286" y1="267" x2="1839" y2="267" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="1295" y="272" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="1308.0" y="284.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="1361" y="285" font-size="12" font-weight="500" fill="#0F172A" class="mono">start_date / end_date</text>
+<text x="1828" y="285" text-anchor="end" font-size="10.5" font-weight="600" fill="#1E6B6A">start &lt;= end</text>
+<text x="1735.2" y="285" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">DATE</text>
+<rect x="1286" y="296" width="553" height="29" fill="#F8FAFC"/>
+<line x1="1286" y1="296" x2="1839" y2="296" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="1295" y="301" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="1308.0" y="313.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="1361" y="314" font-size="12" font-weight="500" fill="#0F172A" class="mono">planning_version</text>
+<text x="1828" y="314" text-anchor="end" font-size="10.5" font-weight="600" fill="#1E6B6A">낙관적 락 409</text>
+<text x="1737.6" y="314" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">BIGINT</text>
+<line x1="1286" y1="325" x2="1839" y2="325" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="1295" y="330" width="26" height="17" rx="3.5" fill="#DBEAFE" stroke="#60A5FA" stroke-width="0.9"/><text x="1308.0" y="342.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">FK</text>
+<rect x="1325" y="330" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="1338.0" y="342.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="1361" y="343" font-size="12" font-weight="500" fill="#0F172A" class="mono">created_by_user_id</text>
+<text x="1828" y="343" text-anchor="end" font-size="10.5" font-weight="600" fill="#1E6B6A">→ users</text>
+<text x="1763.0" y="343" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">BIGINT</text>
+<rect x="1286" y="354" width="553" height="29" fill="#F8FAFC"/>
+<line x1="1286" y1="354" x2="1839" y2="354" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="1361" y="372" font-size="12" font-weight="500" fill="#0F172A" class="mono">deleted_at</text>
+<text x="1828" y="372" text-anchor="end" font-size="10.5" font-weight="600" fill="#1E6B6A">마지막 이탈 삭제</text>
+<text x="1725.0" y="372" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">DATETIME</text>
+<line x1="1286" y1="383" x2="1839" y2="383" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="1295" y="388" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="1308.0" y="400.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="1361" y="401" font-size="12" font-weight="500" fill="#0F172A" class="mono">created_at / updated_at</text>
+<text x="1828" y="401" text-anchor="end" font-size="11" fill="#64748B" class="mono">DATETIME</text>
+</g>
+<g filter="url(#cardShadow)">
+<rect x="1285" y="455" width="555" height="240" rx="10" fill="#FFFFFF" stroke="#1E6B6A" stroke-width="1.6"/>
+<path d="M 1295,455 H 1830 Q 1840,455 1840,465 V 509 H 1285 V 465 Q 1285,455 1295,455 Z" fill="#1E6B6A"/>
+<text x="1299" y="479" font-size="15" font-weight="800" fill="#FFFFFF" class="mono">trip_members</text>
+<text x="1299" y="498" font-size="11" fill="#E2E8F0">참여 멤버 · 전원 동일 권한 · 읽음 커서</text>
+<rect x="1295" y="514" width="26" height="17" rx="3.5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.9"/><text x="1308.0" y="526.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B45309">PK</text>
+<text x="1361" y="527" font-size="12" font-weight="700" fill="#0F172A" class="mono">id</text>
+<text x="1828" y="527" text-anchor="end" font-size="11" fill="#64748B" class="mono">BIGINT</text>
+<rect x="1286" y="538" width="553" height="29" fill="#F8FAFC"/>
+<line x1="1286" y1="538" x2="1839" y2="538" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="1295" y="543" width="26" height="17" rx="3.5" fill="#DBEAFE" stroke="#60A5FA" stroke-width="0.9"/><text x="1308.0" y="555.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">FK</text>
+<rect x="1325" y="543" width="26" height="17" rx="3.5" fill="#EDE9FE" stroke="#A78BFA" stroke-width="0.9"/><text x="1338.0" y="555.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#6D28D9">UK</text>
+<text x="1361" y="556" font-size="12" font-weight="500" fill="#0F172A" class="mono">trip_id</text>
+<text x="1828" y="556" text-anchor="end" font-size="10.5" font-weight="600" fill="#1E6B6A">→ trips</text>
+<text x="1763.0" y="556" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">BIGINT</text>
+<line x1="1286" y1="567" x2="1839" y2="567" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="1295" y="572" width="26" height="17" rx="3.5" fill="#DBEAFE" stroke="#60A5FA" stroke-width="0.9"/><text x="1308.0" y="584.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">FK</text>
+<rect x="1325" y="572" width="26" height="17" rx="3.5" fill="#EDE9FE" stroke="#A78BFA" stroke-width="0.9"/><text x="1338.0" y="584.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#6D28D9">UK</text>
+<text x="1361" y="585" font-size="12" font-weight="500" fill="#0F172A" class="mono">user_id</text>
+<text x="1828" y="585" text-anchor="end" font-size="10.5" font-weight="600" fill="#1E6B6A">→ users</text>
+<text x="1763.0" y="585" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">BIGINT</text>
+<rect x="1286" y="596" width="553" height="29" fill="#F8FAFC"/>
+<line x1="1286" y1="596" x2="1839" y2="596" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="1295" y="601" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="1308.0" y="613.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="1361" y="614" font-size="12" font-weight="500" fill="#0F172A" class="mono">joined_at</text>
+<text x="1828" y="614" text-anchor="end" font-size="10.5" font-weight="600" fill="#1E6B6A">채팅 조회 하한</text>
+<text x="1735.6" y="614" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">DATETIME</text>
+<line x1="1286" y1="625" x2="1839" y2="625" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="1361" y="643" font-size="12" font-weight="500" fill="#0F172A" class="mono">left_at</text>
+<text x="1828" y="643" text-anchor="end" font-size="10.5" font-weight="600" fill="#1E6B6A">NULL=활성</text>
+<text x="1758.8" y="643" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">DATETIME</text>
+<rect x="1286" y="654" width="553" height="29" fill="#F8FAFC"/>
+<line x1="1286" y1="654" x2="1839" y2="654" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="1295" y="659" width="26" height="17" rx="3.5" fill="#DBEAFE" stroke="#60A5FA" stroke-width="0.9"/><text x="1308.0" y="671.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">FK</text>
+<text x="1361" y="672" font-size="12" font-weight="500" fill="#0F172A" class="mono">last_read_message_id</text>
+<text x="1828" y="672" text-anchor="end" font-size="10.5" font-weight="600" fill="#1E6B6A">→ chat_messages</text>
+<text x="1711.8" y="672" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">BIGINT</text>
+</g>
+<g filter="url(#cardShadow)">
+<rect x="1285" y="730" width="555" height="269" rx="10" fill="#FFFFFF" stroke="#1E6B6A" stroke-width="1.6"/>
+<path d="M 1295,730 H 1830 Q 1840,730 1840,740 V 784 H 1285 V 740 Q 1285,730 1295,730 Z" fill="#1E6B6A"/>
+<text x="1299" y="754" font-size="15" font-weight="800" fill="#FFFFFF" class="mono">trip_invitations</text>
+<text x="1299" y="773" font-size="11" fill="#E2E8F0">수락형 초대 · 재초대 허용 + 중복 대기 차단</text>
+<rect x="1295" y="789" width="26" height="17" rx="3.5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.9"/><text x="1308.0" y="801.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B45309">PK</text>
+<text x="1361" y="802" font-size="12" font-weight="700" fill="#0F172A" class="mono">id</text>
+<text x="1828" y="802" text-anchor="end" font-size="11" fill="#64748B" class="mono">BIGINT</text>
+<rect x="1286" y="813" width="553" height="29" fill="#F8FAFC"/>
+<line x1="1286" y1="813" x2="1839" y2="813" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="1295" y="818" width="26" height="17" rx="3.5" fill="#DBEAFE" stroke="#60A5FA" stroke-width="0.9"/><text x="1308.0" y="830.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">FK</text>
+<rect x="1325" y="818" width="26" height="17" rx="3.5" fill="#EDE9FE" stroke="#A78BFA" stroke-width="0.9"/><text x="1338.0" y="830.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#6D28D9">UK</text>
+<text x="1361" y="831" font-size="12" font-weight="500" fill="#0F172A" class="mono">trip_id</text>
+<text x="1828" y="831" text-anchor="end" font-size="10.5" font-weight="600" fill="#1E6B6A">→ trips</text>
+<text x="1763.0" y="831" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">BIGINT</text>
+<line x1="1286" y1="842" x2="1839" y2="842" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="1295" y="847" width="26" height="17" rx="3.5" fill="#DBEAFE" stroke="#60A5FA" stroke-width="0.9"/><text x="1308.0" y="859.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">FK</text>
+<rect x="1325" y="847" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="1338.0" y="859.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="1361" y="860" font-size="12" font-weight="500" fill="#0F172A" class="mono">inviter_user_id</text>
+<text x="1828" y="860" text-anchor="end" font-size="10.5" font-weight="600" fill="#1E6B6A">→ users</text>
+<text x="1763.0" y="860" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">BIGINT</text>
+<rect x="1286" y="871" width="553" height="29" fill="#F8FAFC"/>
+<line x1="1286" y1="871" x2="1839" y2="871" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="1295" y="876" width="26" height="17" rx="3.5" fill="#DBEAFE" stroke="#60A5FA" stroke-width="0.9"/><text x="1308.0" y="888.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">FK</text>
+<rect x="1325" y="876" width="26" height="17" rx="3.5" fill="#EDE9FE" stroke="#A78BFA" stroke-width="0.9"/><text x="1338.0" y="888.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#6D28D9">UK</text>
+<text x="1361" y="889" font-size="12" font-weight="500" fill="#0F172A" class="mono">invitee_user_id</text>
+<text x="1828" y="889" text-anchor="end" font-size="10.5" font-weight="600" fill="#1E6B6A">→ users</text>
+<text x="1763.0" y="889" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">BIGINT</text>
+<line x1="1286" y1="900" x2="1839" y2="900" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="1295" y="905" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="1308.0" y="917.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="1361" y="918" font-size="12" font-weight="500" fill="#0F172A" class="mono">status</text>
+<text x="1828" y="918" text-anchor="end" font-size="10.5" font-weight="600" fill="#1E6B6A">3종 상태</text>
+<text x="1767.4" y="918" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">PEND|ACC|REJ</text>
+<rect x="1286" y="929" width="553" height="29" fill="#F8FAFC"/>
+<line x1="1286" y1="929" x2="1839" y2="929" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="1295" y="934" width="26" height="17" rx="3.5" fill="#EDE9FE" stroke="#A78BFA" stroke-width="0.9"/><text x="1308.0" y="946.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#6D28D9">UK</text>
+<text x="1361" y="947" font-size="12" font-weight="500" fill="#0F172A" class="mono">pending_guard</text>
+<text x="1828" y="947" text-anchor="end" font-size="10.5" font-weight="600" fill="#1E6B6A">1 / NULL 가드</text>
+<text x="1733.2" y="947" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">TINYINT</text>
+<line x1="1286" y1="958" x2="1839" y2="958" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="1361" y="976" font-size="12" font-weight="500" fill="#0F172A" class="mono">responded_at</text>
+<text x="1828" y="976" text-anchor="end" font-size="11" fill="#64748B" class="mono">DATETIME</text>
+</g>
+<g filter="url(#cardShadow)">
+<rect x="1285" y="1080" width="555" height="269" rx="10" fill="#FFFFFF" stroke="#564B94" stroke-width="1.6"/>
+<path d="M 1295,1080 H 1830 Q 1840,1080 1840,1090 V 1134 H 1285 V 1090 Q 1285,1080 1295,1080 Z" fill="#564B94"/>
+<text x="1299" y="1104" font-size="15" font-weight="800" fill="#FFFFFF" class="mono">chat_messages</text>
+<text x="1299" y="1123" font-size="11" fill="#E2E8F0">여행방 전용 채팅 · 텍스트/장소/게시물</text>
+<rect x="1295" y="1139" width="26" height="17" rx="3.5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.9"/><text x="1308.0" y="1151.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B45309">PK</text>
+<text x="1361" y="1152" font-size="12" font-weight="700" fill="#0F172A" class="mono">id</text>
+<text x="1828" y="1152" text-anchor="end" font-size="10.5" font-weight="600" fill="#564B94">UK(trip_id, id)</text>
+<text x="1716.0" y="1152" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">BIGINT</text>
+<rect x="1286" y="1163" width="553" height="29" fill="#F8FAFC"/>
+<line x1="1286" y1="1163" x2="1839" y2="1163" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="1295" y="1168" width="26" height="17" rx="3.5" fill="#DBEAFE" stroke="#60A5FA" stroke-width="0.9"/><text x="1308.0" y="1180.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">FK</text>
+<rect x="1325" y="1168" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="1338.0" y="1180.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="1361" y="1181" font-size="12" font-weight="500" fill="#0F172A" class="mono">trip_id</text>
+<text x="1828" y="1181" text-anchor="end" font-size="10.5" font-weight="600" fill="#564B94">→ trips</text>
+<text x="1763.0" y="1181" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">BIGINT</text>
+<line x1="1286" y1="1192" x2="1839" y2="1192" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="1295" y="1197" width="26" height="17" rx="3.5" fill="#DBEAFE" stroke="#60A5FA" stroke-width="0.9"/><text x="1308.0" y="1209.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">FK</text>
+<rect x="1325" y="1197" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="1338.0" y="1209.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="1361" y="1210" font-size="12" font-weight="500" fill="#0F172A" class="mono">sender_user_id</text>
+<text x="1828" y="1210" text-anchor="end" font-size="10.5" font-weight="600" fill="#564B94">→ users</text>
+<text x="1763.0" y="1210" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">BIGINT</text>
+<rect x="1286" y="1221" width="553" height="29" fill="#F8FAFC"/>
+<line x1="1286" y1="1221" x2="1839" y2="1221" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="1295" y="1226" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="1308.0" y="1238.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="1361" y="1239" font-size="12" font-weight="500" fill="#0F172A" class="mono">message_type</text>
+<text x="1828" y="1239" text-anchor="end" font-size="10.5" font-weight="600" fill="#564B94">3종 유형</text>
+<text x="1767.4" y="1239" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">TEXT|PLACE|POST</text>
+<line x1="1286" y1="1250" x2="1839" y2="1250" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="1361" y="1268" font-size="12" font-weight="500" fill="#0F172A" class="mono">content</text>
+<text x="1828" y="1268" text-anchor="end" font-size="10.5" font-weight="600" fill="#564B94">200자/5줄 접힘</text>
+<text x="1731.2" y="1268" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">VARCHAR(1000)</text>
+<rect x="1286" y="1279" width="553" height="29" fill="#F8FAFC"/>
+<line x1="1286" y1="1279" x2="1839" y2="1279" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="1295" y="1284" width="26" height="17" rx="3.5" fill="#DBEAFE" stroke="#60A5FA" stroke-width="0.9"/><text x="1308.0" y="1296.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">FK</text>
+<text x="1361" y="1297" font-size="12" font-weight="500" fill="#0F172A" class="mono">post_id</text>
+<text x="1828" y="1297" text-anchor="end" font-size="10.5" font-weight="600" fill="#564B94">→ posts</text>
+<text x="1763.0" y="1297" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">BIGINT</text>
+<line x1="1286" y1="1308" x2="1839" y2="1308" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="1295" y="1313" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="1308.0" y="1325.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="1361" y="1326" font-size="12" font-weight="500" fill="#0F172A" class="mono">created_at</text>
+<text x="1828" y="1326" text-anchor="end" font-size="11" fill="#64748B" class="mono">DATETIME</text>
+</g>
+<g filter="url(#cardShadow)">
+<rect x="1285" y="1410" width="555" height="211" rx="10" fill="#FFFFFF" stroke="#564B94" stroke-width="1.6"/>
+<path d="M 1295,1410 H 1830 Q 1840,1410 1840,1420 V 1464 H 1285 V 1420 Q 1285,1410 1295,1410 Z" fill="#564B94"/>
+<text x="1299" y="1434" font-size="15" font-weight="800" fill="#FFFFFF" class="mono">chat_message_places</text>
+<text x="1299" y="1453" font-size="11" fill="#E2E8F0">공유 장소 스냅샷 · 게시물 삭제에도 영구 보존</text>
+<rect x="1295" y="1469" width="26" height="17" rx="3.5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.9"/><text x="1308.0" y="1481.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B45309">PK</text>
+<text x="1361" y="1482" font-size="12" font-weight="700" fill="#0F172A" class="mono">id</text>
+<text x="1828" y="1482" text-anchor="end" font-size="11" fill="#64748B" class="mono">BIGINT</text>
+<rect x="1286" y="1493" width="553" height="29" fill="#F8FAFC"/>
+<line x1="1286" y1="1493" x2="1839" y2="1493" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="1295" y="1498" width="26" height="17" rx="3.5" fill="#DBEAFE" stroke="#60A5FA" stroke-width="0.9"/><text x="1308.0" y="1510.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">FK</text>
+<rect x="1325" y="1498" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="1338.0" y="1510.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="1361" y="1511" font-size="12" font-weight="500" fill="#0F172A" class="mono">trip_id</text>
+<text x="1828" y="1511" text-anchor="end" font-size="10.5" font-weight="600" fill="#564B94">→ trips (모아보기)</text>
+<text x="1701.4" y="1511" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">BIGINT</text>
+<line x1="1286" y1="1522" x2="1839" y2="1522" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="1295" y="1527" width="26" height="17" rx="3.5" fill="#DBEAFE" stroke="#60A5FA" stroke-width="0.9"/><text x="1308.0" y="1539.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">FK</text>
+<rect x="1325" y="1527" width="26" height="17" rx="3.5" fill="#EDE9FE" stroke="#A78BFA" stroke-width="0.9"/><text x="1338.0" y="1539.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#6D28D9">UK</text>
+<text x="1361" y="1540" font-size="12" font-weight="500" fill="#0F172A" class="mono">message_id</text>
+<text x="1828" y="1540" text-anchor="end" font-size="10.5" font-weight="600" fill="#564B94">→ chat_messages</text>
+<text x="1711.8" y="1540" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">BIGINT</text>
+<rect x="1286" y="1551" width="553" height="29" fill="#F8FAFC"/>
+<line x1="1286" y1="1551" x2="1839" y2="1551" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="1295" y="1556" width="26" height="17" rx="3.5" fill="#DBEAFE" stroke="#60A5FA" stroke-width="0.9"/><text x="1308.0" y="1568.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">FK</text>
+<rect x="1325" y="1556" width="26" height="17" rx="3.5" fill="#EDE9FE" stroke="#A78BFA" stroke-width="0.9"/><text x="1338.0" y="1568.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#6D28D9">UK</text>
+<text x="1361" y="1569" font-size="12" font-weight="500" fill="#0F172A" class="mono">place_id</text>
+<text x="1828" y="1569" text-anchor="end" font-size="10.5" font-weight="600" fill="#564B94">→ places</text>
+<text x="1756.6" y="1569" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">BIGINT</text>
+<line x1="1286" y1="1580" x2="1839" y2="1580" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="1295" y="1585" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="1308.0" y="1597.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="1361" y="1598" font-size="12" font-weight="500" fill="#0F172A" class="mono">created_at</text>
+<text x="1828" y="1598" text-anchor="end" font-size="11" fill="#64748B" class="mono">DATETIME</text>
+</g>
+<g filter="url(#cardShadow)">
+<rect x="1965" y="155" width="565" height="269" rx="10" fill="#FFFFFF" stroke="#226B44" stroke-width="1.6"/>
+<path d="M 1975,155 H 2520 Q 2530,155 2530,165 V 209 H 1965 V 165 Q 1965,155 1975,155 Z" fill="#226B44"/>
+<text x="1979" y="179" font-size="15" font-weight="800" fill="#FFFFFF" class="mono">trip_plan_places</text>
+<text x="1979" y="198" font-size="11" fill="#E2E8F0">후보지(DAY=NULL) + DAY N 통합 · 1위치 유일</text>
+<rect x="1975" y="214" width="26" height="17" rx="3.5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.9"/><text x="1988.0" y="226.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B45309">PK</text>
+<text x="2041" y="227" font-size="12" font-weight="700" fill="#0F172A" class="mono">id</text>
+<text x="2518" y="227" text-anchor="end" font-size="11" fill="#64748B" class="mono">BIGINT</text>
+<rect x="1966" y="238" width="563" height="29" fill="#F8FAFC"/>
+<line x1="1966" y1="238" x2="2529" y2="238" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="1975" y="243" width="26" height="17" rx="3.5" fill="#DBEAFE" stroke="#60A5FA" stroke-width="0.9"/><text x="1988.0" y="255.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">FK</text>
+<rect x="2005" y="243" width="26" height="17" rx="3.5" fill="#EDE9FE" stroke="#A78BFA" stroke-width="0.9"/><text x="2018.0" y="255.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#6D28D9">UK</text>
+<text x="2041" y="256" font-size="12" font-weight="500" fill="#0F172A" class="mono">trip_id</text>
+<text x="2518" y="256" text-anchor="end" font-size="10.5" font-weight="600" fill="#226B44">→ trips</text>
+<text x="2453.0" y="256" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">BIGINT</text>
+<line x1="1966" y1="267" x2="2529" y2="267" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="1975" y="272" width="26" height="17" rx="3.5" fill="#DBEAFE" stroke="#60A5FA" stroke-width="0.9"/><text x="1988.0" y="284.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">FK</text>
+<rect x="2005" y="272" width="26" height="17" rx="3.5" fill="#EDE9FE" stroke="#A78BFA" stroke-width="0.9"/><text x="2018.0" y="284.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#6D28D9">UK</text>
+<text x="2041" y="285" font-size="12" font-weight="500" fill="#0F172A" class="mono">place_id</text>
+<text x="2518" y="285" text-anchor="end" font-size="10.5" font-weight="600" fill="#226B44">→ places (1위치 유일)</text>
+<text x="2372.2" y="285" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">BIGINT</text>
+<rect x="1966" y="296" width="563" height="29" fill="#F8FAFC"/>
+<line x1="1966" y1="296" x2="2529" y2="296" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="2041" y="314" font-size="12" font-weight="500" fill="#0F172A" class="mono">day_number</text>
+<text x="2518" y="314" text-anchor="end" font-size="10.5" font-weight="600" fill="#226B44">NULL=후보지, 1..N</text>
+<text x="2399.8" y="314" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">INT</text>
+<line x1="1966" y1="325" x2="2529" y2="325" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="2041" y="343" font-size="12" font-weight="500" fill="#0F172A" class="mono">visit_order</text>
+<text x="2518" y="343" text-anchor="end" font-size="10.5" font-weight="600" fill="#226B44">DAY 내 방문 순서</text>
+<text x="2410.6" y="343" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">INT</text>
+<rect x="1966" y="354" width="563" height="29" fill="#F8FAFC"/>
+<line x1="1966" y1="354" x2="2529" y2="354" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="1975" y="359" width="26" height="17" rx="3.5" fill="#DBEAFE" stroke="#60A5FA" stroke-width="0.9"/><text x="1988.0" y="371.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">FK</text>
+<rect x="2005" y="359" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="2018.0" y="371.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="2041" y="372" font-size="12" font-weight="500" fill="#0F172A" class="mono">added_by_user_id</text>
+<text x="2518" y="372" text-anchor="end" font-size="10.5" font-weight="600" fill="#226B44">→ users</text>
+<text x="2453.0" y="372" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">BIGINT</text>
+<line x1="1966" y1="383" x2="2529" y2="383" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="1975" y="388" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="1988.0" y="400.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="2041" y="401" font-size="12" font-weight="500" fill="#0F172A" class="mono">created_at / updated_at</text>
+<text x="2518" y="401" text-anchor="end" font-size="11" fill="#64748B" class="mono">DATETIME</text>
+</g>
+<g filter="url(#cardShadow)">
+<rect x="1965" y="540" width="565" height="327" rx="10" fill="#FFFFFF" stroke="#963B5C" stroke-width="1.6"/>
+<path d="M 1975,540 H 2520 Q 2530,540 2530,550 V 594 H 1965 V 550 Q 1965,540 1975,540 Z" fill="#963B5C"/>
+<text x="1979" y="564" font-size="15" font-weight="800" fill="#FFFFFF" class="mono">ai_itineraries</text>
+<text x="1979" y="583" font-size="11" fill="#E2E8F0">AI 일정 원본 (읽기 전용 · SAVED 최대 3개)</text>
+<rect x="1975" y="599" width="26" height="17" rx="3.5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.9"/><text x="1988.0" y="611.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B45309">PK</text>
+<text x="2041" y="612" font-size="12" font-weight="700" fill="#0F172A" class="mono">id</text>
+<text x="2518" y="612" text-anchor="end" font-size="11" fill="#64748B" class="mono">BIGINT</text>
+<rect x="1966" y="623" width="563" height="29" fill="#F8FAFC"/>
+<line x1="1966" y1="623" x2="2529" y2="623" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="1975" y="628" width="26" height="17" rx="3.5" fill="#DBEAFE" stroke="#60A5FA" stroke-width="0.9"/><text x="1988.0" y="640.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">FK</text>
+<rect x="2005" y="628" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="2018.0" y="640.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="2041" y="641" font-size="12" font-weight="500" fill="#0F172A" class="mono">trip_id</text>
+<text x="2518" y="641" text-anchor="end" font-size="10.5" font-weight="600" fill="#963B5C">→ trips</text>
+<text x="2453.0" y="641" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">BIGINT</text>
+<line x1="1966" y1="652" x2="2529" y2="652" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="1975" y="657" width="26" height="17" rx="3.5" fill="#DBEAFE" stroke="#60A5FA" stroke-width="0.9"/><text x="1988.0" y="669.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">FK</text>
+<rect x="2005" y="657" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="2018.0" y="669.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="2041" y="670" font-size="12" font-weight="500" fill="#0F172A" class="mono">created_by_user_id</text>
+<text x="2518" y="670" text-anchor="end" font-size="10.5" font-weight="600" fill="#963B5C">→ users</text>
+<text x="2453.0" y="670" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">BIGINT</text>
+<rect x="1966" y="681" width="563" height="29" fill="#F8FAFC"/>
+<line x1="1966" y1="681" x2="2529" y2="681" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="1975" y="686" width="26" height="17" rx="3.5" fill="#DBEAFE" stroke="#60A5FA" stroke-width="0.9"/><text x="1988.0" y="698.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">FK</text>
+<text x="2041" y="699" font-size="12" font-weight="500" fill="#0F172A" class="mono">base_itinerary_id</text>
+<text x="2518" y="699" text-anchor="end" font-size="10.5" font-weight="600" fill="#963B5C">↺ 재생성 원본</text>
+<text x="2425.6" y="699" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">BIGINT</text>
+<line x1="1966" y1="710" x2="2529" y2="710" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="1975" y="715" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="1988.0" y="727.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="2041" y="728" font-size="12" font-weight="500" fill="#0F172A" class="mono">status</text>
+<text x="2518" y="728" text-anchor="end" font-size="10.5" font-weight="600" fill="#963B5C">SAVED&lt;=3</text>
+<text x="2450.8" y="728" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">DRAFT | SAVED</text>
+<rect x="1966" y="739" width="563" height="29" fill="#F8FAFC"/>
+<line x1="1966" y1="739" x2="2529" y2="739" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="2041" y="757" font-size="12" font-weight="500" fill="#0F172A" class="mono">title</text>
+<text x="2518" y="757" text-anchor="end" font-size="10.5" font-weight="600" fill="#963B5C">저장명</text>
+<text x="2470.2" y="757" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">VARCHAR(100)</text>
+<line x1="1966" y1="768" x2="2529" y2="768" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="1975" y="773" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="1988.0" y="785.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="2041" y="786" font-size="12" font-weight="500" fill="#0F172A" class="mono">total_days</text>
+<text x="2518" y="786" text-anchor="end" font-size="10.5" font-weight="600" fill="#963B5C">기간 비교</text>
+<text x="2453.2" y="786" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">INT</text>
+<rect x="1966" y="797" width="563" height="29" fill="#F8FAFC"/>
+<line x1="1966" y1="797" x2="2529" y2="797" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="2041" y="815" font-size="12" font-weight="500" fill="#0F172A" class="mono">user_prompt / summary_reason</text>
+<text x="2518" y="815" text-anchor="end" font-size="11" fill="#64748B" class="mono">TEXT</text>
+<line x1="1966" y1="826" x2="2529" y2="826" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="1975" y="831" width="26" height="17" rx="3.5" fill="#DBEAFE" stroke="#60A5FA" stroke-width="0.9"/><text x="1988.0" y="843.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">FK</text>
+<text x="2041" y="844" font-size="12" font-weight="500" fill="#0F172A" class="mono">saved_by_user_id / saved_at</text>
+<text x="2518" y="844" text-anchor="end" font-size="10.5" font-weight="600" fill="#963B5C">→ users</text>
+<text x="2453.0" y="844" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">BIGINT | DT</text>
+</g>
+<g filter="url(#cardShadow)">
+<rect x="1965" y="955" width="565" height="240" rx="10" fill="#FFFFFF" stroke="#963B5C" stroke-width="1.6"/>
+<path d="M 1975,955 H 2520 Q 2530,955 2530,965 V 1009 H 1965 V 965 Q 1965,955 1975,955 Z" fill="#963B5C"/>
+<text x="1979" y="979" font-size="15" font-weight="800" fill="#FFFFFF" class="mono">ai_itinerary_places</text>
+<text x="1979" y="998" font-size="11" fill="#E2E8F0">AI 일정 날짜·순서별 장소 (정규화 FK)</text>
+<rect x="1975" y="1014" width="26" height="17" rx="3.5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.9"/><text x="1988.0" y="1026.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B45309">PK</text>
+<text x="2041" y="1027" font-size="12" font-weight="700" fill="#0F172A" class="mono">id</text>
+<text x="2518" y="1027" text-anchor="end" font-size="11" fill="#64748B" class="mono">BIGINT</text>
+<rect x="1966" y="1038" width="563" height="29" fill="#F8FAFC"/>
+<line x1="1966" y1="1038" x2="2529" y2="1038" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="1975" y="1043" width="26" height="17" rx="3.5" fill="#DBEAFE" stroke="#60A5FA" stroke-width="0.9"/><text x="1988.0" y="1055.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">FK</text>
+<rect x="2005" y="1043" width="26" height="17" rx="3.5" fill="#EDE9FE" stroke="#A78BFA" stroke-width="0.9"/><text x="2018.0" y="1055.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#6D28D9">UK</text>
+<text x="2041" y="1056" font-size="12" font-weight="500" fill="#0F172A" class="mono">ai_itinerary_id</text>
+<text x="2518" y="1056" text-anchor="end" font-size="10.5" font-weight="600" fill="#963B5C">→ ai_itineraries</text>
+<text x="2395.4" y="1056" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">BIGINT</text>
+<line x1="1966" y1="1067" x2="2529" y2="1067" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="1975" y="1072" width="26" height="17" rx="3.5" fill="#DBEAFE" stroke="#60A5FA" stroke-width="0.9"/><text x="1988.0" y="1084.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">FK</text>
+<rect x="2005" y="1072" width="26" height="17" rx="3.5" fill="#EDE9FE" stroke="#A78BFA" stroke-width="0.9"/><text x="2018.0" y="1084.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#6D28D9">UK</text>
+<text x="2041" y="1085" font-size="12" font-weight="500" fill="#0F172A" class="mono">place_id</text>
+<text x="2518" y="1085" text-anchor="end" font-size="10.5" font-weight="600" fill="#963B5C">→ places</text>
+<text x="2446.6" y="1085" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">BIGINT</text>
+<rect x="1966" y="1096" width="563" height="29" fill="#F8FAFC"/>
+<line x1="1966" y1="1096" x2="2529" y2="1096" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="1975" y="1101" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="1988.0" y="1113.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="2041" y="1114" font-size="12" font-weight="500" fill="#0F172A" class="mono">day_number</text>
+<text x="2518" y="1114" text-anchor="end" font-size="10.5" font-weight="600" fill="#963B5C">1..total_days</text>
+<text x="2418.8" y="1114" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">INT</text>
+<line x1="1966" y1="1125" x2="2529" y2="1125" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="1975" y="1130" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="1988.0" y="1142.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="2041" y="1143" font-size="12" font-weight="500" fill="#0F172A" class="mono">visit_order</text>
+<text x="2518" y="1143" text-anchor="end" font-size="10.5" font-weight="600" fill="#963B5C">방문 순서</text>
+<text x="2453.2" y="1143" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">INT</text>
+<rect x="1966" y="1154" width="563" height="29" fill="#F8FAFC"/>
+<line x1="1966" y1="1154" x2="2529" y2="1154" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="2041" y="1172" font-size="12" font-weight="500" fill="#0F172A" class="mono">reason</text>
+<text x="2518" y="1172" text-anchor="end" font-size="10.5" font-weight="600" fill="#963B5C">배치 이유</text>
+<text x="2453.2" y="1172" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">VARCHAR(500)</text>
+</g>
+<g filter="url(#cardShadow)">
+<rect x="1965" y="1280" width="565" height="298" rx="10" fill="#FFFFFF" stroke="#963B5C" stroke-width="1.6"/>
+<path d="M 1975,1280 H 2520 Q 2530,1280 2530,1290 V 1334 H 1965 V 1290 Q 1965,1280 1975,1280 Z" fill="#963B5C"/>
+<text x="1979" y="1304" font-size="15" font-weight="800" fill="#FFFFFF" class="mono">ai_call_logs</text>
+<text x="1979" y="1323" font-size="11" fill="#E2E8F0">AI 동시 1건 제한 · 호출 상한(5/분·20/일) · 로그</text>
+<rect x="1975" y="1339" width="26" height="17" rx="3.5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.9"/><text x="1988.0" y="1351.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B45309">PK</text>
+<text x="2041" y="1352" font-size="12" font-weight="700" fill="#0F172A" class="mono">id</text>
+<text x="2518" y="1352" text-anchor="end" font-size="11" fill="#64748B" class="mono">BIGINT</text>
+<rect x="1966" y="1363" width="563" height="29" fill="#F8FAFC"/>
+<line x1="1966" y1="1363" x2="2529" y2="1363" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="1975" y="1368" width="26" height="17" rx="3.5" fill="#DBEAFE" stroke="#60A5FA" stroke-width="0.9"/><text x="1988.0" y="1380.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">FK</text>
+<text x="2041" y="1381" font-size="12" font-weight="500" fill="#0F172A" class="mono">user_id</text>
+<text x="2518" y="1381" text-anchor="end" font-size="10.5" font-weight="600" fill="#963B5C">→ users</text>
+<text x="2453.0" y="1381" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">BIGINT</text>
+<line x1="1966" y1="1392" x2="2529" y2="1392" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="1975" y="1397" width="26" height="17" rx="3.5" fill="#DBEAFE" stroke="#60A5FA" stroke-width="0.9"/><text x="1988.0" y="1409.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">FK</text>
+<text x="2041" y="1410" font-size="12" font-weight="500" fill="#0F172A" class="mono">trip_id</text>
+<text x="2518" y="1410" text-anchor="end" font-size="10.5" font-weight="600" fill="#963B5C">→ trips</text>
+<text x="2453.0" y="1410" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">BIGINT</text>
+<rect x="1966" y="1421" width="563" height="29" fill="#F8FAFC"/>
+<line x1="1966" y1="1421" x2="2529" y2="1421" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="1975" y="1426" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="1988.0" y="1438.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="2041" y="1439" font-size="12" font-weight="500" fill="#0F172A" class="mono">call_type</text>
+<text x="2518" y="1439" text-anchor="end" font-size="11" fill="#64748B" class="mono">ITIN|SUM|FEED</text>
+<line x1="1966" y1="1450" x2="2529" y2="1450" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="1975" y="1455" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="1988.0" y="1467.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="2041" y="1468" font-size="12" font-weight="500" fill="#0F172A" class="mono">status</text>
+<text x="2518" y="1468" text-anchor="end" font-size="10.5" font-weight="600" fill="#963B5C">동시 1건</text>
+<text x="2457.4" y="1468" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">RUN|OK|FAIL|TO</text>
+<rect x="1966" y="1479" width="563" height="29" fill="#F8FAFC"/>
+<line x1="1966" y1="1479" x2="2529" y2="1479" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="2041" y="1497" font-size="12" font-weight="500" fill="#0F172A" class="mono">model_name / duration_ms</text>
+<text x="2518" y="1497" text-anchor="end" font-size="11" fill="#64748B" class="mono">VARCHAR | INT</text>
+<line x1="1966" y1="1508" x2="2529" y2="1508" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="2041" y="1526" font-size="12" font-weight="500" fill="#0F172A" class="mono">error_message</text>
+<text x="2518" y="1526" text-anchor="end" font-size="10.5" font-weight="600" fill="#963B5C">민감정보 제외</text>
+<text x="2432.0" y="1526" text-anchor="end" font-size="10.5" fill="#64748B" class="mono">VARCHAR(500)</text>
+<rect x="1966" y="1537" width="563" height="29" fill="#F8FAFC"/>
+<line x1="1966" y1="1537" x2="2529" y2="1537" stroke="#E2E8F0" stroke-width="0.8"/>
+<rect x="1975" y="1542" width="26" height="17" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="1988.0" y="1554.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">NN</text>
+<text x="2041" y="1555" font-size="12" font-weight="500" fill="#0F172A" class="mono">created_at / finished_at</text>
+<text x="2518" y="1555" text-anchor="end" font-size="11" fill="#64748B" class="mono">DATETIME</text>
+</g>
+<rect x="10.8" y="386" width="34.4" height="18" rx="4" fill="#FFFFFF" stroke="#2D4F7C" stroke-width="1.1"/><text x="28" y="398.5" text-anchor="middle" font-size="10" font-weight="700" fill="#2D4F7C">1:N</text>
+<rect x="4.800000000000001" y="1131" width="34.4" height="18" rx="4" fill="#FFFFFF" stroke="#2D4F7C" stroke-width="1.1"/><text x="22" y="1143.5" text-anchor="middle" font-size="10" font-weight="700" fill="#2D4F7C">1:N</text>
+<rect x="566.6" y="406" width="54.8" height="18" rx="4" fill="#FFFFFF" stroke="#9E6826" stroke-width="1.1"/><text x="594" y="418.5" text-anchor="middle" font-size="10" font-weight="700" fill="#9E6826">1:0..1</text>
+<rect x="556.8" y="711" width="34.4" height="18" rx="4" fill="#FFFFFF" stroke="#9E6826" stroke-width="1.1"/><text x="574" y="723.5" text-anchor="middle" font-size="10" font-weight="700" fill="#9E6826">1:N</text>
+<rect x="522.9" y="1211" width="62.2" height="18" rx="4" fill="#FFFFFF" stroke="#B45309" stroke-width="1.1"/><text x="554" y="1223.5" text-anchor="middle" font-size="10" font-weight="700" fill="#B45309">1:N 필수</text>
+<rect x="1158.6" y="1236" width="54.8" height="18" rx="4" fill="#FFFFFF" stroke="#B54B2E" stroke-width="1.1"/><text x="1186" y="1248.5" text-anchor="middle" font-size="10" font-weight="700" fill="#B54B2E">1:1..5</text>
+<rect x="1184.8" y="1506" width="34.4" height="18" rx="4" fill="#FFFFFF" stroke="#B54B2E" stroke-width="1.1"/><text x="1202" y="1518.5" text-anchor="middle" font-size="10" font-weight="700" fill="#B54B2E">1:N</text>
+<rect x="1193.5" y="1206" width="69.0" height="18" rx="4" fill="#FFFFFF" stroke="#B54B2E" stroke-width="1.1"/><text x="1228" y="1218.5" text-anchor="middle" font-size="10" font-weight="700" fill="#B54B2E">0..N 공유</text>
+<rect x="1238.8" y="376" width="34.4" height="18" rx="4" fill="#FFFFFF" stroke="#1E6B6A" stroke-width="1.1"/><text x="1256" y="388.5" text-anchor="middle" font-size="10" font-weight="700" fill="#1E6B6A">1:N</text>
+<rect x="1226.8" y="641" width="34.4" height="18" rx="4" fill="#FFFFFF" stroke="#1E6B6A" stroke-width="1.1"/><text x="1244" y="653.5" text-anchor="middle" font-size="10" font-weight="700" fill="#1E6B6A">1:N</text>
+<rect x="1214.8" y="976" width="34.4" height="18" rx="4" fill="#FFFFFF" stroke="#564B94" stroke-width="1.1"/><text x="1232" y="988.5" text-anchor="middle" font-size="10" font-weight="700" fill="#564B94">1:N</text>
+<rect x="1833.65" y="1336" width="72.7" height="18" rx="4" fill="#FFFFFF" stroke="#564B94" stroke-width="1.1"/><text x="1870" y="1348.5" text-anchor="middle" font-size="10" font-weight="700" fill="#564B94">1:N 스냅샷</text>
+<rect x="1838.6" y="836" width="62.8" height="18" rx="4" fill="#FFFFFF" stroke="#564B94" stroke-width="1.1"/><text x="1870" y="848.5" text-anchor="middle" font-size="10" font-weight="700" fill="#564B94">읽음 커서</text>
+<rect x="1882.8" y="206" width="34.4" height="18" rx="4" fill="#FFFFFF" stroke="#226B44" stroke-width="1.1"/><text x="1900" y="218.5" text-anchor="middle" font-size="10" font-weight="700" fill="#226B44">1:N</text>
+<rect x="1876.4" y="456" width="75.19999999999999" height="18" rx="4" fill="#FFFFFF" stroke="#963B5C" stroke-width="1.1"/><text x="1914" y="468.5" text-anchor="middle" font-size="10" font-weight="700" fill="#963B5C">1:N (&lt;=3)</text>
+<rect x="1910.8" y="1201" width="34.4" height="18" rx="4" fill="#FFFFFF" stroke="#963B5C" stroke-width="1.1"/><text x="1928" y="1213.5" text-anchor="middle" font-size="10" font-weight="700" fill="#963B5C">1:N</text>
+<rect x="2546.8" y="881" width="34.4" height="18" rx="4" fill="#FFFFFF" stroke="#963B5C" stroke-width="1.1"/><text x="2564" y="893.5" text-anchor="middle" font-size="10" font-weight="700" fill="#963B5C">1:N</text>
+<rect x="1503.0" y="91" width="123.99999999999999" height="18" rx="4" fill="#FFFFFF" stroke="#B45309" stroke-width="1.1"/><text x="1565" y="103.5" text-anchor="middle" font-size="10" font-weight="700" fill="#B45309">places → 일정·AI</text>
+<text x="54" y="1732" font-size="12" fill="#64748B">※ users.id를 참조하는 교차 도메인 외래키(작성자·참여자·발신자·추가자 등)는 선 교차를 방지하기 위해 각 행 우측에 "→ users"로 표기했습니다. · 원본 DBML: docs/database/schema.dbml (v1.1)</text>
+</svg>
