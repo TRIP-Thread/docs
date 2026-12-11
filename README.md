@@ -29,12 +29,12 @@
 | [frontend-convention.md](./conventions/frontend-convention.md) | Vue 3 · Vite · JavaScript · Pinia · Axios 코딩 컨벤션 초안 | 유진 확인·컨펌 필요 |
 | [api-convention.md](./conventions/api-convention.md) | REST API URL·HTTP 상태코드·`ApiResponse`·페이징·JWT/쿠키·업로드·2인 도메인 계약 | 확정 |
 | [error-handling.md](./conventions/error-handling.md) | `ErrorResponse`·`ErrorCode`·`GlobalExceptionHandler`·Security 필터 예외 및 도메인별 에러 코드 표 | 확정 |
+| [coderabbit-ci-test.md](./conventions/coderabbit-ci-test.md) | CodeRabbit 세부 리뷰 기준(`.coderabbit.yaml`) · GitHub Actions CI · 핵심 불변식 테스트 범위 | BE 확정 / FE 유진 확인 예정 |
 
 ---
 
 ## 3. 향후 추가 예정 산출물
 
-- `conventions/`: CodeRabbit 세부 리뷰 기준, CI/CD 및 테스트 범위
 - `api/`: REST API 명세서, WebSocket/STOMP 메시지 규격서
 - `presentation/`: 최종 발표 자료(PPT/PDF), 시연 시나리오, 최종 프로젝트 보고서
 
@@ -51,7 +51,8 @@ docs/
 │   ├── backend-convention.md
 │   ├── frontend-convention.md
 │   ├── api-convention.md
-│   └── error-handling.md
+│   ├── error-handling.md
+│   └── coderabbit-ci-test.md
 └── database/
     ├── 논리적_ERD_설계서.md
     ├── schema.dbml
