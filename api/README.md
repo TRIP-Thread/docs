@@ -1,0 +1,103 @@
+# TRIP Thread · REST API 명세서 (배형준 담당 도메인 · P0)
+
+> **기준일**: 2026-12-11 · **버전**: v1.0 (P0 MVP 기준선)  
+> **기반 SSOT**: [요구사항 명세서 v1.1](../../plan/02-specs/TRIP_Thread_요구사항_명세서.md) · [비즈니스 정책서](../../plan/02-specs/TRIP_Thread_비즈니스_정책서.md) · [논리적 ERD 설계서 v1.2](../database/논리적_ERD_설계서.md) · [API 및 DTO 규격](../conventions/api-convention.md) · [예외 처리 및 에러 코드](../conventions/error-handling.md)
+
+---
+
+## 1. 공통 규칙 요약
+
+- **Base URL**: `/api/v1`
+- **성공 응답**: `ApiResponse<T>` (`{ success: true, data, timestamp }`) — 삭제·로그아웃·해제 포함 `200 OK` (`data: null`), 신규 리소스 생성은 `201 Created`
+- **실패 응답**: `ErrorResponse` (`{ success: false, code, message, errors?, details?, timestamp }`)
+- **인증 헤더**: `Authorization: Bearer {accessToken}` *(Refresh Token은 `HttpOnly` 쿠키 `refreshToken` 사용)*
+- **시간 포맷**: 날짜 `YYYY-MM-DD`, 시각 ISO-8601 KST(`yyyy-MM-dd'T'HH:mm:ss+09:00`)
+- **오프셋 페이징**: `page=0`(0-based), `size=20`(최대 50) → `PageResponse<T>`
+
+---
+
+## 2. 문서 구성 (`docs/api/`)
+
+| 문서 | 포함 도메인 | 엔드포인트 수 | 담당 |
+| --- | --- | :-: | :---: |
+| [auth-user-notice.md](./auth-user-notice.md) | `AUTH` (회원·인증) · `USER` (프로필·검색·탈퇴) · `NOTICE` (공지사항) | 22 | 배형준 |
+| [place-feed.md](./place-feed.md) | `PLACE` (장소 탐색·상세·요약·저장) · `FEED` (피드·좋아요) · `BOOT` (초기 구축 운영 규격) | 13 (+운영) | 배형준 |
+| [ai-itinerary.md](./ai-itinerary.md) | `AI` (추천 일정 생성·재생성·저장·조회·삭제) + 유진 `apply-ai` 연동 계약 | 6 | 배형준 |
+| *(추가 예정)* `trip-invitation.md` | `TRIP` (여행방·기간) · `INV` (수락형 초대) | - | 양유진 |
+| *(추가 예정)* `chat-stomp.md` | `CHAT` (REST 내역·공유·모아보기 + WebSocket/STOMP 규격) | - | 양유진 |
+| *(추가 예정)* `plan.md` | `PLAN` (후보지·DAY 관리·낙관적 락·AI 적용) | - | 양유진 |
+
+---
+
+## 3. 배형준 담당 P0 엔드포인트 전체 인덱스 (총 41개)
+
+### 3.1 AUTH (9개) — [상세 보기](./auth-user-notice.md#1-auth-도메인-회원인증)
+
+| # | Method | Path | 요약 | 권한 | 요구사항 |
+| :-: | :-: | --- | --- | :-: | --- |
+| 1 | `GET` | `/api/v1/auth/check-email` | 이메일 중복 확인 (탈퇴 계정 포함) | Public | `AUTH-01`, `07` |
+| 2 | `GET` | `/api/v1/auth/check-nickname` | 닉네임 중복 확인 (탈퇴 계정 포함) | Public | `AUTH-01`, `USER-04` |
+| 3 | `POST` | `/api/v1/auth/email-verifications` | SMTP 6자리 이메일 인증 코드 발송 | Public | `AUTH-05`, `07` |
+| 4 | `POST` | `/api/v1/auth/email-verifications/verify` | 6자리 이메일 인증 코드 검증 | Public | `AUTH-05`, `07` |
+| 5 | `POST` | `/api/v1/auth/signup` | 회원가입 | Public | `AUTH-01`, `07` |
+| 6 | `POST` | `/api/v1/auth/login` | 로그인 (Access Body + Refresh 쿠키) | Public | `AUTH-02` |
+| 7 | `POST` | `/api/v1/auth/reissue` | 토큰 재발급 (Refresh Rotation) | Public(쿠키) | `AUTH-02`, `04` |
+| 8 | `POST` | `/api/v1/auth/logout` | 로그아웃 (Refresh 즉시 무효화) | Auth | `AUTH-03` |
+| 9 | `POST` | `/api/v1/auth/password-reset` | 비밀번호 재설정 | Public | `AUTH-05` |
+
+### 3.2 USER (8개) — [상세 보기](./auth-user-notice.md#2-user-도메인-프로필검색탈퇴)
+
+| # | Method | Path | 요약 | 권한 | 요구사항 |
+| :-: | :-: | --- | --- | :-: | --- |
+| 10 | `GET` | `/api/v1/users/me` | 내 프로필 조회 (마이페이지) | Auth | `USER-03` |
+| 11 | `GET` | `/api/v1/users/search` | 닉네임 기반 활성 회원 검색 *(유진 초대 연동)* | Auth | `USER-01`, `INV-01` |
+| 12 | `GET` | `/api/v1/users/{userId}` | 작성자 프로필 조회 | Auth | `USER-02` |
+| 13 | `GET` | `/api/v1/users/{userId}/posts` | 작성자(또는 내) 게시물 목록 조회 | Auth | `USER-02`, `03` |
+| 14 | `PATCH` | `/api/v1/users/me/nickname` | 본인 닉네임 수정 | Auth | `USER-04` |
+| 15 | `PATCH` | `/api/v1/users/me/profile-image` | 본인 프로필 사진 변경 (`multipart`) | Auth | `USER-05` |
+| 16 | `DELETE` | `/api/v1/users/me/profile-image` | 본인 프로필 사진 삭제 (기본 이미지 복귀) | Auth | `USER-05` |
+| 17 | `POST` | `/api/v1/users/me/withdraw` | 회원 탈퇴 (현재 비밀번호 확인 + 논리 삭제) | Auth | `AUTH-06` |
+
+### 3.3 NOTICE (5개) — [상세 보기](./auth-user-notice.md#3-notice-도메인-공지사항)
+
+| # | Method | Path | 요약 | 권한 | 요구사항 |
+| :-: | :-: | --- | --- | :-: | --- |
+| 18 | `GET` | `/api/v1/notices` | 공지사항 목록 조회 (최신순) | Public | `NOTICE-01` |
+| 19 | `GET` | `/api/v1/notices/{noticeId}` | 공지사항 상세 조회 | Public | `NOTICE-01` |
+| 20 | `POST` | `/api/v1/notices` | 공지사항 작성 | `ADMIN` | `NOTICE-02` |
+| 21 | `PATCH` | `/api/v1/notices/{noticeId}` | 공지사항 수정 | `ADMIN` | `NOTICE-02` |
+| 22 | `DELETE` | `/api/v1/notices/{noticeId}` | 공지사항 삭제 | `ADMIN` | `NOTICE-02` |
+
+### 3.4 PLACE (6개) — [상세 보기](./place-feed.md#1-place-도메인-장소-탐색상세요약저장)
+
+| # | Method | Path | 요약 | 권한 | 요구사항 |
+| :-: | :-: | --- | --- | :-: | --- |
+| 23 | `GET` | `/api/v1/places` | 장소 목록·검색·카테고리 4종 필터 | Auth | `PLACE-04` |
+| 24 | `GET` | `/api/v1/places/{placeId}` | 장소 상세 (+좌표·AI 요약 캐시·저장 여부) | Auth | `PLACE-05`, `06` |
+| 25 | `GET` | `/api/v1/places/{placeId}/posts` | 장소 관련 피드 목록 (게시물 중복 제거) | Auth | `PLACE-07` |
+| 26 | `POST` | `/api/v1/places/{placeId}/bookmark` | 개인 장소 저장 | Auth | `PLACE-10` |
+| 27 | `DELETE` | `/api/v1/places/{placeId}/bookmark` | 개인 장소 저장 해제 | Auth | `PLACE-10` |
+| 28 | `GET` | `/api/v1/users/me/bookmarked-places` | 마이페이지 내 저장 장소 목록 (일정 배지 없음) | Auth | `PLACE-10`, `USER-03` |
+
+### 3.5 FEED (7개) — [상세 보기](./place-feed.md#2-feed-도메인-여행-피드좋아요)
+
+| # | Method | Path | 요약 | 권한 | 요구사항 |
+| :-: | :-: | --- | --- | :-: | --- |
+| 29 | `GET` | `/api/v1/posts` | 홈 피드 목록 (일반 + AI 초기 피드 최신순) | Auth | `FEED-01`, `10`, `18` |
+| 30 | `GET` | `/api/v1/posts/{postId}` | 게시물 단건 상세 조회 | Auth | `FEED-20`, `10`, `18` |
+| 31 | `POST` | `/api/v1/posts` | 게시물 작성 (`multipart` 이미지 1~5장 + 장소 필수) | Auth | `FEED-03`~`09`, `16`, `17` |
+| 32 | `PATCH` | `/api/v1/posts/{postId}` | 게시물 본문만 수정 (이미지·장소 변경 불가) | Auth(본인) | `FEED-19` |
+| 33 | `DELETE` | `/api/v1/posts/{postId}` | 게시물 논리 삭제 (공유 장소 스냅샷 보존) | Auth(본인) | `FEED-13`, `14`, `17` |
+| 34 | `POST` | `/api/v1/posts/{postId}/like` | 게시물 좋아요 등록 | Auth | `FEED-12` |
+| 35 | `DELETE` | `/api/v1/posts/{postId}/like` | 게시물 좋아요 취소 | Auth | `FEED-12` |
+
+### 3.6 AI (6개) — [상세 보기](./ai-itinerary.md#1-ai-도메인-ai-추천-일정-생성재생성저장삭제)
+
+| # | Method | Path | 요약 | 권한 | 요구사항 |
+| :-: | :-: | --- | --- | :-: | --- |
+| 36 | `POST` | `/api/v1/trips/{tripId}/ai-itineraries/generate` | AI 추천 일정 신규 생성 (`DRAFT`) | Auth(멤버) | `AI-01`~`07`, `20`, `21` |
+| 37 | `POST` | `/api/v1/trips/{tripId}/ai-itineraries/{aiItineraryId}/regenerate` | 추가 요청(`userPrompt`) 기반 재생성 (새 `DRAFT`) | Auth(멤버) | `AI-08`, `09`, `20`, `21` |
+| 38 | `POST` | `/api/v1/trips/{tripId}/ai-itineraries/{aiItineraryId}/save` | `DRAFT` → `SAVED` 보관 전환 (방별 최대 3개) | Auth(멤버) | `AI-10`, `11` |
+| 39 | `GET` | `/api/v1/trips/{tripId}/ai-itineraries` | 여행방 저장(`SAVED`) AI 일정 목록 조회 | Auth(멤버) | `AI-13` |
+| 40 | `GET` | `/api/v1/trips/{tripId}/ai-itineraries/{aiItineraryId}` | AI 추천 일정 단건 상세 조회 (읽기 전용) | Auth(멤버) | `AI-07`, `08`, `14` |
+| 41 | `DELETE` | `/api/v1/trips/{tripId}/ai-itineraries/{aiItineraryId}` | 저장된 AI 일정 삭제 | Auth(멤버) | `AI-15` |
