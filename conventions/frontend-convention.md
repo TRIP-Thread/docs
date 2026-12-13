@@ -1,26 +1,20 @@
-# TRIP Thread · Frontend 코딩 컨벤션 (초안)
+# TRIP Thread · Frontend 코딩 컨벤션
 
-> **기준일**: 2026-12-11 · **상태**: 초안 *(유진 님 확인 및 최종 컨펌 필요)*  
-> **적용 대상**: `TRIP-Thread/main-client` (`Vue 3`, `Vite`, `JavaScript`, `Vue Router`, `Pinia`, `Axios`)  
+> **기준일**: 2026-12-13 · **상태**: 확정\
+> **적용 대상**: `TRIP-Thread/main-client` (`Vue 3`, `Vite`, `JavaScript`, `Vue Router`, `Pinia`, `Axios`, `Tailwind CSS`)\
 > **연관 문서**: [프로젝트 폴더 및 패키지 구조](./project-structure.md) · [Backend 코딩 컨벤션](./backend-convention.md)
-
-> ⚠️ **유진 님 확인·컨펌 요청 항목**  
-> FE 공통 뼈대(`WBS 2.4`) 구성 전 아래 3가지를 확인해 주세요. 확정되는 대로 본 문서에서 `[TBD]` 표시를 제거하겠습니다.
-> 1. **CSS 스타일링 도구**: Tailwind CSS vs 순수 Scoped CSS vs SCSS 중 선택
-> 2. **Prettier 세미콜론 정책**: 세미콜론 없음(`semi: false`) vs 있음(`semi: true`)
-> 3. **폴더 세분화 구조**: [project-structure.md §3](./project-structure.md#3-frontend-main-client-폴더-구조-초안--유진-님-컨펌-필요)의 `views/{도메인}/`, `components/{도메인}/` 배치 동의 여부
 
 ---
 
 ## 1. 포매팅 및 린트 (ESLint + Prettier)
 
-| 항목 | 규칙 (초안) | 비고 |
+| 항목 | 규칙 | 비고 |
 | --- | --- | --- |
 | 언어 | **JavaScript (ES6+)** | TypeScript 미사용 |
 | 들여쓰기 | **2 spaces** | Tab 문자 금지 |
 | 인코딩 / 줄바꿈 | **UTF-8** / **LF (`\n`)** | Windows/macOS 협업 일관성 유지 |
 | 따옴표 | **Single quote (`'`)** | HTML 템플릿 속성은 Double quote (`"`) |
-| 세미콜론 | `[TBD]` 기본 초안: `semi: false` | **유진 님 컨펌 후 확정** |
+| 세미콜론 | `semi: false` | JavaScript 문장 끝에 세미콜론을 붙이지 않습니다. |
 | Trailing Comma | `es5` (또는 `all`) | Git diff 최소화 |
 | 최대 줄 길이 | `100`자 권장 | Prettier `printWidth` 기준 |
 | 변수 선언 | `const` 기본, 재할당이 필요한 경우만 `let` | `var` 사용 금지 |
@@ -43,6 +37,14 @@
 | Custom Event (`emit`) | `kebab-case` (템플릿 수신) / `camelCase` 또는 `kebab-case` 일관 유지 | `emit('select-place', placeId)` |
 | URL 라우트 경로 | `kebab-case` | `/places/:placeId`, `/trips/:tripId/plan` |
 
+### 화면과 컴포넌트 배치
+
+| `src/` 기준 경로 | 용도 | 예시 |
+| --- | --- | --- |
+| `views/{도메인}/` | 라우트에 연결된 화면 | `views/feed/FeedDetailView.vue` |
+| `components/{도메인}/` | 한 도메인에서 재사용하는 UI | `components/feed/FeedCard.vue` |
+| `components/common/` | 여러 도메인에서 함께 쓰는 버튼, 모달 등 | `components/common/ConfirmModal.vue` |
+
 ---
 
 ## 3. Vue 3 SFC 작성 규칙
@@ -50,7 +52,7 @@
 ### 3.1 Composition API (`<script setup>`) 통일
 
 - 모든 컴포넌트는 **`<script setup>`** 문법을 사용합니다. Options API(`export default { data() ... }`)와 혼용하지 않습니다.
-- SFC 블록 순서는 **`<script setup>` → `<template>` → `<style scoped>`**로 고정합니다.
+- `<script setup>` 다음에 `<template>`을 작성합니다. 컴포넌트 전용 CSS가 필요할 때만 마지막에 `<style scoped>`를 추가합니다.
 
 ```vue
 <script setup>
@@ -73,18 +75,14 @@ const categoryLabel = computed(() => props.place.category)
 </script>
 
 <template>
-  <article class="place-card" @click="emit('select', place.placeId)">
-    <h3>{{ place.name }}</h3>
+  <article class="rounded-lg border p-4" @click="emit('select', place.placeId)">
+    <h3 class="text-lg font-semibold">{{ place.name }}</h3>
     <span>{{ categoryLabel }}</span>
     <button type="button" @click.stop="emit('toggle-bookmark', place.placeId)">
       {{ isBookmarked ? '저장됨' : '저장' }}
     </button>
   </article>
 </template>
-
-<style scoped>
-/* 스타일 규칙은 CSS 도구 확정 후 보완 */
-</style>
 ```
 
 ### 3.2 템플릿·반응형 필수 규칙
@@ -122,9 +120,8 @@ const categoryLabel = computed(() => props.place.category)
 
 ## 5. 스타일링 및 보안 규칙
 
-- **스타일링 (`[TBD]` — 유진 님 컨펌 후 상세화)**:
-  - 컴포넌트 전용 스타일은 전역 오염을 막기 위해 `<style scoped>`(또는 확정된 유틸리티 클래스 방식)를 기본으로 합니다.
-  - 디자인 토큰(주요 색상, 간격, 폰트 크기)은 `src/assets/styles/`(또는 Tailwind 설정) 한 곳에서 관리합니다.
+- **Tailwind CSS**를 기본으로 사용합니다. 유틸리티 클래스가 길어져 템플릿을 읽기 어려운 부분은 해당 컴포넌트의 `<style scoped>`로 분리합니다.
+- 주요 색상, 간격, 글꼴 크기 등 공통 디자인 토큰은 한 곳에서 관리합니다.
 - **디버깅 로그 & 민감 정보**:
   - `console.log`, `debugger`는 PR 생성 전 반드시 제거합니다.
   - 외부 API 키(카카오맵 앱 키 등)는 `.env` 파일에만 두고 Git 커밋을 금지합니다. 필요한 환경변수 키 이름만 `.env.example`에 기록합니다.

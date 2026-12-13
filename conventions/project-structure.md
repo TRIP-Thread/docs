@@ -1,6 +1,6 @@
 # TRIP Thread · 프로젝트 폴더 및 패키지 구조
 
-> **기준일**: 2026-12-11 · **상태**: BE 확정 / FE 초안 *(유진 님 확인 후 최종 확정)*  
+> **기준일**: 2026-12-13 · **상태**: 확정\
 > **기반 기술**: Backend(`Java 21`, `Spring Boot 4.2.0`, `Maven(mvnw)`, `MyBatis 4.1.0`, `MySQL 8.x`, `Spring Security`, `Spring AI 2.0.2`) · Frontend(`Vue 3`, `Vite`, `JavaScript`, `Vue Router`, `Pinia`, `Axios`)  
 > **연관 문서**: [Backend 코딩 컨벤션](./backend-convention.md) · [Frontend 코딩 컨벤션](./frontend-convention.md) · [논리적 ERD 설계서](../database/논리적_ERD_설계서.md)
 
@@ -137,10 +137,9 @@ domain/{도메인}/
 
 ---
 
-## 3. Frontend (`main-client`) 폴더 구조 *(초안 · 유진 님 컨펌 필요)*
+## 3. Frontend (`main-client`) 폴더 구조
 
-> ⚠️ **검토 요청 (To. 유진 님)**  
-> FE 공통 뼈대(`WBS 2.4`) 담당자인 유진 님이 내일 검토 후 하위 폴더 세분화 및 스타일링 파일 위치(`assets/styles/` vs Tailwind 설정)를 최종 컨펌해 주세요.
+라우트 화면은 `src/views/{도메인}/`, 도메인별 재사용 UI는 `src/components/{도메인}/`에 둡니다. 여러 도메인에서 사용하는 버튼과 모달은 `src/components/common/`에 둡니다.
 
 ```text
 main-client/
@@ -152,7 +151,7 @@ main-client/
 ├── vite.config.js
 ├── package.json
 ├── .eslintrc.cjs (또는 eslint.config.js)
-├── .prettierrc
+├── .prettierrc                         # semi: false
 ├── .env.example                        # VITE_API_BASE_URL, VITE_WS_URL, VITE_KAKAO_MAP_KEY 등
 └── src/
     ├── main.js

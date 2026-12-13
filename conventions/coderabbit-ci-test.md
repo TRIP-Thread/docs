@@ -1,6 +1,6 @@
 # TRIP Thread · CodeRabbit 리뷰 기준 · CI/CD 및 테스트 범위
 
-> **기준일**: 2026-12-11 · **상태**: BE 확정 / FE 초안 *(유진 님 확인 후 최종 확정)*  
+> **기준일**: 2026-12-13 · **상태**: BE 확정 / FE 초기 설정 시 적용 예정\
 > **연관 문서**: [폴더 및 패키지 구조](./project-structure.md) · [Backend 코딩 컨벤션](./backend-convention.md) · [Frontend 코딩 컨벤션](./frontend-convention.md) · [API 및 DTO 규격](./api-convention.md) · [예외 처리 및 에러 코드](./error-handling.md)
 
 ---
@@ -11,7 +11,7 @@
 - **리뷰 강도**: **`chill` 프로필** — 2주 스프린트 일정에서 사소한 스타일 지적 피로를 줄이고, **버그·보안·트랜잭션·도메인 불변식 위반** 위주로 집중 리뷰합니다.
 - **적용 위치**: 각 레포지토리 루트(`main-server/.coderabbit.yaml`, `main-client/.coderabbit.yaml`)에 배치합니다.
   - `main-server/.coderabbit.yaml`은 5단계 BE 초기 세팅 시 함께 커밋합니다.
-  - `main-client/.coderabbit.yaml`은 유진 님 FE 컨펌 및 초기 세팅 시 함께 반영합니다.
+  - `main-client/.coderabbit.yaml`은 프론트엔드 초기 설정 시 반영합니다.
 - **리뷰 활용 원칙**: AI 리뷰는 1차 보조 수단이며, 최종 수용 여부는 작성자와 팀원(2차 리뷰어)이 판단합니다.
 
 ---
@@ -90,9 +90,7 @@ chat:
 
 ---
 
-## 3. Frontend CodeRabbit 기준 (`main-client/.coderabbit.yaml` · 초안)
-
-> ⚠️ **유진 님 확인 필요**: CSS 스타일링 도구 및 ESLint/Prettier 확정 후 `path_instructions`에 스타일 관련 항목을 추가하여 `main-client`에 반영합니다.
+## 3. Frontend CodeRabbit 기준 (`main-client/.coderabbit.yaml`)
 
 ```yaml
 language: "ko-KR"
@@ -120,7 +118,9 @@ reviews:
   path_instructions:
     - path: "src/**/*.vue"
       instructions: |
-        - Vue 3 <script setup> Composition API 일관성 및 SFC 블록 순서(<script setup> -> <template> -> <style scoped>)를 확인하세요.
+        - Vue 3 <script setup> 다음에 <template>을 작성하고, 필요한 경우에만 마지막에 <style scoped>를 두는지 확인하세요.
+        - Tailwind CSS를 기본으로 사용하고, 클래스가 길어져 가독성이 떨어지는 부분은 <style scoped>로 분리했는지 확인하세요.
+        - 라우트 화면은 views/{도메인}/, 도메인별 재사용 UI는 components/{도메인}/, 여러 도메인의 공용 UI는 components/common/에 두는지 확인하세요.
         - v-for에 고유 ID 기반 :key가 지정되었는지(배열 index 지양), v-if와 v-for가 같은 태그에 공존하지 않는지 확인하세요.
         - props를 자식 컴포넌트에서 직접 변경하지 않고 emit으로 전달하는지 확인하세요.
         - 컴포넌트 내부에서 axios를 직접 import/호출하지 않고 src/api/{도메인}.js 모듈을 경유하는지 확인하세요.
@@ -188,7 +188,7 @@ jobs:
 
 > **CI 테스트 격리 원칙**: GitHub Actions 러너에는 외부 MySQL·SMTP·LLM 키가 없으므로, `./mvnw -B test`로 실행되는 기본 단위·슬라이스 테스트는 **외부 네트워크·운영 DB 없이 100% 독립 실행**되어야 합니다. (`@ExtendWith(MockitoExtension.class)`, `@WebMvcTest` 등 활용)
 
-### 4.3 Frontend CI 워크플로우 기준 (`main-client/.github/workflows/ci.yml` · 유진 확인 후 적용)
+### 4.3 Frontend CI 워크플로우 기준 (`main-client/.github/workflows/ci.yml` · 초기 설정 시 적용 예정)
 
 ```yaml
 name: Frontend CI
