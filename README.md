@@ -13,9 +13,9 @@
 
 | 파일 | 설명 | 비고 |
 | --- | --- | --- |
-| [논리적_ERD_설계서.md](./database/논리적_ERD_설계서.md) | 7개 도메인 · 19개 테이블 논리적 ERD 설계서 및 설계 근거 9가지 | v1.2 초기 최종본 |
+| [논리적_ERD_설계서.md](./database/논리적_ERD_설계서.md) | 7개 도메인 · 19개 테이블 논리적 ERD 설계서 및 설계 근거 9가지 | v1.2 (2026-12-14 `pending_guard` 가상 생성 컬럼 반영) |
 | [schema.dbml](./database/schema.dbml) | DBML 설계 원본 (`dbdiagram.io` 호환) | 단일 원본 (SSOT) |
-| [decisions.md](./database/decisions.md) | ERD 설계 결정 기록 (ADR) | v0.1 → v1.2 변경 이력 |
+| [decisions.md](./database/decisions.md) | ERD 설계 결정 기록 (ADR) | v0.1 → v1.2 (2026-12-14 갱신) |
 | [erd_v1.2.png](./database/erd_v1.2.png) · [erd_v1.2.svg](./database/erd_v1.2.svg) | 최신 ERD 다이어그램 이미지 (래스터/벡터) | 이전 버전: `erd_v1.0`, `erd_v1.1` |
 
 ---
@@ -29,7 +29,7 @@
 | [frontend-convention.md](./conventions/frontend-convention.md) | Vue 3 · Vite · JavaScript · Pinia · Axios · Tailwind CSS 코딩 컨벤션 | 확정 |
 | [api-convention.md](./conventions/api-convention.md) | REST API URL·HTTP 상태코드·`ApiResponse`·페이징·JWT/쿠키·업로드·2인 도메인 계약 | 확정 |
 | [error-handling.md](./conventions/error-handling.md) | `ErrorResponse`·`ErrorCode`·`GlobalExceptionHandler`·Security 필터 예외 및 도메인별 에러 코드 표 | 확정 |
-| [coderabbit-ci-test.md](./conventions/coderabbit-ci-test.md) | CodeRabbit 세부 리뷰 기준(`.coderabbit.yaml`) · GitHub Actions CI · 핵심 불변식 테스트 범위 | BE 확정 / FE 적용 예정 |
+| [coderabbit-ci-test.md](./conventions/coderabbit-ci-test.md) | CodeRabbit 세부 리뷰 기준(`.coderabbit.yaml`) · GitHub Actions CI · 핵심 불변식 테스트 범위 | BE/FE 확정 및 적용 완료 |
 
 ---
 

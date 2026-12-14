@@ -1,7 +1,7 @@
 # TRIP Thread ERD 설계 결정 기록 (decisions.md)
 
 > **기준 버전**: Logical ERD v1.2 초기 최종본 (`docs` 레포 `database/schema.dbml`)  
-> **작성일**: 2026-12-09 (최종 갱신: 2026-12-11)  
+> **작성일**: 2026-12-09 (최종 갱신: 2026-12-14 — ERD-04/14 `pending_guard` 가상 생성 컬럼 반영)  
 > **기준 문서**: 노션 [TRIP Thread 제품 기획서 (PRD)](https://app.notion.com/p/431780d7100c81d1b5c0cb2ae76c03a7), [TRIP Thread 비즈니스 정책서](https://app.notion.com/p/431780d7100c814c8e7be04140b4f70f), [TRIP Thread 요구사항 명세서 v1.1](https://app.notion.com/p/328780d7100c8331beb50175263ef4a1)  
 > **대상 DBMS / 스택**: MySQL 8.x · Spring Boot · MyBatis · Spring AI
 

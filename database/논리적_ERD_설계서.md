@@ -1,6 +1,6 @@
 # TRIP Thread 논리적 ERD 설계서 (v1.2 초기 최종본)
 
-> **Notion 원본 동기화**: [TRIP Thread 논리적 ERD 설계서 (v1.2)](https://app.notion.com/p/431780d7100c818dbccac84b16233488) (최종 편집: 2026-12-11 KST)
+> **Notion 원본 동기화**: [TRIP Thread 논리적 ERD 설계서 (v1.2)](https://app.notion.com/p/431780d7100c818dbccac84b16233488) (최종 동기화: 2026-12-14 KST · `docs#6` `pending_guard` 가상 생성 컬럼 반영)
 
 관련 문서 · `plan` 레포 `02-specs/TRIP_Thread_제품_기획서.md` · `02-specs/TRIP_Thread_비즈니스_정책서.md` · `02-specs/TRIP_Thread_요구사항_명세서.md` · `03-flows-and-plan/TRIP_Thread_플로우_차트.pdf` · `03-flows-and-plan/TRIP_Thread_역할_분배.pdf`
 
