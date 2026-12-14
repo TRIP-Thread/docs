@@ -1,6 +1,6 @@
 # TRIP Thread · 프로젝트 폴더 및 패키지 구조
 
-> **기준일**: 2026-12-13 · **상태**: 확정\
+> **기준일**: 2026-12-14 · **상태**: 확정 (BE/FE 초기 환경 적용 완료)\
 > **기반 기술**: Backend(`Java 21`, `Spring Boot 4.2.0`, `Maven(mvnw)`, `MyBatis 4.1.0`, `MySQL 8.x`, `Spring Security`, `Spring AI 2.0.2`) · Frontend(`Vue 3`, `Vite`, `JavaScript`, `Vue Router`, `Pinia`, `Axios`)  
 > **연관 문서**: [Backend 코딩 컨벤션](./backend-convention.md) · [Frontend 코딩 컨벤션](./frontend-convention.md) · [논리적 ERD 설계서](../database/논리적_ERD_설계서.md)
 
@@ -145,22 +145,26 @@ domain/{도메인}/
 main-client/
 ├── .github/workflows/
 │   ├── sync-gitlab.yml                 # SSAFY GitLab 자동 미러링
-│   └── ci.yml                          # PR 린트·빌드 CI (3단계 확정)
-├── .coderabbit.yaml                    # FE AI 코드 리뷰 기준 (3단계 확정)
+│   └── ci.yml                          # PR 린트(Oxlint·ESLint)·포맷·빌드 CI
+├── .coderabbit.yaml                    # FE AI 코드 리뷰 기준
+├── .editorconfig
+├── .oxlintrc.json                      # Oxlint 정적 검사 설정
+├── .prettierrc.json                    # Prettier 포맷 설정 (semi: false)
+├── eslint.config.js                    # ESLint Flat Config (eqeqeq, no-var, no-console 등)
+├── jsconfig.json                       # `@/*` 경로 별칭 설정
 ├── index.html
-├── vite.config.js
+├── vite.config.js                      # 포트 5173 고정(`strictPort: true`), Tailwind CSS 플러그인
 ├── package.json
-├── .eslintrc.cjs (또는 eslint.config.js)
-├── .prettierrc                         # semi: false
-├── .env.example                        # VITE_API_BASE_URL, VITE_WS_URL, VITE_KAKAO_MAP_KEY 등
+├── .env.example                        # VITE_API_BASE_URL (추후 VITE_WS_URL, VITE_KAKAO_MAP_KEY 추가)
 └── src/
     ├── main.js
     ├── App.vue
     ├── api/                            # Axios 인스턴스 + 도메인별 API 함수 모듈
-    │   ├── axios.js                    # 공통 인스턴스 (JWT 첨부, 401 Refresh 인터셉터)
+    │   ├── axios.js                    # 공통 인스턴스 (`withCredentials: true`, 추후 JWT/401 인터셉터)
+    │   ├── health.js                   # 백엔드 헬스체크(`GET /api/v1/health`) 연동
     │   ├── auth.js · user.js · notice.js · place.js · feed.js · ai.js   # [형준]
     │   └── trip.js · invitation.js · chat.js · plan.js                  # [유진]
-    ├── assets/                         # 정적 이미지, 아이콘, 전역 스타일
+    ├── assets/                         # 정적 이미지, 아이콘, 전역 스타일 (`main.css`, Pretendard)
     ├── components/                     # 재사용 UI 컴포넌트 (도메인별 분리)
     │   ├── common/                     # 공용 버튼, 모달, 토스트, 로딩, 빈 상태, 확인 다이얼로그
     │   ├── auth/ · user/ · notice/ · place/ · feed/ · ai/               # [형준]
@@ -171,6 +175,7 @@ main-client/
     ├── stores/                         # Pinia Setup Store (auth.js, ui.js 등 전역 상태만)
     ├── utils/                          # 날짜 포맷, 입력 검증, 에러 코드 파싱 등 순수 함수
     └── views/                          # 라우트 1:1 매핑 페이지 컴포넌트 (도메인별 분리)
+        ├── home/                       # 초기 연결 확인 화면 (`HomeView.vue`)
         ├── auth/ · user/ · notice/ · place/ · feed/ · ai/               # [형준]
         └── trip/ · invitation/ · chat/ · plan/                          # [유진]
 ```
