@@ -283,7 +283,7 @@ Table trip_invitations [headercolor: #287A79] {
   inviter_user_id bigint [not null]
   invitee_user_id bigint [not null]
   status invitation_status [not null, default: 'PENDING']
-  pending_guard tinyint [default: 1]
+  pending_guard tinyint [null, note: 'MySQL VIRTUAL 생성 컬럼. status가 PENDING이면 1, 그 외에는 NULL을 계산한다.']
   responded_at datetime
   created_at datetime [not null]
 
@@ -293,7 +293,7 @@ Table trip_invitations [headercolor: #287A79] {
     (trip_id, status) [name: 'idx_invitations_trip_status']
   }
 
-  Note: '수락형 여행방 초대(INV-01~09). 상태는 PENDING/ACCEPTED/REJECTED 3종. pending_guard는 PENDING일 때 1, ACCEPTED/REJECTED 전환 시 NULL로 변경해 MySQL UNIQUE(NULL 중복 허용 특성)로 거절 이력 보존·재초대 허용과 동시 중복 PENDING 차단을 DB 레벨에서 함께 보장. 탈퇴자 관련 PENDING은 상태를 바꾸지 않고 조회·수락 단계에서 처리: 초대 대상 탈퇴 시 보낸 초대 목록에서 제외(로그인 불가로 수락 불가), 초대자 탈퇴 시 방이 활성이면 초대 유효·초대자는 "탈퇴한 사용자"로 표시. 방 논리 삭제(trips.deleted_at) 시 PENDING은 수락·거절 불가.'
+  Note: '수락형 여행방 초대(INV-01~09). 상태는 PENDING/ACCEPTED/REJECTED 3종. MySQL은 status를 기준으로 pending_guard를 PENDING이면 1, ACCEPTED/REJECTED면 NULL로 계산한다. 기존 복합 MySQL UNIQUE(NULL 중복 허용 특성)로 거절 이력 보존·재초대 허용과 동시 중복 PENDING 차단을 DB 레벨에서 함께 보장. 탈퇴자 관련 PENDING은 상태를 바꾸지 않고 조회·수락 단계에서 처리: 초대 대상 탈퇴 시 보낸 초대 목록에서 제외(로그인 불가로 수락 불가), 초대자 탈퇴 시 방이 활성이면 초대 유효·초대자는 "탈퇴한 사용자"로 표시. 방 논리 삭제(trips.deleted_at) 시 PENDING은 수락·거절 불가.'
 }
 
 // =========================================================
