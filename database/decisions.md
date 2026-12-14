@@ -37,8 +37,8 @@
 - **근거**: 공통·사진별 장소 모드 모두 **모든 이미지에 장소 1개 필수**이며, 게시물 수정은 **본문만 허용**되어 이미지-장소 매핑이 생성 후 불변이다. `post_places`를 중복 유지하면 동기화 오류 위험만 생기므로 `post_images`가 유일한 원천(SSOT)이 되는 편이 안전하다.
 
 ### ERD-04. 수락형 초대 중복 방지 (`trip_invitations.pending_guard`)
-- **결정**: `status`(`PENDING`/`ACCEPTED`/`REJECTED`) 외에 nullable `pending_guard tinyint` 컬럼을 두고 `UNIQUE(trip_id, invitee_user_id, pending_guard)`를 적용한다.
-- **근거**: 거절 이력을 보존한 채 재초대를 허용해야 하므로 단순 `UNIQUE(trip_id, invitee_user_id)`는 사용할 수 없고, MySQL은 부분 유니크 인덱스(`WHERE status = 'PENDING'`)를 지원하지 않는다. `PENDING`일 때만 `1`, `ACCEPTED`/`REJECTED` 전환 시 `NULL`을 저장하면 MySQL이 `NULL` 중복을 허용하는 특성을 활용해 **재초대 이력 보존 + 동시 중복 PENDING 차단을 DB 레벨에서 동시 달성**한다.
+- **결정**: `status`(`PENDING`/`ACCEPTED`/`REJECTED`)에서 계산하는 nullable `TINYINT` 가상 생성 컬럼 `pending_guard`를 두고 `UNIQUE(trip_id, invitee_user_id, pending_guard)`를 적용한다. 초대 생성과 상태 전이 쿼리의 쓰기 대상에서 `pending_guard`를 제외한다.
+- **근거**: 거절 이력을 보존한 채 재초대를 허용해야 하므로 단순 `UNIQUE(trip_id, invitee_user_id)`는 사용할 수 없고, MySQL은 부분 유니크 인덱스(`WHERE status = 'PENDING'`)를 지원하지 않는다. MySQL은 `PENDING`이면 `1`, `ACCEPTED` 또는 `REJECTED`면 `NULL`을 계산한다. 복합 고유 키는 대기 초대의 중복을 막고, `NULL`이 포함된 완료 이력은 여러 건을 허용한다. 가상 생성 컬럼으로 상태와 가드 값의 일치를 모든 쓰기 경로에서 보장한다.
 
 ### ERD-05. 멤버 재입장 시 과거 대화 차단 + 읽지 않은 메시지 커서 (`trip_members`)
 - **결정**. `(trip_id, user_id)` `UNIQUE`를 유지하고 이탈 시 `left_at`을 기록한다. 재입장 시 기존 행의 `joined_at`과 `joined_after_message_id`를 갱신하고 `left_at`과 `last_read_message_id`를 `NULL`로 초기화한다.
@@ -95,7 +95,7 @@
      - `chat_messages`: `TEXT` → `content` 필수(공백 불가)·`post_id` `NULL` / `POST_SHARE` → `post_id` 필수·`chat_message_places` 1~5행 / `PLACE_SHARE` → `post_id` `NULL`·`chat_message_places` 정확히 1행
      - `trips`: `start_date <= end_date`
      - `trip_plan_places`: `(day_number IS NULL AND visit_order IS NULL)` 또는 `(day_number >= 1 AND visit_order >= 1)`
-     - `trip_invitations`: `status = 'PENDING'` ↔ `pending_guard = 1`, `ACCEPTED`/`REJECTED` ↔ `pending_guard IS NULL`
+   - 초대의 `status`와 `pending_guard` 간 일치는 ERD-04의 가상 생성 컬럼으로 DB에서 보장한다.
   2. 탈퇴자 관련 `PENDING` 초대는 기존 초대 상태 3종(`PENDING`/`ACCEPTED`/`REJECTED`)을 변경하지 않고 조회·수락 단계에서 처리한다. 초대 대상이 탈퇴한 경우 보낸 초대 목록에서 제외(탈퇴 계정 로그인 불가로 수락 불가)하고, 초대자가 탈퇴한 경우 여행방이 활성 상태라면 초대는 유효하며 초대자는 `"탈퇴한 사용자"`로 표시한다.
 
 ---
@@ -116,9 +116,9 @@
 
 ## 3. DB 제약조건 vs 서비스 계층 검증 경계
 
-| 구분 | DB 제약조건으로 보장 | 서비스 계층(트랜잭션)에서 검증 |
+| 구분 | DB에서 보장 (제약조건 및 생성 컬럼) | 서비스 계층(트랜잭션)에서 검증 |
 | --- | --- | --- |
 | **회원·인증·공지** | `users.email`/`nickname` 영구 UNIQUE, `refresh_tokens.token_hash` UNIQUE | 비밀번호 최소 8자·해시 검증, 탈퇴 시 현재 비밀번호 재입력 확인·탈퇴 계정 로그인 및 재사용 차단, 프로필 사진(`jpg/jpeg/png/webp`·5MB·삭제 시 `NULL` 복귀), `ADMIN` 공지 쓰기 권한, SMTP 6자리 이메일 인증 코드 중복 선검사·목적(`SIGNUP`/`PASSWORD_RESET`)·5분 만료·60초 쿨타임·인증 완료(`verified_at`)·1회 사용(`used_at`) 검증, 탈퇴 시 4개 도메인 연쇄 논리 처리 |
 | **장소·피드** | `places(external_provider, external_id)` UNIQUE, `post_images.place_id` NOT NULL, `post_images(post_id, sort_order)` UNIQUE, `post_likes`/`place_bookmarks` 복합 PK | TourAPI 6개 필수 필드 정제·`places.category` 영문 코드 통일(Java `enum PlaceCategory`: `ATTRACTION`/`CAFE`/`RESTAURANT` 등), 이미지 1~5장·형식·5MB 검증, `is_ai_generated=false`일 때 `author_id` 필수, 게시물 본문만 수정 허용, 논리 삭제 필터링 |
-| **여행방·초대·채팅** | `trip_members(trip_id, user_id)` UNIQUE, `trip_invitations(trip_id, invitee_user_id, pending_guard)` UNIQUE, `chat_messages(trip_id, id)` UNIQUE 및 복합 FK, `joined_at`/`chat_messages.created_at` `datetime(3)` | `start_date <= end_date`·기간 변경 낙관적 락(409), 자기 자신·활성 멤버 초대 차단, `status`↔`pending_guard` 일치, 대상자 본인 응답·수락 멱등성, 동시에 대기 중인 마지막 이탈 우선·방 삭제 후 수락 차단, 탈퇴자 관련 `PENDING` 초대 조회/표시 처리(대상 탈퇴 시 보낸 목록 제외·초대자 탈퇴 시 활성 방 유효/"탈퇴한 사용자" 표시), `chat_messages` 유형별 필수값(`TEXT`: `content` 필수·`post_id` NULL / `POST_SHARE`: `post_id` 필수·스냅샷 1~5행 / `PLACE_SHARE`: `post_id` NULL·스냅샷 1행), `joined_after_message_id` 기준 채팅 조회·방 진입 시 읽음 갱신·공유 장소 최근 공유순 조회 |
+| **여행방·초대·채팅** | `trip_members(trip_id, user_id)` UNIQUE, `trip_invitations.pending_guard` 가상 생성 컬럼 및 `UNIQUE(trip_id, invitee_user_id, pending_guard)`, `chat_messages(trip_id, id)` UNIQUE 및 복합 FK, `joined_at`/`chat_messages.created_at` `datetime(3)` | `start_date <= end_date`·기간 변경 낙관적 락(409), 초대 권한 검증, 자기 자신·활성 멤버 초대 차단, 대상자 본인 응답·대기 상태 전이 검증·수락 멱등성, 동시에 대기 중인 마지막 이탈 우선·방 삭제 후 수락 차단, 탈퇴자 관련 `PENDING` 초대 조회/표시 처리(대상 탈퇴 시 보낸 목록 제외·초대자 탈퇴 시 활성 방 유효/"탈퇴한 사용자" 표시), `chat_messages` 유형별 필수값(`TEXT`: `content` 필수·`post_id` NULL / `POST_SHARE`: `post_id` 필수·스냅샷 1~5행 / `PLACE_SHARE`: `post_id` NULL·스냅샷 1행), `joined_after_message_id` 기준 채팅 조회·방 진입 시 읽음 갱신·공유 장소 최근 공유순 조회 |
 | **공동 일정·AI** | `trip_plan_places(trip_id, place_id)` UNIQUE, `ai_itinerary_places(ai_itinerary_id, place_id)` UNIQUE, `ai_itinerary_places.ai_itinerary_id` `ON DELETE CASCADE`, `places.id` FK | `day_number`와 `visit_order`의 동시 NULL/양수 정합성 및 `1..total_days` 범위, `trips.planning_version` 낙관적 락(HTTP 409), `trips` 행 `SELECT ... FOR UPDATE` 기반 동시 생성 1건(타임아웃 30초+여유 경과 `RUNNING` 만료 간주) 및 `SAVED` 최대 3개 한도(`DRAFT` 재저장 유지·MVP 미정리), `user_prompt` 최대 500자·`title` 최대 100자, Spring AI 읽기 전용 Tool 권한 검증, 회원별 분당 5/일 20 호출 상한 |
