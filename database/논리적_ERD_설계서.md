@@ -59,13 +59,13 @@
 
 - **해결해야 하는 까다로운 규칙**: ① 거절(`REJECTED`)된 초대 이력은 보존한 채 같은 사람을 **다시 초대**할 수 있어야 한다. ② 그런데 동시에 같은 방·같은 사람에게 **`PENDING` 초대가 2개 생기면 안 된다**.
 - **MySQL의 제약**: `UNIQUE(trip_id, invitee_user_id)`를 그냥 걸면 한 번 거절당한 사람을 재초대할 수 없다. 반대로 PostgreSQL과 달리 MySQL은 `WHERE status = 'PENDING'` 같은 부분 유니크 인덱스를 기본 지원하지 않는다.
-- **해결 방법 (MySQL 실무 정석 패턴)**: nullable 컬럼 `pending_guard`를 두고 `UNIQUE(trip_id, invitee_user_id, pending_guard)`를 건다. MySQL은 **`UNIQUE` 인덱스에서 `NULL`은 서로 다른 값으로 취급해 중복을 허용**한다!
+- **해결 방법**. MySQL이 `status`에서 계산하는 가상 생성 컬럼 `pending_guard`를 두고 `UNIQUE(trip_id, invitee_user_id, pending_guard)`를 적용한다. `PENDING`이면 `1`을 계산해 중복을 차단한다. 수락 또는 거절하면 `NULL`을 계산하며, MySQL의 고유 인덱스는 `NULL`이 포함된 키의 중복을 허용한다.
 
 | 시점 | 행 상태 (`status`) | `pending_guard` | 유니크 키 `(trip_id, invitee, pending_guard)` | 결과 |
 | --- | --- | --- | --- | --- |
 | 1. 첫 초대 발송 | `PENDING` | `1` | `(10, 5, 1)` | 등록 성공 |
 | 2. 동시 중복 초대 시도 | `PENDING` | `1` | `(10, 5, 1)` 충돌! | **DB 레벨 자동 차단** |
-| 3. 상대방 거절 | `REJECTED` | `NULL` | `(10, 5, NULL)` | 거절 이력 보존, 락 해제 |
+| 3. 상대방 거절 | `REJECTED` | `NULL` | `(10, 5, NULL)` | 거절 이력 보존, 새 대기 초대 가능 |
 | 4. 같은 상대 재초대 | `PENDING` | `1` | `(10, 5, 1)` | 새 행 등록 성공! |
 
 ### 이유 5. 멤버 재입장 시 과거 대화 차단 + 읽지 않은 메시지(`trip_members`)
@@ -124,7 +124,7 @@
 
 - **`trips`** (`users 1 : N trips`): 여행방·전용 채팅방·공동 일정을 하나로 통합한 루트 테이블. `planning_version`으로 일정 전체 단위 낙관적 락을 관리하며, 마지막 멤버가 이탈하면 `deleted_at`에 시각을 기록해 논리 삭제한다.
 - **`trip_members`** (`trips 1 : N trip_members`, `users 1 : N trip_members`). `UNIQUE(trip_id, user_id)`로 중복 참여를 차단한다. 활성 멤버는 `left_at IS NULL`이고, `joined_at`은 현재 참여 시각이다. `joined_after_message_id`는 참여 시 확정하는 조회 경계이고, `last_read_message_id`는 방 진입 시 갱신하는 읽음 위치다. 둘 다 같은 방의 메시지를 참조한다.
-- **`trip_invitations`** (`trips 1 : N trip_invitations`, `users 1 : N trip_invitations`): 수락형 초대(`PENDING`/`ACCEPTED`/`REJECTED`). `pending_guard`(`PENDING=1`, 완료=`NULL`) + `UNIQUE(trip_id, invitee_user_id, pending_guard)` 조합으로 거절 이력을 남기면서 재초대를 허용하고 동시 중복 `PENDING`을 DB에서 막는다. 탈퇴자 관련 `PENDING` 초대는 상태 변경 없이 조회·수락 단계에서 처리한다(대상자 탈퇴 시 보낸 목록 제외, 초대자 탈퇴 시 방이 활성이면 유효·`"탈퇴한 사용자"` 표시).
+- **`trip_invitations`** (`trips 1 : N trip_invitations`, `users 1 : N trip_invitations`): 수락형 초대(`PENDING`/`ACCEPTED`/`REJECTED`). MySQL이 계산하는 가상 생성 컬럼 `pending_guard`(`PENDING=1`, 완료=`NULL`)와 `UNIQUE(trip_id, invitee_user_id, pending_guard)` 조합으로 거절 이력을 남기면서 재초대를 허용하고 동시 중복 `PENDING`을 DB에서 막는다. 탈퇴자 관련 `PENDING` 초대는 상태 변경 없이 조회·수락 단계에서 처리한다(대상자 탈퇴 시 보낸 목록 제외, 초대자 탈퇴 시 방이 활성이면 유효·`"탈퇴한 사용자"` 표시).
 
 ### 5. 실시간 채팅 · 공유 장소 스냅샷 (chat_messages, chat_message_places)
 
@@ -151,11 +151,11 @@
 
 데이터 무결성을 어디까지 DB에 맡기고 어디부터 Spring 서비스 트랜잭션에서 검증할지 명확히 구분했다.
 
-| 도메인 | DB 제약조건으로 강제 (PK / FK / UNIQUE / NOT NULL) | Spring 서비스 · 트랜잭션 계층에서 검증 |
+| 도메인 | DB에서 보장 (제약조건 및 생성 컬럼) | Spring 서비스 · 트랜잭션 계층에서 검증 |
 | --- | --- | --- |
 | **회원·인증·공지** | `users.email`/`nickname` 영구 UNIQUE, `refresh_tokens.token_hash` UNIQUE | 비밀번호 최소 8자·해시 검증, 탈퇴 시 현재 비밀번호 재입력 확인·탈퇴 계정 로그인 및 재사용 차단, 프로필 이미지(`jpg/jpeg/png/webp`·5MB·삭제 시 `NULL` 복귀), `ADMIN` 공지 쓰기 권한, SMTP 6자리 이메일 인증 코드 중복 선검사·목적(`SIGNUP`/`PASSWORD_RESET`)·5분 만료·60초 쿨타임·인증 완료(`verified_at`)·1회 사용(`used_at`) 검증, 탈퇴 시 여행방 이탈·게시물 논리 삭제·토큰 무효화 원자적 연동 |
 | **장소·피드** | `places(external_provider, external_id)` UNIQUE, `post_images.place_id` NOT NULL, `post_images(post_id, sort_order)` UNIQUE, `post_likes`/`place_bookmarks` 복합 PK | TourAPI 필수 6필드 누락 필터링·`places.category` 영문 코드 통일(Java `enum PlaceCategory`: `ATTRACTION`/`CAFE`/`RESTAURANT` 등), 이미지 1~5장·형식(`jpg/jpeg/png/webp`)·5MB 검증, `is_ai_generated=false` 시 `author_id` 필수, 본문만 수정 허용(최대 1,000자), 삭제 글 조회 제외 |
-| **여행방·초대·채팅** | `trip_members(trip_id, user_id)` UNIQUE, `trip_invitations(trip_id, invitee_user_id, pending_guard)` UNIQUE, `chat_messages(trip_id, id)` UNIQUE 및 복합 FK, `joined_at`/`chat_messages.created_at` `datetime(3)` | `start_date <= end_date`·기간 변경 낙관적 락(409), 자기 자신·활성 멤버 초대 차단, `status`↔`pending_guard` 일치, 대상자 본인 응답·수락 멱등성, 마지막 이탈과 초대 수락이 동시에 대기하면 이탈 우선·방 삭제 후 수락 차단, 탈퇴자 관련 `PENDING` 초대 처리(대상 탈퇴 시 보낸 목록 제외·초대자 탈퇴 시 활성 방 유효/"탈퇴한 사용자" 표시), `chat_messages` 유형별 필수값(`TEXT`/`POST_SHARE`/`PLACE_SHARE`), `joined_after_message_id` 기반 채팅 조회 제한·방 진입 시 읽음 갱신·공유 장소 최근 공유순 정렬 |
+| **여행방·초대·채팅** | `trip_members(trip_id, user_id)` UNIQUE, `trip_invitations.pending_guard` 가상 생성 컬럼 및 `UNIQUE(trip_id, invitee_user_id, pending_guard)`, `chat_messages(trip_id, id)` UNIQUE 및 복합 FK, `joined_at`/`chat_messages.created_at` `datetime(3)` | `start_date <= end_date`·기간 변경 낙관적 락(409), 초대 권한 검증, 자기 자신·활성 멤버 초대 차단, 대상자 본인 응답·대기 상태 전이 검증·수락 멱등성, 마지막 이탈과 초대 수락이 동시에 대기하면 이탈 우선·방 삭제 후 수락 차단, 탈퇴자 관련 `PENDING` 초대 처리(대상 탈퇴 시 보낸 목록 제외·초대자 탈퇴 시 활성 방 유효/"탈퇴한 사용자" 표시), `chat_messages` 유형별 필수값(`TEXT`/`POST_SHARE`/`PLACE_SHARE`), `joined_after_message_id` 기반 채팅 조회 제한·방 진입 시 읽음 갱신·공유 장소 최근 공유순 정렬 |
 | **공동 일정·AI** | `trip_plan_places(trip_id, place_id)` UNIQUE, `ai_itinerary_places(ai_itinerary_id, place_id)` UNIQUE, `ai_itinerary_places.ai_itinerary_id` `ON DELETE CASCADE`, `places.id` FK | `day_number`·`visit_order` 동시 NULL/양수 정합성 및 `1..total_days` 범위, `trips.planning_version` 낙관적 락(HTTP 409), `trips` 행 `SELECT ... FOR UPDATE` 기반 동시 생성 1건(30초+여유 경과 `RUNNING` 만료 간주) 및 `SAVED` 최대 3개 한도(`DRAFT` 재저장 유지·MVP 미정리), `user_prompt` 최대 500자·`title` 최대 100자, Spring AI 읽기 전용 Tool 권한 강제, 회원별 분당 5/일 20 호출 상한 |
 
 ## 6. 기존 ERD v0.1 (2차 기획 기준) 대비 변경 내역
