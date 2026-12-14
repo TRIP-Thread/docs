@@ -24,7 +24,7 @@
 | [place-feed.md](./place-feed.md)             | `PLACE` (장소 탐색·상세·요약·저장) · `FEED` (피드·좋아요) · `BOOT` (초기 구축 운영 규격) |  13 (+운영)   | 배형준 |
 | [ai-itinerary.md](./ai-itinerary.md)         | `AI` (추천 일정 생성·재생성·저장·조회·삭제) + 유진 `apply-ai` 연동 계약                  |       6       | 배형준 |
 | [trip-invitation.md](./trip-invitation.md)   | `TRIP` (여행방·기간, 요구사항 `ROOM`) · `INV` (수락형 초대)                              |      10       | 양유진 |
-| _(추가 예정)_ `chat-stomp.md`                | `CHAT` (REST 내역·공유·모아보기 + WebSocket/STOMP 규격)                                  |       -       | 양유진 |
+| [chat-stomp.md](./chat-stomp.md)             | `CHAT` (채팅 내역·읽음·공유·공유 장소 모아보기 및 WebSocket/STOMP)                       |   4 (REST)    | 양유진 |
 | [plan.md](./plan.md)                         | `PLAN` (공동 일정 조회·장소 관리·방문 순서·낙관적 락) · `AI` (추천 일정 적용)            |       6       | 양유진 |
 
 ---
@@ -104,7 +104,7 @@
 
 ---
 
-## 4. 양유진 담당 P0 엔드포인트 인덱스 (총 16개)
+## 4. 양유진 담당 P0 엔드포인트 인덱스 (총 20개)
 
 ### 4.1 여행방 (5개) — [상세 보기](./trip-invitation.md#1-여행방)
 
@@ -138,3 +138,14 @@
 | 57  | `POST`  | `/api/v1/trips/{tripId}/plan/apply-ai`                | AI 추천 일정으로 DAY 배치 교체 및 초과 DAY 장소의 후보지 이동 | Auth(활성 멤버) | `AI-16`~`AI-19`                            |
 
 공동 일정 변경 API에는 `expectedVersion`이 필요하며, 버전이 다르면 `409 PLAN_VERSION_CONFLICT`를 반환한다 (`PLAN-15`~`PLAN-17`).
+
+### 4.4 채팅·공유 (REST 4개) — [상세 보기](./chat-stomp.md#2-rest)
+
+|  #  | Method | Path                                    | 요약                                                           |      권한       | 요구사항                                                         |
+| :-: | :----: | --------------------------------------- | -------------------------------------------------------------- | :-------------: | ---------------------------------------------------------------- |
+| 58  | `GET`  | `/api/v1/trips/{tripId}/messages`       | 현재 참여 경계 이후 채팅 내역 조회 (커서 페이징)               | Auth(활성 멤버) | `CHAT-02`, `CHAT-05`, `CHAT-08`, `CHAT-11`, `CHAT-14`, `CHAT-17` |
+| 59  | `POST` | `/api/v1/trips/{tripId}/messages/read`  | 채팅방 진입 시 최신 조회 가능 메시지까지 읽음 처리             | Auth(활성 멤버) | `CHAT-16`                                                        |
+| 60  | `POST` | `/api/v1/trips/{tripId}/messages/share` | 장소·게시물을 공유하고 공유 시점의 장소 참조 저장              | Auth(활성 멤버) | `CHAT-06`~`CHAT-08`, `PLACE-08`, `FEED-14`~`FEED-15`             |
+| 61  | `GET`  | `/api/v1/trips/{tripId}/shared-places`  | 수락 전 공유 장소까지 포함해 장소별 중복 제거·최근 공유순 조회 | Auth(활성 멤버) | `CHAT-09`~`CHAT-14`                                              |
+
+채팅방 목록은 [여행방 목록 API](./trip-invitation.md#11-get-trips)를 재사용한다. 실시간 텍스트 전송과 메시지 구독은 [WebSocket 및 STOMP 규격](./chat-stomp.md#4-websocket-및-stomp)을 따른다.
