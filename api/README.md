@@ -1,4 +1,4 @@
-# TRIP Thread · REST API 명세서 (배형준 담당 도메인 · P0)
+# TRIP Thread · REST API 명세서 (P0)
 
 > **기준일**: 2026-12-11 · **버전**: v1.0 (P0 MVP 기준선)  
 > **기반 SSOT**: [요구사항 명세서 v1.1](../../plan/02-specs/TRIP_Thread_요구사항_명세서.md) · [비즈니스 정책서](../../plan/02-specs/TRIP_Thread_비즈니스_정책서.md) · [논리적 ERD 설계서 v1.2](../database/논리적_ERD_설계서.md) · [API 및 DTO 규격](../conventions/api-convention.md) · [예외 처리 및 에러 코드](../conventions/error-handling.md)
@@ -23,7 +23,7 @@
 | [auth-user-notice.md](./auth-user-notice.md) | `AUTH` (회원·인증) · `USER` (프로필·검색·탈퇴) · `NOTICE` (공지사항) | 22 | 배형준 |
 | [place-feed.md](./place-feed.md) | `PLACE` (장소 탐색·상세·요약·저장) · `FEED` (피드·좋아요) · `BOOT` (초기 구축 운영 규격) | 13 (+운영) | 배형준 |
 | [ai-itinerary.md](./ai-itinerary.md) | `AI` (추천 일정 생성·재생성·저장·조회·삭제) + 유진 `apply-ai` 연동 계약 | 6 | 배형준 |
-| *(추가 예정)* `trip-invitation.md` | `TRIP` (여행방·기간) · `INV` (수락형 초대) | - | 양유진 |
+| [trip-invitation.md](./trip-invitation.md) | `TRIP` (여행방·기간, 요구사항 `ROOM`) · `INV` (수락형 초대) | 10 | 양유진 |
 | *(추가 예정)* `chat-stomp.md` | `CHAT` (REST 내역·공유·모아보기 + WebSocket/STOMP 규격) | - | 양유진 |
 | *(추가 예정)* `plan.md` | `PLAN` (후보지·DAY 관리·낙관적 락·AI 적용) | - | 양유진 |
 
@@ -101,3 +101,27 @@
 | 39 | `GET` | `/api/v1/trips/{tripId}/ai-itineraries` | 여행방 저장(`SAVED`) AI 일정 목록 조회 | Auth(멤버) | `AI-13` |
 | 40 | `GET` | `/api/v1/trips/{tripId}/ai-itineraries/{aiItineraryId}` | AI 추천 일정 단건 상세 조회 (읽기 전용) | Auth(멤버) | `AI-07`, `08`, `14` |
 | 41 | `DELETE` | `/api/v1/trips/{tripId}/ai-itineraries/{aiItineraryId}` | 저장된 AI 일정 삭제 | Auth(멤버) | `AI-15` |
+
+---
+
+## 4. 양유진 담당 P0 엔드포인트 인덱스 (여행방·초대 10개)
+
+### 4.1 여행방 (5개) — [상세 보기](./trip-invitation.md#1-여행방)
+
+| # | Method | Path | 요약 | 권한 | 요구사항 |
+| :-: | :-: | --- | --- | :-: | --- |
+| 42 | `GET` | `/api/v1/trips` | 내 여행방 목록 및 최근 메시지·미확인 수 조회 | Auth | `ROOM-01`, `ROOM-04`, `CHAT-01`, `CHAT-16`, `PLACE-09` |
+| 43 | `POST` | `/api/v1/trips` | 여행방 생성 및 생성자 멤버 등록 | Auth | `ROOM-02`~`ROOM-04` |
+| 44 | `GET` | `/api/v1/trips/{tripId}` | 여행방 상세·활성 멤버·대기 초대 조회 | Auth(활성 멤버) | `ROOM-05`~`ROOM-07` |
+| 45 | `PATCH` | `/api/v1/trips/{tripId}/period` | 여행 기간 변경 및 초과 DAY 장소의 후보지 이동 | Auth(활성 멤버) | `ROOM-06`, `ROOM-10`, `PLAN-02`, `PLAN-15`~`PLAN-17` |
+| 46 | `DELETE` | `/api/v1/trips/{tripId}/members/me` | 여행방 나가기 및 마지막 멤버 이탈 처리 | Auth(활성 멤버) | `ROOM-08`, `ROOM-09`, `CHAT-04` |
+
+### 4.2 초대 (5개) — [상세 보기](./trip-invitation.md#2-초대)
+
+| # | Method | Path | 요약 | 권한 | 요구사항 |
+| :-: | :-: | --- | --- | :-: | --- |
+| 47 | `POST` | `/api/v1/trips/{tripId}/invitations` | 초대 발송 및 거절 후 재초대 | Auth(활성 멤버) | `INV-01`~`INV-03`, `INV-09` |
+| 48 | `GET` | `/api/v1/invitations/received` | 내 받은 대기 초대 목록 조회 | Auth(받은 본인) | `INV-04` |
+| 49 | `GET` | `/api/v1/invitations/sent` | 내 보낸 초대 목록 및 상태 조회 | Auth(보낸 본인) | `INV-07`, `INV-09` |
+| 50 | `POST` | `/api/v1/invitations/{invitationId}/accept` | 초대 수락·멤버 등록·채팅 조회 경계 기록 | Auth(초대 대상자) | `INV-05`, `INV-08`, `ROOM-09` |
+| 51 | `POST` | `/api/v1/invitations/{invitationId}/reject` | 초대 거절 | Auth(초대 대상자) | `INV-06`, `INV-08` |
