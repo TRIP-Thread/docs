@@ -11,7 +11,7 @@
 - **성공 응답**: `ApiResponse<T>` (`{ success: true, data, timestamp }`) — 삭제·로그아웃·해제 포함 `200 OK` (`data: null`), 신규 리소스 생성은 `201 Created`
 - **실패 응답**: `ErrorResponse` (`{ success: false, code, message, errors?, details?, timestamp }`)
 - **인증 헤더**: `Authorization: Bearer {accessToken}` _(Refresh Token은 `HttpOnly` 쿠키 `refreshToken` 사용)_
-- **시간 포맷**: 날짜 `YYYY-MM-DD`, 시각 ISO-8601 KST(`yyyy-MM-dd'T'HH:mm:ss+09:00`)
+- **시간 포맷** · 날짜는 `YYYY-MM-DD`, 시각은 ISO-8601 KST(`+09:00`). 채팅 메시지의 `createdAt`은 밀리초 단위, 공유 장소의 `lastSharedAt`은 초 단위.
 - **오프셋 페이징**: `page=0`(0-based), `size=20`(최대 50) → `PageResponse<T>`
 
 ---
