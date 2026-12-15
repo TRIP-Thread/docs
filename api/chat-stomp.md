@@ -15,7 +15,7 @@
 | REST 기본 경로 | `/api/v1`                                                                                 |
 | 인증·권한      | `Authorization: Bearer {accessToken}`. 해당 방의 활성 멤버만 접근                         |
 | 성공·실패      | 성공은 `ApiResponse<T>`, 실패는 `ErrorResponse`                                           |
-| 채팅 시각      | ISO-8601 KST, 밀리초 포함. 예시 `2026-12-14T14:15:07.310+09:00`                           |
+| 채팅 메시지 시각 | ISO-8601 KST, 밀리초 포함. 예시 `2026-12-14T14:15:07.310+09:00`                           |
 | 방 접근 실패   | 존재하지 않거나 삭제된 방은 `404 TRIP_NOT_FOUND`, 활성 방의 비멤버는 `403 TRIP_FORBIDDEN` |
 | 목록           | 결과가 없으면 `[]`                                                                        |
 
@@ -113,7 +113,8 @@
 | 항목      | 규칙                                                                                 |
 | --------- | ------------------------------------------------------------------------------------ |
 | 집계 범위 | 같은 방의 전체 `chat_message_places` 참조                                            |
-| 중복 제거 | `placeId`마다 한 항목. `lastSharedAt`은 해당 장소의 가장 최근 공유 시각              |
+| 중복 제거 | 같은 방에서 `placeId`마다 한 항목 |
+| 공유 시각 | `lastSharedAt`은 해당 방·장소의 `MAX(chat_message_places.created_at)`. `yyyy-MM-dd'T'HH:mm:ss+09:00` 형식으로 반환 |
 | 정렬      | `lastSharedAt` 내림차순, 동률이면 `placeId` 내림차순                                 |
 | 페이징    | `page`는 0 이상, 기본 0. `size`는 1~50, 기본 20                                      |
 | `200 OK`  | `PageResponse<SharedPlaceItem>`. 각 항목은 `ChatPlace`의 필드 및 `lastSharedAt` 포함 |
@@ -125,11 +126,11 @@
   "placeId": 12,
   "name": "협재해수욕장",
   "category": "ATTRACTION",
-  "thumbnailUrl": null,
+  "thumbnailUrl": "https://example.com/places/hyeopjae.jpg",
   "latitude": 33.3939,
   "longitude": 126.2397,
   "registration": { "status": "DAY", "dayNumber": 2 },
-  "lastSharedAt": "2026-12-14T14:17:00.115+09:00"
+  "lastSharedAt": "2026-12-14T14:17:00+09:00"
 }
 ```
 
@@ -149,7 +150,7 @@
 | `PLACE_SHARE` | `null`                  | `null`       | `ChatPlace` 1개                         |
 | `POST_SHARE`  | `null`                  | `SharedPost` | 공유 당시 고유 장소의 `ChatPlace` 1~5개 |
 
-- **`ChatPlace`** · `placeId`, `name`, `category`, `thumbnailUrl`, `latitude`, `longitude`, `registration`. `registration`은 [공동 일정 등록 상태 DTO](./plan.md#장소-등록-상태-dto)를 사용한다. 내역이나 공유 장소를 다시 조회하면 현재 상태를 반환한다.
+- **`ChatPlace`** · `placeId`, `name`, `category`, `thumbnailUrl`, `latitude`, `longitude`, `registration`. 장소의 `thumbnailUrl`은 URL 문자열로 항상 반환한다. `registration`은 [공동 일정 등록 상태 DTO](./plan.md#장소-등록-상태-dto)를 사용한다. 내역이나 공유 장소를 다시 조회하면 현재 상태를 반환한다.
 - **`SharedPost`** · `postId`, `deleted`, `authorNickname`, `contentPreview`, `thumbnailUrl`. 채팅 내역을 다시 조회할 때 `FeedService.getPostShareData`로 원본의 현재 삭제 여부를 확인한다. 원본이 삭제됐으면 `deleted: true`와 저장된 `postId`를 반환하고, 작성자 이름·미리보기·썸네일은 `null`로 설정한다.
 - **장소 참조** · `places`는 메시지에 저장된 `chat_message_places`를 기준으로 채운다. 피드 서비스가 삭제된 원본의 장소를 내려주지 않아도 채팅 카드와 모아보기의 장소는 유지한다.
 - **이미 열린 카드** · 원본을 열 때 `404 FEED_POST_NOT_FOUND`를 받으면 게시물 영역만 이용 불가로 전환한다. 카드의 장소 영역은 유지한다.
