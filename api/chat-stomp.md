@@ -15,7 +15,7 @@
 | REST 기본 경로 | `/api/v1`                                                                                 |
 | 인증·권한      | `Authorization: Bearer {accessToken}`. 해당 방의 활성 멤버만 접근                         |
 | 성공·실패      | 성공은 `ApiResponse<T>`, 실패는 `ErrorResponse`                                           |
-| 채팅 시각      | ISO-8601 KST, 밀리초 포함. 예시 `2026-12-14T14:15:07.310+09:00`                           |
+| 채팅 메시지 시각 | ISO-8601 KST, 밀리초 포함. 예시 `2026-12-14T14:15:07.310+09:00`                           |
 | 방 접근 실패   | 존재하지 않거나 삭제된 방은 `404 TRIP_NOT_FOUND`, 활성 방의 비멤버는 `403 TRIP_FORBIDDEN` |
 | 목록           | 결과가 없으면 `[]`                                                                        |
 
@@ -113,7 +113,7 @@
 | 항목      | 규칙                                                                                 |
 | --------- | ------------------------------------------------------------------------------------ |
 | 집계 범위 | 같은 방의 전체 `chat_message_places` 참조                                            |
-| 중복 제거 | `placeId`마다 한 항목. `lastSharedAt`은 해당 장소의 가장 최근 공유 시각              |
+| 중복 제거 | `placeId`마다 한 항목. `lastSharedAt`은 장소별 `MAX(chat_message_places.created_at)`을 초 단위 ISO-8601 KST로 반환              |
 | 정렬      | `lastSharedAt` 내림차순, 동률이면 `placeId` 내림차순                                 |
 | 페이징    | `page`는 0 이상, 기본 0. `size`는 1~50, 기본 20                                      |
 | `200 OK`  | `PageResponse<SharedPlaceItem>`. 각 항목은 `ChatPlace`의 필드 및 `lastSharedAt` 포함 |
@@ -125,11 +125,11 @@
   "placeId": 12,
   "name": "협재해수욕장",
   "category": "ATTRACTION",
-  "thumbnailUrl": null,
+  "thumbnailUrl": "https://example.com/places/hyeopjae.jpg",
   "latitude": 33.3939,
   "longitude": 126.2397,
   "registration": { "status": "DAY", "dayNumber": 2 },
-  "lastSharedAt": "2026-12-14T14:17:00.115+09:00"
+  "lastSharedAt": "2026-12-14T14:17:00+09:00"
 }
 ```
 

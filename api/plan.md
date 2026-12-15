@@ -91,7 +91,7 @@
       "placeId": 9,
       "name": "협재해수욕장",
       "category": "ATTRACTION",
-      "thumbnailUrl": null,
+      "thumbnailUrl": "https://example.com/places/hyeopjae.jpg",
       "latitude": 33.3939,
       "longitude": 126.2397,
       "dayNumber": null,
