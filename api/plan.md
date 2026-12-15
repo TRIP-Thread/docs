@@ -74,7 +74,7 @@
 | `candidates`                     | 후보지의 `PlanPlace` 목록. 등록 행 ID 오름차순                                               |
 | `days`                           | `dayNumber`, `date`, `places`를 포함한 DAY 목록. DAY 번호 오름차순. 빈 DAY의 `places`는 `[]` |
 
-- **`PlanPlace`** · `placeId`, `name`, `category`, `thumbnailUrl`, `latitude`, `longitude`, `dayNumber`, `visitOrder`.
+- **`PlanPlace`** · `placeId`, `name`, `category`, `thumbnailUrl`, `latitude`, `longitude`, `dayNumber`, `visitOrder`. 장소의 `thumbnailUrl`은 URL 문자열로 항상 반환한다.
 - **조회 일관성** · `planningVersion`, 여행 기간, 후보지와 DAY 배치를 같은 일정 상태에서 읽어 반환한다.
 - **방문 순서** · DAY 내부의 `places`는 `visitOrder` 오름차순이다.
 - **날짜 계산** · 각 DAY의 `date`는 `startDate` + (`dayNumber` − 1)일이다. 여행 기간 변경으로 날짜가 밀려도 유지되는 장소의 DAY 번호는 그대로다.
