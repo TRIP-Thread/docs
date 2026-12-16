@@ -100,7 +100,9 @@
   - 요청 형식이 잘못되면 차단 여부와 관계없이 `400 COMMON_INVALID_INPUT`을 반환합니다. 형식 검사를 통과한 요청에서 최신 미사용 발급 건에 오입력이 이미 5회 누적됐다면 재발급 전까지 코드 일치 여부 및 만료 여부와 관계없이 `429 AUTH_EMAIL_CODE_ATTEMPTS_EXCEEDED`를 반환합니다.
   - 제한에 도달하기 전에 코드가 만료되면(`expires_at < NOW()`) `400 AUTH_EMAIL_CODE_EXPIRED`를 반환합니다. 입력 형식 오류, 발급 이력 없음, 사용 완료, 만료는 오입력 횟수에 포함하지 않습니다.
   - 유효한 미사용 최신 건의 해시와 일치하지 않으면 실패 횟수를 1회 누적합니다. **1~4회**는 `400 AUTH_EMAIL_CODE_INVALID`, **5회째**부터는 `429 AUTH_EMAIL_CODE_ATTEMPTS_EXCEEDED`를 반환합니다. 새 코드를 요청할 때 §1.3의 60초 제한을 적용합니다.
-  - 최초 검증 성공 시 `verified_at = NOW()`를 기록합니다. 최종 사용 전 유효시간과 횟수 제한 안에서 같은 코드를 다시 검증하면 최초 `verified_at`과 누적 실패 횟수를 유지합니다. 이후 오입력으로 검증이 차단돼도 이미 기록된 인증 완료 시각은 유지됩니다. `used_at`은 회원가입 또는 비밀번호 재설정 완료 시 기록합니다. 인증 완료 후 회원가입까지의 별도 유효시간 제한은 없습니다.
+   - 최초 검증 성공 시 `verified_at = NOW()`를 기록하고, 해당 이메일·목적·발급 건에 연결된 서명된 `verificationToken`을 반환합니다. 클라이언트는 이를 메모리에 보관하고 해당 목적의 최종 요청 본문에 전달합니다.
+   - 최종 사용 전 유효시간과 횟수 제한 안에서 같은 코드를 다시 검증하면 최초 `verified_at`과 누적 실패 횟수를 유지합니다. 이후 오입력으로 검증이 차단돼도 이미 기록된 인증 완료 시각은 유지됩니다. 새 코드를 발급하면 이전 발급 건의 증명은 사용할 수 없습니다.
+   - `used_at`은 회원가입 또는 비밀번호 재설정 완료 시 기록합니다. 회원가입에는 인증 완료 후 별도 유효시간 제한이 없고, 비밀번호 재설정은 최초 검증 완료 후 5분이 경과하기 전에 완료해야 합니다.
 - **성공 응답 (`200 OK`)**:
 ```json
 {
@@ -108,7 +110,8 @@
   "data": {
     "email": "traveler@example.com",
     "purpose": "SIGNUP",
-    "verified": true
+    "verified": true,
+    "verificationToken": "eyJhbGciOiJIUzI1NiJ9..."
   },
   "timestamp": "2026-12-11T19:01:10+09:00"
 }
@@ -126,15 +129,17 @@
   "email": "traveler@example.com",
   "password": "password1234",
   "passwordConfirm": "password1234",
-  "nickname": "제주러버"
+  "nickname": "제주러버",
+  "verificationToken": "eyJhbGciOiJIUzI1NiJ9..."
 }
 ```
-  - `email`: 필수, 이메일 형식
-  - `password`: 필수, 최소 8자 이상 (허용 문자 조합 제한 없음)
+  - `email`: 필수, 인증 코드를 요청한 이메일 주소, 이메일 형식, 최대 255자
+  - `password`: 필수, 최소 8자 및 UTF-8 기준 최대 72바이트 (허용 문자 조합 제한 없음)
   - `passwordConfirm`: 필수, `password`와 일치해야 함
   - `nickname`: 필수, 공백 불가, 최대 50자
+  - `verificationToken`: 필수, §1.4에서 반환된 `SIGNUP` 증명
 - **비즈니스 규칙 (단일 트랜잭션)**:
-  - `(email, SIGNUP)`의 최신 인증 레코드가 `verified_at IS NOT NULL AND used_at IS NULL`인지 검증 (미인증 시 `400 AUTH_EMAIL_NOT_VERIFIED`).
+  - 증명의 서명·목적과 `(email, SIGNUP)` 최신 인증 레코드의 일치 여부 및 `verified_at IS NOT NULL AND used_at IS NULL`을 검증합니다. 증명이 유효하지 않거나 이미 사용된 경우 `400 AUTH_EMAIL_NOT_VERIFIED`를 반환합니다.
   - `users.email` 및 `users.nickname` 중복 검사(탈퇴 포함, DB `UNIQUE` 동시 충돌 시 `409` 변환).
   - 비밀번호는 `BCryptPasswordEncoder`로 해시 저장, 기본 `role = USER`, `profile_image_url = NULL`.
   - 가입 완료 시 해당 인증 코드에 `used_at = NOW()` 기록(재사용 차단).
@@ -166,9 +171,9 @@
 }
 ```
 - **비즈니스 규칙**:
-  - 이메일 조회 실패 또는 비밀번호 불일치 → `401 AUTH_INVALID_CREDENTIALS`
-  - `deleted_at IS NOT NULL`(탈퇴 계정) → `401 AUTH_WITHDRAWN_USER`
-  - Access Token(30분)은 JSON Body 반환, Refresh Token(14일)은 `Set-Cookie: refreshToken=...; HttpOnly; Path=/api/v1/auth; SameSite=Lax`로 내려주고 DB `refresh_tokens`에는 SHA-256 해시만 저장합니다.
+  - 이메일 조회 실패, 비밀번호 불일치 또는 UTF-8 기준 72바이트 초과 비밀번호 → `401 AUTH_INVALID_CREDENTIALS`
+  - 비밀번호가 일치해도 `deleted_at IS NOT NULL`(탈퇴 계정)이면 `401 AUTH_WITHDRAWN_USER`
+  - Access Token(기본 30분)은 JSON Body로 반환합니다. Refresh Token(기본 14일)은 `HttpOnly` 쿠키 `refreshToken`으로 반환하며, 경로는 `/api/v1/auth`, 기본 `SameSite`는 `Lax`입니다. 쿠키의 `Secure`와 `SameSite`는 배포 설정을 따릅니다. DB `refresh_tokens`에는 SHA-256 해시만 저장합니다.
 - **성공 응답 (`200 OK` + `Set-Cookie`)**:
 ```json
 {
@@ -196,7 +201,7 @@
 - **Method / Path**: `POST /api/v1/auth/reissue`
 - **권한**: Public (`Cookie: refreshToken=...`) · **요구사항**: `AUTH-02`, `AUTH-04`
 - **비즈니스 규칙**:
-  - 쿠키의 `refreshToken` 서명·만료 검증 및 SHA-256 해시로 DB 조회(`revoked_at IS NULL AND expires_at > NOW()`).
+  - 쿠키의 `refreshToken` 서명·타입·만료를 검증하고, 토큰의 사용자 ID와 SHA-256 해시가 일치하는 활성 DB 레코드(`revoked_at IS NULL AND expires_at > NOW()`)를 확인합니다.
   - 회원이 탈퇴 상태(`deleted_at IS NOT NULL`)면 거절하고 토큰 무효화.
   - 기존 Refresh Token에 `revoked_at = NOW()` 기록 후 새 Access Token(Body) + 새 Refresh Token(`Set-Cookie`) 발급.
 - **성공 응답 (`200 OK` + `Set-Cookie`)**:
@@ -219,8 +224,8 @@
 - **Method / Path**: `POST /api/v1/auth/logout`
 - **권한**: Auth (Access Token + 선택적 `Cookie: refreshToken`) · **요구사항**: `AUTH-03`
 - **비즈니스 규칙**:
-  - 쿠키에 `refreshToken`이 있으면 DB에서 해당 토큰 해시의 `revoked_at = NOW()` 기록(없거나 이미 무효화되어도 멱등 처리; 필요 시 해당 `userId` 활성 토큰 무효화).
-  - 응답 헤더에 `Set-Cookie: refreshToken=; Max-Age=0; Path=/api/v1/auth; HttpOnly`로 쿠키 즉시 삭제.
+  - 쿠키에 `refreshToken`이 있으면 토큰 해시와 인증된 사용자 ID가 일치하는 토큰을 즉시 무효화합니다. 쿠키가 없거나 해당 토큰이 이미 무효화된 경우에도 성공 응답을 반환합니다.
+  - 발급 때와 같은 쿠키 경로 및 설정으로 `Max-Age=0`을 내려 쿠키를 즉시 삭제합니다. 클라이언트는 보관한 Access Token도 삭제합니다. 이미 발급된 Access Token은 만료 시각까지 유효합니다.
 - **성공 응답 (`200 OK`)**:
 ```json
 {
@@ -241,13 +246,16 @@
 {
   "email": "traveler@example.com",
   "newPassword": "newpassword1234",
-  "newPasswordConfirm": "newpassword1234"
+  "newPasswordConfirm": "newpassword1234",
+  "verificationToken": "eyJhbGciOiJIUzI1NiJ9..."
 }
 ```
-  - `newPassword`: 필수, 최소 8자 이상 / `newPasswordConfirm`: 일치 필수
+  - `email`: 필수, 이메일 형식, 최대 255자
+  - `newPassword`: 필수, 최소 8자 및 UTF-8 기준 최대 72바이트 / `newPasswordConfirm`: 일치 필수
+  - `verificationToken`: 필수, §1.4에서 반환된 `PASSWORD_RESET` 증명
 - **비즈니스 규칙 (단일 트랜잭션)**:
-  - `(email, PASSWORD_RESET)` 최신 레코드의 `verified_at IS NOT NULL AND used_at IS NULL` 검증.
-  - 활성 계정(`deleted_at IS NULL`)의 `password_hash` 갱신 + 인증 코드 `used_at = NOW()` 기록 + 보안 강화를 위해 기존 활성 `refresh_tokens` 전체 `revoked_at = NOW()` 처리.
+  - 증명의 서명·목적과 `(email, PASSWORD_RESET)` 최신 인증 레코드의 일치 여부, 미사용 여부 및 최초 `verified_at` 기준 5분 이내인지 검증합니다. 증명이 유효하지 않거나 만료 또는 사용된 경우 `400 AUTH_EMAIL_NOT_VERIFIED`를 반환합니다.
+  - 활성 계정(`deleted_at IS NULL`)의 `password_hash`를 갱신하고 인증 코드에 `used_at = NOW()`를 기록하며, 해당 계정의 모든 활성 Refresh Token을 무효화합니다. 이미 발급된 Access Token은 만료 시각까지 유효합니다.
 - **성공 응답 (`200 OK`)**:
 ```json
 {
