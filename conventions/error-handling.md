@@ -143,6 +143,7 @@ public record ErrorResponse(
 | `AUTH_EMAIL_COOLDOWN` | `429` | 인증 코드는 60초 후에 다시 요청할 수 있습니다. | `details.retryAfterSeconds` |
 | `AUTH_EMAIL_SEND_FAILED` | `502` | 인증 이메일 발송에 실패했습니다. 잠시 후 다시 시도해 주세요. | SMTP 장애 격리 |
 | `AUTH_EMAIL_CODE_INVALID` | `400` | 인증 코드가 일치하지 않습니다. | 목적 불일치 포함 |
+| `AUTH_EMAIL_CODE_ATTEMPTS_EXCEEDED` | `429` | 인증 코드를 5회 잘못 입력했습니다. 새 코드를 요청해 주세요. | 발급 건별 5번째 오입력부터 검증 차단. 재발송 시에는 기존 60초 쿨타임 적용 |
 | `AUTH_EMAIL_CODE_EXPIRED` | `400` | 인증 코드 유효시간(5분)이 만료되었습니다. | |
 | `AUTH_EMAIL_CODE_ALREADY_USED` | `400` | 이미 사용된 인증 코드입니다. | 1회 사용 보장 |
 | `AUTH_EMAIL_NOT_VERIFIED` | `400` | 이메일 인증을 먼저 완료해 주세요. | 가입·비번재설정 선행 조건 |
