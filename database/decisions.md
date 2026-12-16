@@ -1,7 +1,7 @@
 # TRIP Thread ERD 설계 결정 기록 (decisions.md)
 
 > **기준 버전**: Logical ERD v1.2 초기 최종본 (`docs` 레포 `database/schema.dbml`)  
-> **작성일**: 2026-12-09 (최종 갱신: 2026-12-14 — ERD-04/14 `pending_guard` 가상 생성 컬럼 반영)  
+> **작성일**: 2026-12-09 (최종 갱신 2026-12-16 · ERD-17 이메일 인증 실패 횟수 반영)
 > **기준 문서**: 노션 [TRIP Thread 제품 기획서 (PRD)](https://app.notion.com/p/431780d7100c81d1b5c0cb2ae76c03a7), [TRIP Thread 비즈니스 정책서](https://app.notion.com/p/431780d7100c814c8e7be04140b4f70f), [TRIP Thread 요구사항 명세서 v1.1](https://app.notion.com/p/328780d7100c8331beb50175263ef4a1)  
 > **대상 DBMS / 스택**: MySQL 8.x · Spring Boot · MyBatis · Spring AI
 
@@ -112,13 +112,28 @@
 - **DB 제약**. `(trip_id, joined_after_message_id)` 복합 FK로 같은 방의 메시지만 참조한다.
 - **대안**. 마이크로초 단위 시각도 동일 값이 나올 수 있다. 방별 순번은 순번 발급 로직과 컬럼이 필요해 기존 메시지 ID를 활용한다.
 
+### ERD-17. 이메일 인증 코드 발급 건별 검증 실패 횟수 (2026-12-16)
+
+- **저장 단위**. `email_verification_codes.failed_attempts`에 발급 건별 오입력 횟수를 저장한다. 새 행은 0부터 시작하며 이전 발급 건의 횟수는 보존한다. 서버 재시작과 다중 인스턴스에서도 같은 제한을 적용한다.
+- **동시성**. 동일한 이메일·목적의 최신 행을 `created_at DESC, id DESC` 순으로 잠금 조회한다. 유효한 미사용 코드의 해시가 불일치하면 실패 횟수를 1 증가시킨다. 5번째 오입력부터 해당 발급 건의 검증을 차단한다. 검증 트랜잭션을 커밋한 뒤 서비스에서 오류 응답을 만들므로 오입력 횟수가 롤백되지 않는다.
+- **기존 DB 반영**. 신규 DB에는 서버의 `schema.sql`을 적용한다. 기존 DB는 애플리케이션 갱신 전에 아래 조회로 컬럼 유무를 확인하고, 컬럼이 없을 때만 `ALTER TABLE`을 한 번 실행한다. 기존 행은 실패 횟수 0으로 시작한다.
+
+```sql
+SHOW COLUMNS FROM email_verification_codes LIKE 'failed_attempts';
+```
+
+```sql
+ALTER TABLE email_verification_codes
+    ADD COLUMN failed_attempts TINYINT UNSIGNED NOT NULL DEFAULT 0 AFTER purpose;
+```
+
 ---
 
 ## 3. DB 제약조건 vs 서비스 계층 검증 경계
 
 | 구분 | DB에서 보장 (제약조건 및 생성 컬럼) | 서비스 계층(트랜잭션)에서 검증 |
 | --- | --- | --- |
-| **회원·인증·공지** | `users.email`/`nickname` 영구 UNIQUE, `refresh_tokens.token_hash` UNIQUE | 비밀번호 최소 8자·해시 검증, 탈퇴 시 현재 비밀번호 재입력 확인·탈퇴 계정 로그인 및 재사용 차단, 프로필 사진(`jpg/jpeg/png/webp`·5MB·삭제 시 `NULL` 복귀), `ADMIN` 공지 쓰기 권한, SMTP 6자리 이메일 인증 코드 중복 선검사·목적(`SIGNUP`/`PASSWORD_RESET`)·5분 만료·60초 쿨타임·인증 완료(`verified_at`)·1회 사용(`used_at`) 검증, 탈퇴 시 4개 도메인 연쇄 논리 처리 |
+| **회원·인증·공지** | `users.email`/`nickname` 영구 UNIQUE, `refresh_tokens.token_hash` UNIQUE | 비밀번호 최소 8자·해시 검증, 탈퇴 시 현재 비밀번호 재입력 확인·탈퇴 계정 로그인 및 재사용 차단, 프로필 사진(`jpg/jpeg/png/webp`·5MB·삭제 시 `NULL` 복귀), `ADMIN` 공지 쓰기 권한, SMTP 6자리 이메일 인증 코드 중복 선검사·목적(`SIGNUP`/`PASSWORD_RESET`)·5분 만료·60초 쿨타임·5회 오입력 차단·인증 완료(`verified_at`)·1회 사용(`used_at`) 검증, 탈퇴 시 4개 도메인 연쇄 논리 처리 |
 | **장소·피드** | `places(external_provider, external_id)` UNIQUE, `post_images.place_id` NOT NULL, `post_images(post_id, sort_order)` UNIQUE, `post_likes`/`place_bookmarks` 복합 PK | TourAPI 6개 필수 필드 정제·`places.category` 영문 코드 통일(Java `enum PlaceCategory`: `ATTRACTION`/`CAFE`/`RESTAURANT` 등), 이미지 1~5장·형식·5MB 검증, `is_ai_generated=false`일 때 `author_id` 필수, 게시물 본문만 수정 허용, 논리 삭제 필터링 |
 | **여행방·초대·채팅** | `trip_members(trip_id, user_id)` UNIQUE, `trip_invitations.pending_guard` 가상 생성 컬럼 및 `UNIQUE(trip_id, invitee_user_id, pending_guard)`, `chat_messages(trip_id, id)` UNIQUE 및 복합 FK, `joined_at`/`chat_messages.created_at` `datetime(3)` | `start_date <= end_date`·기간 변경 낙관적 락(409), 초대 권한 검증, 자기 자신·활성 멤버 초대 차단, 대상자 본인 응답·대기 상태 전이 검증·수락 멱등성, 동시에 대기 중인 마지막 이탈 우선·방 삭제 후 수락 차단, 탈퇴자 관련 `PENDING` 초대 조회/표시 처리(대상 탈퇴 시 보낸 목록 제외·초대자 탈퇴 시 활성 방 유효/"탈퇴한 사용자" 표시), `chat_messages` 유형별 필수값(`TEXT`: `content` 필수·`post_id` NULL / `POST_SHARE`: `post_id` 필수·스냅샷 1~5행 / `PLACE_SHARE`: `post_id` NULL·스냅샷 1행), `joined_after_message_id` 기준 채팅 조회·방 진입 시 읽음 갱신·공유 장소 최근 공유순 조회 |
 | **공동 일정·AI** | `trip_plan_places(trip_id, place_id)` UNIQUE, `ai_itinerary_places(ai_itinerary_id, place_id)` UNIQUE, `ai_itinerary_places.ai_itinerary_id` `ON DELETE CASCADE`, `places.id` FK | `day_number`와 `visit_order`의 동시 NULL/양수 정합성 및 `1..total_days` 범위, `trips.planning_version` 낙관적 락(HTTP 409), `trips` 행 `SELECT ... FOR UPDATE` 기반 동시 생성 1건(타임아웃 30초+여유 경과 `RUNNING` 만료 간주) 및 `SAVED` 최대 3개 한도(`DRAFT` 재저장 유지·MVP 미정리), `user_prompt` 최대 500자·`title` 최대 100자, Spring AI 읽기 전용 Tool 권한 검증, 회원별 분당 5/일 20 호출 상한 |
