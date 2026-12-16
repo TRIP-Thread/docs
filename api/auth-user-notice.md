@@ -56,13 +56,14 @@
   "purpose": "SIGNUP"
 }
 ```
-  - `email`: 필수, 이메일 형식
+  - `email`: 필수, 이메일 형식, 최대 255자
   - `purpose`: 필수, `SIGNUP` | `PASSWORD_RESET`
 - **비즈니스 규칙**:
   - `SIGNUP`: `users.email`(탈퇴 포함) 중복 선검사 → 중복 시 발송하지 않고 `409 AUTH_EMAIL_ALREADY_EXISTS`.
-  - `PASSWORD_RESET`: 활성 가입 계정(`deleted_at IS NULL`) 존재 확인 → 미존재 시 `404 USER_NOT_FOUND`, 탈퇴 계정이면 `401 AUTH_WITHDRAWN_USER`.
-  - 동일 `(email, purpose)`의 가장 최근 발송 시각 기준 **60초 쿨타임** 미경과 시 `429 AUTH_EMAIL_COOLDOWN` (`details.retryAfterSeconds`).
-  - 6자리 숫자 코드 생성 후 `code_hash`(SHA-256)와 `expires_at`(+5분)을 `email_verification_codes`에 저장하고, **DB 트랜잭션 밖에서** SMTP 메일을 발송합니다.
+  - `PASSWORD_RESET`: 활성 가입 계정(`deleted_at IS NULL`)의 등록 이메일 주소로 발송합니다. 미가입이면 `404 USER_NOT_FOUND`, 탈퇴 계정이면 `401 AUTH_WITHDRAWN_USER`를 반환합니다.
+  - 동일 `(email, purpose)`의 가장 최근 코드 저장 시각(`created_at`)부터 **60초 쿨타임**을 적용합니다. 미경과 시 `429 AUTH_EMAIL_COOLDOWN`과 남은 시간(`details.retryAfterSeconds`)을 반환합니다.
+  - 6자리 숫자 코드의 `code_hash`(SHA-256)와 `expires_at`(+5분)을 `email_verification_codes`에 저장합니다. 커밋 후 **DB 트랜잭션 밖에서** SMTP 메일을 발송합니다.
+  - SMTP 호출에 실패하면 `502 AUTH_EMAIL_SEND_FAILED`를 반환합니다. 저장된 발급 건은 쿨타임에 포함되며, 전송 결과가 불명확한 상황에서 메일을 실제로 받았다면 유효시간 내 해당 코드로 검증할 수 있습니다.
 - **성공 응답 (`200 OK`)**:
 ```json
 {
@@ -91,13 +92,13 @@
   "code": "482910"
 }
 ```
-  - `code`: 필수, 숫자 6자리(`^\d{6}$`)
+  - `email`, `purpose`: §1.3과 동일
+  - `code`: 필수, 숫자 6자리(`^[0-9]{6}$`)
 - **비즈니스 규칙**:
-  - `(email, purpose)`의 최신 미사용 코드를 조회합니다. 다른 `purpose`로 발급된 코드는 사용할 수 없습니다.
-  - 이미 사용된 코드(`used_at IS NOT NULL`) → `400 AUTH_EMAIL_CODE_ALREADY_USED`
-  - 5분 만료(`expires_at < NOW()`) → `400 AUTH_EMAIL_CODE_EXPIRED`
-  - 해시 불일치 → `400 AUTH_EMAIL_CODE_INVALID`
-  - 통과 시 `verified_at = NOW()` 기록 (인증 완료 후 가입까지의 별도 제한 시간 없음).
+  - 동일 `(email, purpose)`의 최신 발급 건 한 건을 조회합니다(`created_at DESC, id DESC`). 재발송하면 이전 발급 건은 검증 대상에서 제외됩니다.
+  - 최신 발급 건이 이미 사용됐고(`used_at IS NOT NULL`) 입력 코드가 그 코드와 일치하면 `400 AUTH_EMAIL_CODE_ALREADY_USED`를 반환합니다. 발급 건이 없거나 최신 사용 완료 건과 입력 코드가 다르면 `400 AUTH_EMAIL_CODE_INVALID`를 반환합니다.
+  - 최신 발급 건이 미사용 상태이면 만료(`expires_at < NOW()`) 시 `400 AUTH_EMAIL_CODE_EXPIRED`, 해시 불일치 시 `400 AUTH_EMAIL_CODE_INVALID`를 반환합니다.
+  - 최초 검증 성공 시 `verified_at = NOW()`를 기록합니다. 최종 사용 전 같은 코드를 유효시간 안에 다시 검증하면 기존 `verified_at`을 유지한 채 성공을 반환합니다. `used_at`은 회원가입 또는 비밀번호 재설정 완료 시 기록합니다. 인증 완료 후 회원가입까지의 별도 유효시간 제한은 없습니다.
 - **성공 응답 (`200 OK`)**:
 ```json
 {
