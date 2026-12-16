@@ -204,6 +204,8 @@
   - 쿠키의 `refreshToken` 서명·타입·만료를 검증하고, 토큰의 사용자 ID와 SHA-256 해시가 일치하는 활성 DB 레코드(`revoked_at IS NULL AND expires_at > NOW()`)를 확인합니다.
   - 회원이 탈퇴 상태(`deleted_at IS NOT NULL`)면 거절하고 토큰 무효화.
   - 기존 Refresh Token에 `revoked_at = NOW()` 기록 후 새 Access Token(Body) + 새 Refresh Token(`Set-Cookie`) 발급.
+  - 재발급이 `401`로 거절되면 발급과 같은 경로 및 설정에 `Max-Age=0`을 적용해 `refreshToken` 쿠키를 삭제합니다.
+  - 프런트에서 여러 요청이 동시에 토큰 재발급을 필요로 하면 재발급 요청을 한 건으로 묶고 결과를 공유합니다(single-flight).
 - **성공 응답 (`200 OK` + `Set-Cookie`)**:
 ```json
 {
@@ -225,6 +227,7 @@
 - **권한**: Auth (Access Token + 선택적 `Cookie: refreshToken`) · **요구사항**: `AUTH-03`
 - **비즈니스 규칙**:
   - 쿠키에 `refreshToken`이 있으면 토큰 해시와 인증된 사용자 ID가 일치하는 토큰을 즉시 무효화합니다. 쿠키가 없거나 해당 토큰이 이미 무효화된 경우에도 성공 응답을 반환합니다.
+  - 로그아웃 시 Access Token이 만료되었다면 프런트는 토큰을 먼저 재발급하고, 새 Access Token으로 로그아웃을 요청합니다. 재발급이 `401`로 거절되면 메모리의 Access Token을 삭제하고 로그인 화면으로 이동합니다.
   - 발급 때와 같은 쿠키 경로 및 설정으로 `Max-Age=0`을 내려 쿠키를 즉시 삭제합니다. 클라이언트는 보관한 Access Token도 삭제합니다. 이미 발급된 Access Token은 만료 시각까지 유효합니다.
 - **성공 응답 (`200 OK`)**:
 ```json
