@@ -98,7 +98,7 @@
 ### 1.4 개인 장소 저장
 - **Method / Path**: `POST /api/v1/places/{placeId}/bookmark`
 - **권한**: Auth · **요구사항**: `PLACE-10`
-- **비즈니스 규칙**: `place_bookmarks(user_id, place_id)` 등록. 이미 저장된 경우에도 에러 없이 멱등하게 `200 OK` 반환 (`INSERT IGNORE` 또는 선검사). 공동 일정 등록 상태와 완전히 독립됩니다.
+- **비즈니스 규칙**: `place_bookmarks(user_id, place_id)` 등록. 이미 저장된 경우에도 에러 없이 멱등하게 `200 OK` 반환(복합 PK 기반 `ON DUPLICATE KEY UPDATE` 등으로 최초 저장 시각 유지·타 제약 위반은 그대로 전파). 공동 일정 등록 상태와 완전히 독립됩니다.
 - **성공 응답 (`200 OK`)**:
 ```json
 {
