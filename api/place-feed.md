@@ -1,6 +1,6 @@
 # API 명세서 · 장소 (`PLACE`) · 여행 피드 (`FEED`) · 초기 콘텐츠 (`BOOT`)
 
-> **담당**: 배형준 · **기준**: P0 MVP · **공통 규격**: [api-convention.md](../conventions/api-convention.md) · [error-handling.md](../conventions/error-handling.md)
+> **담당**: 배형준 · **기준**: P0 MVP 및 P1 여행 코스 · **공통 규격**: [api-convention.md](../conventions/api-convention.md) · [error-handling.md](../conventions/error-handling.md)
 
 ---
 
@@ -89,6 +89,7 @@
 - **Query Parameter**: `page` (기본 `0`), `size` (기본 `20`, 최대 `50`)
 - **비즈니스 규칙**:
   - `post_images.place_id = #{placeId}`와 `posts.deleted_at IS NULL` 조건으로 조회하며, 한 게시물의 여러 이미지에 동일 장소가 연결되어 있어도 **게시물은 중복 없이 1건만** 반환합니다(`EXISTS` 또는 `DISTINCT`).
+  - 코스에만 포함된 장소는 관련 피드 대상이 아닙니다. 카테고리 필터도 사진 태그를 기준으로 합니다.
   - 최신순(`posts.created_at DESC, posts.id DESC`) 정렬, AI 초기 피드 포함.
 - **성공 응답 (`200 OK`)**: `PageResponse<PostSummaryResponse>` *(2.1 홈 피드 응답 항목과 동일)*
 - **주요 에러**: `COMMON_UNAUTHORIZED` (`401`), `PLACE_NOT_FOUND` (`404`)
@@ -169,14 +170,18 @@
 
 ## 2. FEED 도메인 (여행 피드·좋아요)
 
+> **P1 여행 코스** · FEED-21~27, TC-55~60에 대응합니다. 기존 엔드포인트를 확장하며 [ERD-18](../database/decisions.md#erd-18-피드-여행-코스-보존-2026-12-23)의 게시 시점 저장 방식을 따릅니다.
+
 ### 2.1 홈 피드 목록 조회
 - **Method / Path**: `GET /api/v1/posts`
-- **권한**: Auth · **요구사항**: `FEED-01`, `FEED-10`, `FEED-18` *(P1 `FEED-02`: 추후 `category` 쿼리 파라미터 확장 예정)*
+- **권한**: Auth · **요구사항**: `FEED-01`, `FEED-10`, `FEED-18`, `FEED-25` *(P1 `FEED-02`: 추후 `category` 쿼리 파라미터 확장 예정)*
 - **Query Parameter**: `page` (기본 `0`), `size` (기본 `20`, 최대 `50`)
 - **비즈니스 규칙**:
   - 일반 회원 게시물과 초기 AI 생성 게시물(`is_ai_generated = true`, `author = null`)을 최신순(`created_at DESC, id DESC`)으로 통합 조회합니다.
   - 논리 삭제된 게시물(`posts.deleted_at IS NOT NULL`)은 제외합니다.
   - 각 게시물의 `images`는 `sortOrder` 오름차순(1~5)으로 정렬되며 이미지마다 연결된 `place` 요약 정보를 포함합니다.
+  - `PostSummaryResponse.courseSummary`는 첨부한 DAY 수(`dayCount`)와 장소 수(`placeCount`)만 제공합니다. DAY 1과 3을 선택하면 2일입니다. 코스가 없는 기존 글·AI 글은 `null`이며 홈에서 버튼을 숨깁니다. 값이 있으면 **코스 보기 · 2일 3곳**과 같이 표시하고 누르면 해당 상세의 코스 영역으로 이동합니다.
+  - 페이지에 포함된 게시물별로 코스 행을 일괄 집계합니다(`COUNT(DISTINCT day_number)`, `COUNT(*)`). 이미지·좋아요와 직접 다중 조인해 건수나 페이지 경계가 달라지지 않도록 합니다. 같은 요약 DTO를 쓰는 관련 피드·작성자 목록에도 동일한 필드가 적용됩니다.
 - **성공 응답 (`200 OK`)**:
 ```json
 {
@@ -215,6 +220,7 @@
             }
           }
         ],
+        "courseSummary": { "dayCount": 2, "placeCount": 3 },
         "likeCount": 14,
         "liked": true,
         "mine": true,
@@ -237,16 +243,44 @@
 
 ### 2.2 게시물 단건 상세 조회
 - **Method / Path**: `GET /api/v1/posts/{postId}`
-- **권한**: Auth · **요구사항**: `FEED-20`, `FEED-10`, `FEED-18`
+- **권한**: Auth · **요구사항**: `FEED-20`, `FEED-10`, `FEED-18`, `FEED-26`~`27`
 - **비즈니스 규칙**: 논리 삭제된 게시물(`deleted_at IS NOT NULL`) 조회 시 `404 FEED_POST_NOT_FOUND`.
-- **성공 응답 (`200 OK`)**: `PostDetailResponse` (2.1의 `items` 원소와 동일한 구조 + 각 이미지 `place`에 `address`, `thumbnailUrl` 추가 가능)
+- **성공 응답 (`200 OK`)**: `PostDetailResponse`. 목록 항목의 `courseSummary` 대신 `course`를 반환하고 각 이미지의 `place`에는 `address`, `thumbnailUrl`을 추가할 수 있습니다. 작성·본문 수정 성공 시에도 같은 상세 DTO를 반환합니다.
+
+**상세 응답 중 코스 부분** · 미첨부·기존 글·초기 AI 글은 `"course": null`입니다.
+
+```json
+{
+  "course": {
+    "days": [
+      {
+        "dayNumber": 1,
+        "places": [
+          { "placeId": 12, "name": "협재해수욕장", "category": "ATTRACTION", "visitOrder": 1 },
+          { "placeId": 25, "name": "한림 바다뷰 카페", "category": "CAFE", "visitOrder": 2 }
+        ]
+      },
+      {
+        "dayNumber": 3,
+        "places": [
+          { "placeId": 48, "name": "성산일출봉", "category": "ATTRACTION", "visitOrder": 1 }
+        ]
+      }
+    ]
+  }
+}
+```
+
+- 게시물 조회 권한이 있는 회원은 원본 방 참여 여부와 무관하게 게시 당시의 DAY·장소 ID·순서를 봅니다. 현재 장소명·카테고리는 `places`에서 조회합니다. 방 ID·이름, 여행 날짜, 동행 정보, 일정 버전은 코스 응답에 포함하지 않습니다.
+- DAY 번호와 방문 순서 오름차순입니다. 본문 아래 첫 DAY를 펼치고 나머지는 접습니다. 장소를 누르면 `placeId`로 장소 상세에 진입합니다. 지도·자동차 경로 조회는 없습니다.
+- 원본 일정 변경·방 이탈·방 삭제 후에도 코스를 유지합니다. 게시물 삭제·작성자 탈퇴 시에는 상세 전체가 조회되지 않습니다.
 - **주요 에러**: `COMMON_UNAUTHORIZED` (`401`), `FEED_POST_NOT_FOUND` (`404`)
 
 ---
 
 ### 2.3 게시물 작성 (`multipart/form-data`)
 - **Method / Path**: `POST /api/v1/posts`
-- **권한**: Auth · **Content-Type**: `multipart/form-data` · **요구사항**: `FEED-03`~`09`, `FEED-16`, `FEED-17`
+- **권한**: Auth · **Content-Type**: `multipart/form-data` · **요구사항**: `FEED-03`~`09`, `FEED-16`, `FEED-17`, `FEED-21`~`24`
 - **Request Parts**:
   1. `images`: 파일 리스트 (`1~5개`, 장당 ≤ 5MB, `jpg/jpeg/png/webp`, 전달 순서가 곧 `sortOrder = 1..N`)
   2. `request` (`application/json`):
@@ -254,7 +288,15 @@
 {
   "content": "협재에서 바다 보고 바로 근처 카페 다녀왔어요!",
   "placeMode": "MULTI",
-  "placeIds": [12, 25]
+  "placeIds": [12, 25],
+  "course": {
+    "tripId": 15,
+    "expectedVersion": 7,
+    "days": [
+      { "dayNumber": 1, "placeIds": [12, 25] },
+      { "dayNumber": 3, "placeIds": [48] }
+    ]
+  }
 }
 ```
 - **서버 검증 규칙 (필수)**:
@@ -264,6 +306,30 @@
   - `placeMode == MULTI`: `placeIds.size() == images.size()`여야 하며, 모든 요소가 `null`이 아니어야 합니다(`400 FEED_PLACE_MAPPING_REQUIRED`).
   - 전달된 모든 `placeId`가 실제 `places` 테이블에 존재하는지 검증(`404 PLACE_NOT_FOUND`).
   - 로컬 파일 저장 후 DB INSERT 실패 시 방금 저장한 파일 보상 삭제.
+
+#### 선택 입력 `course` (P1)
+
+`course`를 생략하거나 `null`로 보내면 일반 게시물입니다. 사진·장소 태그 검증은 그대로 적용됩니다. [참여 여행방 목록](trip-invitation.md)에서 한 방을 고르고 [공동 일정](plan.md)에서 배치된 DAY를 하나 이상 선택합니다. 전체 선택도 비어 있지 않은 DAY를 명시적으로 보냅니다.
+
+| 필드 | 계약 |
+| --- | --- |
+| `tripId` | 양의 정수. 작성자가 현재 참여하는 한 여행방의 ID |
+| `expectedVersion` | 미리보기에서 확인한 `planningVersion`. 0 이상의 정수 |
+| `days` | 비어 있지 않은 배열. `dayNumber`는 1부터 여행 일수 이내의 정수로, 중복 없이 오름차순 |
+| `days[].placeIds` | DAY별로 하나 이상인 양의 정수 ID 배열. 해당 DAY의 원래 방문 순서에서 일부를 뺀 결과만 허용하며 전체 코스에서 중복 불가. 사진 태그와 일치할 필요가 없고 사진 장수 제한을 적용하지 않음 |
+
+장소를 모두 제외한 DAY는 전송하지 않습니다. 모든 DAY가 비면 첨부를 해제합니다. 화면에서 공개할 장소와 순서를 확인한 후 등록합니다.
+
+1. 인증 및 요청 형식 확인 후 게시물 저장 트랜잭션에서 [공동 일정 검증 계약](plan.md#5-서버-내부-연동과-수용-기준)에 따라 방과 활성 멤버십, 버전을 확인합니다. 버전이 맞을 때만 DAY 소속·순서를 검증합니다.
+2. 후보지, 임의 추가, DAY 간 이동, 재정렬을 거부합니다. 예를 들어 원본 `[12, 19, 25]`에서 `[12, 25]`는 허용하고 `[25, 12]`는 거부합니다. 원본 DAY 번호를 유지하고 각 DAY의 방문 순서를 1부터 다시 매깁니다.
+3. `posts`, `post_images`, `post_course_places`를 함께 저장합니다. 실패 시 전체를 롤백하고 이번 요청에서 저장한 이미지 파일을 정리합니다. 원본 공동 일정과 버전은 바꾸지 않습니다.
+
+| 코스 첨부 오류 | 처리 |
+| --- | --- |
+| `400 FEED_COURSE_INVALID` | 필수 하위 필드 누락·타입/범위 오류·빈 배열·중복·소속 불일치·순서 변경. 선택 내용을 확인하도록 안내 |
+| `403 TRIP_FORBIDDEN` / `404 TRIP_NOT_FOUND` | 비참여·이탈 또는 없는 방·삭제된 방. 다른 방을 선택하거나 첨부 해제 |
+| `409 PLAN_VERSION_CONFLICT` | `details.currentVersion` 제공. 사진과 본문을 유지하고 최신 일정 재선택 또는 첨부 해제 후 등록. 자동 재시도 금지 |
+
 - **성공 응답 (`201 Created`)**: `PostDetailResponse`
 - **주요 에러**: `COMMON_INVALID_INPUT` (`400`), `FEED_IMAGE_COUNT_INVALID` (`400`), `FEED_PLACE_MAPPING_REQUIRED` (`400`), `FILE_INVALID_TYPE` (`400`), `FILE_SIZE_EXCEEDED` (`400`), `PLACE_NOT_FOUND` (`404`), `FILE_STORAGE_FAILED` (`500`)
 
@@ -280,7 +346,7 @@
 ```
 - **비즈니스 규칙**:
   - AI 생성 피드(`author_id IS NULL`) 또는 타인 게시물 수정 시도 → `403 FEED_FORBIDDEN`.
-  - 공유 카드 정합성 유지를 위해 **본문(`content`)만 수정 허용**하며 이미지·장소 태그는 변경할 수 없습니다.
+  - 공유 카드 정합성 유지를 위해 **본문(`content`)만 수정 허용**하며 이미지·장소 태그·코스는 추가·교체·삭제할 수 없습니다. 수정 요청 DTO는 `content`만 읽습니다. `course`를 함께 보내면 해당 필드를 무시하고 기존 코스를 그대로 반환합니다.
 - **성공 응답 (`200 OK`)**: `PostDetailResponse`
 - **주요 에러**: `COMMON_INVALID_INPUT` (`400`), `COMMON_UNAUTHORIZED` (`401`), `FEED_FORBIDDEN` (`403`), `FEED_POST_NOT_FOUND` (`404`)
 
@@ -291,6 +357,7 @@
 - **권한**: Auth (작성자 본인만) · **요구사항**: `FEED-13`, `FEED-14`, `FEED-17`
 - **비즈니스 규칙**:
   - 작성자 본인 검증 후 `posts.deleted_at = NOW()` 기록.
+  - 코스는 게시물과 함께 조회 대상에서 제외합니다. 채팅에 보존하는 장소에는 코스에만 있는 장소가 포함되지 않습니다.
   - 이미 채팅방에 공유된 `chat_messages`와 `chat_message_places` 스냅샷 및 로컬 이미지 파일(MVP)은 보존합니다.
 - **성공 응답 (`200 OK`)**: `ApiResponse.ok()` (`data: null`)
 - **주요 에러**: `COMMON_UNAUTHORIZED` (`401`), `FEED_FORBIDDEN` (`403`), `FEED_POST_NOT_FOUND` (`404`)

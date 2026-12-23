@@ -1,7 +1,7 @@
 # 공동 일정·AI 적용 API 명세
 
 > 담당 양유진 · P0  
-> 기반 문서 · 요구사항 명세서 v1.1, 비즈니스 정책서, 논리적 ERD v1.2  
+> 기반 문서 · 요구사항 명세서 v1.1, 비즈니스 정책서, 논리적 ERD v1.3
 > 연관 명세 · [여행방·초대](./trip-invitation.md) · [AI 추천 일정](./ai-itinerary.md) · [API 및 DTO 규격](../conventions/api-convention.md) · [예외 처리](../conventions/error-handling.md)
 
 - **범위** · 공동 일정 조회, 장소 추가·이동·제거, DAY 내 방문 순서 변경, AI 추천안 적용, DAY 자동차 경로 조회(P1).
@@ -293,10 +293,16 @@ TC-54에서는 전체와 개별 DAY 전환 시 중복 호출이 없는지, 일�
 
 ## 5. 서버 내부 연동과 수용 기준
 
+**피드 코스 첨부(P1 · FEED-21~24)** · 작성 화면은 기존 GET을 사용한다. 등록 시에는 PLAN이 제공하는 내부 메서드 `PlanService.getPlanForPostCourse(Long tripId, Long userId, Long expectedVersion)`를 사용한다. 별도 REST 경로는 추가하지 않는다.
+
+1. FEED가 게시물 저장 트랜잭션에서 작성자 계정을 잠근 후 호출한다. PLAN은 `TripService.requireActiveMemberForUpdate`로 방을 잠그고 활성 멤버십을 확인한다. 기존 403·404 규칙을 적용한다.
+2. 잠근 방의 버전과 비교하여 다르면 `409 PLAN_VERSION_CONFLICT`와 `details.currentVersion`을 반환한다. 최신 상태를 읽도록 이 트랜잭션은 `READ_COMMITTED`에서 수행한다. 일정과 버전은 변경하지 않는다.
+3. PLAN은 후보지를 제외한 `List<DayPlaces>`를 반환한다. 각 항목은 `dayNumber`와 방문 순서대로 정렬한 `placeIds`이며 빈 DAY는 제외한다. FEED는 요청이 이 목록에서 DAY와 장소를 제외한 결과인지 검사한 뒤 [게시물과 함께 저장](place-feed.md)한다. 저장을 마칠 때까지 방 잠금을 유지하며 트랜잭션 안에서는 파일 저장이나 외부 API 호출을 하지 않는다.
+
 | 서비스 계약                                                                | 사용 목적                                                                                                                    |
 | -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
 | `TripService.requireActiveMember(Long tripId, Long userId)`                | 활성 방·활성 멤버 검증                                                                                                       |
-| `PlanService.getPlanSnapshot(Long tripId, Long userId)`                    | AI 도메인용 읽기 전용 입력. `tripId`, `planningVersion`, `startDate`, `endDate`, `totalDays`, `candidates`, `dayPlaces` 제공 |
+| `PlanService.getPlan(Long tripId, Long userId)` | 공동 일정과 AI 입력 조회. `planningVersion`, 여행 기간, `candidates`, `days` 제공 |
 | `AiItineraryService.getItinerarySnapshot(Long tripId, Long aiItineraryId)` | 적용할 추천안의 방 소속, 기간과 DAY별 장소·순서를 조회                                                                       |
 | `PlaceService.getPlaceSummaries(List<Long> placeIds)`                      | 일정과 공유 화면의 장소 요약 응답 구성                                                                                       |
 

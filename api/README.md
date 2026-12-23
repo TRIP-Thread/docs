@@ -1,7 +1,7 @@
-# TRIP Thread · REST API 명세서 (P0)
+# TRIP Thread · REST API 명세서 (P0 및 P1 확장)
 
 > **기준일**: 2026-12-11 · **버전**: v1.0 (P0 MVP 기준선)  
-> **기반 SSOT**: [요구사항 명세서 v1.1](../../plan/02-specs/TRIP_Thread_요구사항_명세서.md) · [비즈니스 정책서](../../plan/02-specs/TRIP_Thread_비즈니스_정책서.md) · [논리적 ERD 설계서 v1.2](../database/논리적_ERD_설계서.md) · [API 및 DTO 규격](../conventions/api-convention.md) · [예외 처리 및 에러 코드](../conventions/error-handling.md)
+> **기반 SSOT**: [요구사항 명세서 v1.1](https://github.com/TRIP-Thread/plan/blob/main/02-specs/TRIP_Thread_요구사항_명세서.md) · [비즈니스 정책서](https://github.com/TRIP-Thread/plan/blob/main/02-specs/TRIP_Thread_비즈니스_정책서.md) · [논리적 ERD 설계서 v1.3](../database/논리적_ERD_설계서.md) · [API 및 DTO 규격](../conventions/api-convention.md) · [예외 처리 및 에러 코드](../conventions/error-handling.md)
 
 ---
 
@@ -83,10 +83,10 @@
 
 |  #  |  Method  | Path                          | 요약                                               |    권한    | 요구사항                   |
 | :-: | :------: | ----------------------------- | -------------------------------------------------- | :--------: | -------------------------- |
-| 29  |  `GET`   | `/api/v1/posts`               | 홈 피드 목록 (일반 + AI 초기 피드 최신순)          |    Auth    | `FEED-01`, `10`, `18`      |
-| 30  |  `GET`   | `/api/v1/posts/{postId}`      | 게시물 단건 상세 조회                              |    Auth    | `FEED-20`, `10`, `18`      |
-| 31  |  `POST`  | `/api/v1/posts`               | 게시물 작성 (`multipart` 이미지 1~5장 + 장소 필수) |    Auth    | `FEED-03`~`09`, `16`, `17` |
-| 32  | `PATCH`  | `/api/v1/posts/{postId}`      | 게시물 본문만 수정 (이미지·장소 변경 불가)         | Auth(본인) | `FEED-19`                  |
+| 29  | `GET` | `/api/v1/posts` | 홈 피드 목록·코스 요약 | Auth | `FEED-01`, `10`, `18`, `25` |
+| 30  | `GET` | `/api/v1/posts/{postId}` | 게시물 상세·DAY별 코스 목록 | Auth | `FEED-20`, `10`, `18`, `26`, `27` |
+| 31  | `POST` | `/api/v1/posts` | 게시물 작성(이미지 1~5장·장소 필수, 공동 일정 코스 선택) | Auth | `FEED-03`~`09`, `16`, `17`, `21`~`24` |
+| 32  | `PATCH`  | `/api/v1/posts/{postId}`      | 게시물 본문만 수정 (이미지·장소·코스 변경 불가)         | Auth(본인) | `FEED-19`                  |
 | 33  | `DELETE` | `/api/v1/posts/{postId}`      | 게시물 논리 삭제 (공유 장소 스냅샷 보존)           | Auth(본인) | `FEED-13`, `14`, `17`      |
 | 34  |  `POST`  | `/api/v1/posts/{postId}/like` | 게시물 좋아요 등록                                 |    Auth    | `FEED-12`                  |
 | 35  | `DELETE` | `/api/v1/posts/{postId}/like` | 게시물 좋아요 취소                                 |    Auth    | `FEED-12`                  |

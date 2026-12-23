@@ -169,6 +169,7 @@ public record ErrorResponse(
 | `FEED_FORBIDDEN` | `403` | 본인이 작성한 게시물만 수정·삭제할 수 있습니다. | |
 | `FEED_IMAGE_COUNT_INVALID` | `400` | 게시물 이미지는 최소 1장, 최대 5장까지 등록할 수 있습니다. | |
 | `FEED_PLACE_MAPPING_REQUIRED` | `400` | 모든 이미지에 유효한 장소를 연결해야 합니다. | |
+| `FEED_COURSE_INVALID` | `400` | 첨부할 여행 코스의 날짜와 장소 순서를 확인해 주세요. | 빈 목록·중복·DAY 소속 불일치·순서 변경 등 |
 
 ### 3.4 여행방 · 초대 · 채팅 · 공동 일정 (`TRIP_*`, `INV_*`, `CHAT_*`, `PLAN_*` — 유진)
 

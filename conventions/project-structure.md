@@ -110,13 +110,13 @@ domain/{도메인}/
 
 ### 2.4 ERD 테이블 ↔ 도메인 패키지 1:1 매핑표
 
-| 도메인 패키지 | 주 담당 | 소유 DB 테이블 (`schema.dbml` v1.2) | 관련 Enum |
+| 도메인 패키지 | 주 담당 | 소유 DB 테이블 (`schema.dbml` v1.3) | 관련 Enum |
 | --- | :---: | --- | --- |
 | `domain/auth` | 형준 | `refresh_tokens`, `email_verification_codes` | `EmailVerificationPurpose` |
 | `domain/user` | 형준 | `users` | `UserRole` |
 | `domain/notice` | 형준 | `notices` | - |
 | `domain/place` | 형준 | `places`, `place_ai_summaries`, `place_bookmarks` | `PlaceCategory`, `PlaceSummaryType` |
-| `domain/feed` | 형준 | `posts`, `post_images`, `post_likes` | `PostPlaceMode` |
+| `domain/feed` | 형준 | `posts`, `post_images`, `post_course_places`, `post_likes` | `PostPlaceMode` |
 | `domain/ai` | 형준 | `ai_itineraries`, `ai_itinerary_places`, `ai_call_logs` | `AiItineraryStatus`, `AiCallType`, `AiCallStatus` |
 | `domain/trip` | 유진 | `trips`, `trip_members` | - |
 | `domain/invitation` | 유진 | `trip_invitations` | `InvitationStatus` |

@@ -1,7 +1,7 @@
 # TRIP Thread ERD 설계 결정 기록 (decisions.md)
 
-> **기준 버전**: Logical ERD v1.2 초기 최종본 (`docs` 레포 `database/schema.dbml`)  
-> **작성일**: 2026-12-09 (최종 갱신 2026-12-16 · ERD-17 이메일 인증 실패 횟수 반영)
+> **기준 버전** · Logical ERD v1.3 ([schema.dbml](schema.dbml))
+> **작성일** · 2026-12-09 (최종 갱신 2026-12-23 · ERD-18 피드 여행 코스)
 > **기준 문서**: 노션 [TRIP Thread 제품 기획서 (PRD)](https://app.notion.com/p/431780d7100c81d1b5c0cb2ae76c03a7), [TRIP Thread 비즈니스 정책서](https://app.notion.com/p/431780d7100c814c8e7be04140b4f70f), [TRIP Thread 요구사항 명세서 v1.1](https://app.notion.com/p/328780d7100c8331beb50175263ef4a1)  
 > **대상 DBMS / 스택**: MySQL 8.x · Spring Boot · MyBatis · Spring AI
 
@@ -34,7 +34,7 @@
 
 ### ERD-03. `post_places` 제거 및 `post_images.place_id NOT NULL` 단일 진실 원천
 - **결정**: 별도 `post_places` 매핑 테이블을 두지 않고 `post_images.place_id NOT NULL`과 복합 인덱스 `(place_id, post_id)`를 사용한다.
-- **근거**: 공통·사진별 장소 모드 모두 **모든 이미지에 장소 1개 필수**이며, 게시물 수정은 **본문만 허용**되어 이미지-장소 매핑이 생성 후 불변이다. `post_places`를 중복 유지하면 동기화 오류 위험만 생기므로 `post_images`가 유일한 원천(SSOT)이 되는 편이 안전하다.
+- **근거**: 공통·사진별 장소 모드 모두 **모든 이미지에 장소 1개 필수**이며, 게시물 수정은 **본문만 허용**되어 이미지-장소 매핑이 생성 후 불변이다. `post_places`를 중복 유지하면 동기화 오류 위험만 생기므로 사진 태그·관련 피드·채팅 공유 장소에 한해 `post_images`가 유일한 원천(SSOT)이 되는 편이 안전하다.
 
 ### ERD-04. 수락형 초대 중복 방지 (`trip_invitations.pending_guard`)
 - **결정**: `status`(`PENDING`/`ACCEPTED`/`REJECTED`)에서 계산하는 nullable `TINYINT` 가상 생성 컬럼 `pending_guard`를 두고 `UNIQUE(trip_id, invitee_user_id, pending_guard)`를 적용한다. 초대 생성과 상태 전이 쿼리의 쓰기 대상에서 `pending_guard`를 제외한다.
@@ -129,11 +129,32 @@ ALTER TABLE email_verification_codes
 
 ---
 
+### ERD-18. 피드 여행 코스 보존 (2026-12-23)
+
+- **선택 이유** · 사진은 최대 5장이고 업로드 순서와 방문 순서가 다를 수 있다. 여행방을 실시간 참조하면 동행의 일정 수정이나 방 삭제가 이미 공개한 개인 글에 영향을 준다. FEED가 `post_course_places`에 게시 시점의 순서를 별도로 저장한다. 게시물당 코스는 최대 하나이므로 별도 상위 테이블은 두지 않는다.
+- **저장 범위** · 게시물 ID, 원본 DAY 번호, 제외 후 1부터 매긴 방문 순서, 장소 ID만 보존한다. 예를 들어 DAY 2의 A→B→C에서 B를 제외하면 (2, 1, A), (2, 2, C)가 남는다. 장소명·카테고리는 조회 시 `places`의 현재 값을 사용한다. 원본 여행방과 FK를 맺지 않는다.
+- **조회와 보존** · 코스 행이 없으면 미첨부다. 삭제·탈퇴 시 게시물의 가시성 조건으로 코스 조회도 차단한다. 본문 수정은 코스에 영향을 주지 않는다. ERD-03·06의 사진 태그 및 채팅 공유 기준은 유지한다.
+- **기존 DB 반영** · 후속 서버 PR에서 실행용 `schema.sql`에 아래 정의를 동기화한다. 기존 DB에서는 배포 전 테이블 유무와 정의를 확인하고 없을 때만 생성한다. 기존 글은 코스 없이 유지하므로 데이터 이관이 필요 없다. 테이블을 먼저 추가하고 서버, 클라이언트 순으로 반영한다.
+
+```sql
+CREATE TABLE IF NOT EXISTS post_course_places (
+    post_id     BIGINT NOT NULL,
+    day_number  INT NOT NULL,
+    visit_order INT NOT NULL,
+    place_id    BIGINT NOT NULL,
+    PRIMARY KEY (post_id, day_number, visit_order),
+    UNIQUE KEY uk_post_course_places_post_place (post_id, place_id),
+    CONSTRAINT fk_post_course_places_post FOREIGN KEY (post_id) REFERENCES posts (id),
+    CONSTRAINT fk_post_course_places_place FOREIGN KEY (place_id) REFERENCES places (id)
+) ENGINE=InnoDB;
+```
+
 ## 3. DB 제약조건 vs 서비스 계층 검증 경계
 
 | 구분 | DB에서 보장 (제약조건 및 생성 컬럼) | 서비스 계층(트랜잭션)에서 검증 |
 | --- | --- | --- |
 | **회원·인증·공지** | `users.email`/`nickname` 영구 UNIQUE, `refresh_tokens.token_hash` UNIQUE | 비밀번호 최소 8자·해시 검증, 탈퇴 시 현재 비밀번호 재입력 확인·탈퇴 계정 로그인 및 재사용 차단, 프로필 사진(`jpg/jpeg/png/webp`·5MB·삭제 시 `NULL` 복귀), `ADMIN` 공지 쓰기 권한, SMTP 6자리 이메일 인증 코드 중복 선검사·목적(`SIGNUP`/`PASSWORD_RESET`)·5분 만료·60초 쿨타임·5회 오입력 차단·인증 완료(`verified_at`)·1회 사용(`used_at`) 검증, 탈퇴 시 4개 도메인 연쇄 논리 처리 |
 | **장소·피드** | `places(external_provider, external_id)` UNIQUE, `post_images.place_id` NOT NULL, `post_images(post_id, sort_order)` UNIQUE, `post_likes`/`place_bookmarks` 복합 PK | TourAPI 6개 필수 필드 정제·`places.category` 영문 코드 통일(Java `enum PlaceCategory`: `ATTRACTION`/`CAFE`/`RESTAURANT` 등), 이미지 1~5장·형식·5MB 검증, `is_ai_generated=false`일 때 `author_id` 필수, 게시물 본문만 수정 허용, 논리 삭제 필터링 |
+| **피드 여행 코스** | 게시물·DAY·순서 PK, 게시물·장소 UNIQUE, 게시물과 장소 FK | 활성 멤버십·버전 확인, 단일 방 DAY 소속·양수·원본 순서 검증, 제외 후 연속 순번 부여, 게시 후 불변 |
 | **여행방·초대·채팅** | `trip_members(trip_id, user_id)` UNIQUE, `trip_invitations.pending_guard` 가상 생성 컬럼 및 `UNIQUE(trip_id, invitee_user_id, pending_guard)`, `chat_messages(trip_id, id)` UNIQUE 및 복합 FK, `joined_at`/`chat_messages.created_at` `datetime(3)` | `start_date <= end_date`·기간 변경 낙관적 락(409), 초대 권한 검증, 자기 자신·활성 멤버 초대 차단, 대상자 본인 응답·대기 상태 전이 검증·수락 멱등성, 동시에 대기 중인 마지막 이탈 우선·방 삭제 후 수락 차단, 탈퇴자 관련 `PENDING` 초대 조회/표시 처리(대상 탈퇴 시 보낸 목록 제외·초대자 탈퇴 시 활성 방 유효/"탈퇴한 사용자" 표시), `chat_messages` 유형별 필수값(`TEXT`: `content` 필수·`post_id` NULL / `POST_SHARE`: `post_id` 필수·스냅샷 1~5행 / `PLACE_SHARE`: `post_id` NULL·스냅샷 1행), `joined_after_message_id` 기준 채팅 조회·방 진입 시 읽음 갱신·공유 장소 최근 공유순 조회 |
 | **공동 일정·AI** | `trip_plan_places(trip_id, place_id)` UNIQUE, `ai_itinerary_places(ai_itinerary_id, place_id)` UNIQUE, `ai_itinerary_places.ai_itinerary_id` `ON DELETE CASCADE`, `places.id` FK | `day_number`와 `visit_order`의 동시 NULL/양수 정합성 및 `1..total_days` 범위, `trips.planning_version` 낙관적 락(HTTP 409), `trips` 행 `SELECT ... FOR UPDATE` 기반 동시 생성 1건(타임아웃 30초+여유 경과 `RUNNING` 만료 간주) 및 `SAVED` 최대 3개 한도(`DRAFT` 재저장 유지·MVP 미정리), `user_prompt` 최대 500자·`title` 최대 100자, Spring AI 읽기 전용 Tool 권한 검증, 회원별 분당 5/일 20 호출 상한 |

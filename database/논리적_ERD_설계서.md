@@ -1,30 +1,30 @@
-# TRIP Thread 논리적 ERD 설계서 (v1.2 초기 최종본)
+# TRIP Thread 논리적 ERD 설계서 (v1.3)
 
 > **Notion 원본 동기화**: [TRIP Thread 논리적 ERD 설계서 (v1.2)](https://app.notion.com/p/431780d7100c818dbccac84b16233488) (최종 동기화: 2026-12-14 KST · `docs#6` `pending_guard` 가상 생성 컬럼 반영)
 
 관련 문서 · `plan` 레포 `02-specs/TRIP_Thread_제품_기획서.md` · `02-specs/TRIP_Thread_비즈니스_정책서.md` · `02-specs/TRIP_Thread_요구사항_명세서.md` · `03-flows-and-plan/TRIP_Thread_플로우_차트.pdf` · `03-flows-and-plan/TRIP_Thread_역할_분배.pdf`
 
-> 🗂️ **TRIP Thread 논리적 ERD 설계서 (v1.2 · 초기 최종본)** · 기준일 2026-12-11 (요구사항 기반 정합성 검토·보완 완료) · MySQL 8.x · Spring Boot + MyBatis + Spring AI
+> **v1.3 · 2026-12-23** · 피드 여행 코스 추가 · MySQL 8.x · Spring Boot + MyBatis + Spring AI
 >
-> 총 **7개 도메인 · 19개 테이블**로 구성되었으며, `docs` 레포의 `database/schema.dbml`을 설계 원본으로 사용한다. 아래 문서에는 전체 ERD 이미지와 함께 **각 테이블과 제약조건을 왜 이렇게 설계했는지(대안 비교·실제 예시·MySQL 주의점)**를 정리했다.
+> 총 **7개 도메인 · 20개 테이블**로 구성되었으며, `docs` 레포의 `database/schema.dbml`을 설계 원본으로 사용한다. 아래 문서에는 전체 ERD 이미지와 함께 **각 테이블과 제약조건을 왜 이렇게 설계했는지(대안 비교·실제 예시·MySQL 주의점)**를 정리했다.
 
-## 1. 전체 ERD 다이어그램 (v1.2 초기 최종본)
+## 1. 전체 ERD 다이어그램 (v1.3)
 
-![TRIP Thread 논리적 ERD v1.2 검토 전 스냅샷](erd_v1.2.png)
+![TRIP Thread 논리적 ERD v1.3](erd_v1.3.png)
 
-> 고해상도 벡터 다이어그램은 [erd_v1.2.svg](erd_v1.2.svg), 설계 원본 DBML은 [schema.dbml](schema.dbml)에서 확인할 수 있다. 상단 이미지는 이번 조회 경계 보완 전 스냅샷이며, 최신 컬럼·관계는 DBML에 반영했다. 이전 버전 이력([erd_v1.0.png](erd_v1.0.png), [erd_v1.1.png](erd_v1.1.png))은 동일 폴더에 보존되어 있다.
+> [벡터 다이어그램](erd_v1.3.svg) · [DBML 원본](schema.dbml) · [이전 버전](erd_v1.2.png)
 
-- **색상 구분**: 같은 색상의 박스들이 하나의 도메인이다. (남색=회원/인증/공지, 갈색=장소/AI요약/저장, 주황=피드/이미지/좋아요, 청록=여행방/멤버/초대, 보라=채팅/공유장소, 초록=공동일정, 자주=AI일정/호출로그)
-- **배지 의미**: `PK`(기본키), `FK`(외래키), `UK`(유니크 제약), `NN`(NOT NULL 필수값)
-- **선 구분**: 실선은 핵심 1:N / 1:1 관계, 점선은 `places`·`posts` 교차 참조 및 부가 커서/재생성 관계다. `users.id`를 참조하는 교차 도메인 외래키는 선이 얽히는 것을 막기 위해 각 컬럼 우측에 `→ users`로 표기했다.
+- **색상 구분**: 같은 색상의 박스들이 하나의 도메인이다. (남색=회원/인증/공지, 갈색=장소/AI요약/저장, 주황=피드/이미지/코스/좋아요, 청록=여행방/멤버/초대, 보라=채팅/공유장소, 초록=공동일정, 자주=AI일정/호출로그)
+- **키 표시** · PK 기본키, FK 외래키, UK 유일키 구성 컬럼. 복합 키의 조합과 필수 여부는 DBML에서 확인한다.
+- **관계 표시** · 각 FK 옆에 참조 테이블을 표시한다. 주황색 연결선은 코스와 장소·게시물의 관계를 강조한다. 복합 FK는 DBML의 `Ref` 정의를 따른다.
 
-## 2. 한눈에 보는 7개 도메인 · 19개 테이블
+## 2. 한눈에 보는 7개 도메인 · 20개 테이블
 
-| 도메인 | 테이블 (19개) | 한 줄 역할 | 주 담당 |
+| 도메인 | 테이블 (20개) | 한 줄 역할 | 주 담당 |
 | --- | --- | --- | --- |
 | **01. 회원·인증·공지** | `users`, `refresh_tokens`, `email_verification_codes`, `notices` | 가입·프로필(선택)·JWT Refresh 즉시 무효화·SMTP 회원가입/비밀번호 재설정 공용 인증·논리 탈퇴·ADMIN 공지 | 형준(B) |
 | **02. 장소·AI 요약·저장** | `places`, `place_ai_summaries`, `place_bookmarks` | TourAPI 정제 장소 마스터, AI 장소 요약(P0 선생성/P1 후기), 개인 장소 저장 | 형준(B) |
-| **03. 여행 피드** | `posts`, `post_images`, `post_likes` | 사용자/AI 초기 피드(본문만 수정·논리 삭제), 이미지별 필수 장소 매핑, 좋아요 | 형준(B) |
+| **03. 여행 피드** | `posts`, `post_images`, `post_course_places`, `post_likes` | 사용자/AI 초기 피드(본문만 수정·논리 삭제), 이미지별 필수 장소 매핑, 선택 코스 보존, 좋아요 | 형준(B) |
 | **04. 여행방·멤버·초대** | `trips`, `trip_members`, `trip_invitations` | 필수 1:1 여행방 루트(낙관적 락), 동등 권한 멤버·읽음 커서, 수락형 초대 | 유진(A) |
 | **05. 실시간 채팅·공유** | `chat_messages`, `chat_message_places` | 여행방 전용 채팅(텍스트/장소/게시물), 게시물 삭제에도 보존되는 공유 장소 스냅샷 | 유진(A) |
 | **06. 공동 여행 일정** | `trip_plan_places` | 후보지(`day_number IS NULL`)와 DAY 일정(`1..N`) 통합 관리 · 1위치 유일성 강제 | 유진(A) |
@@ -49,7 +49,7 @@
   3. **채팅 카드 상태 조회 단순화**: 채팅방에서 "이 장소가 미등록인지 / 후보지인지 / DAY 2인지" 확인할 때 테이블 1개만 조회하면 끝난다.
 - **MySQL 실무 팁 (`visit_order`에 `UNIQUE`를 안 건 이유)**: `(trip_id, day_number, visit_order)`에 `UNIQUE`를 걸면 1번과 2번 장소의 순서를 맞바꿀 때 중간 상태에서 `Duplicate entry` 오류가 난다. 대신 일반 복합 인덱스를 두고 **`trips.planning_version` 낙관적 락 트랜잭션** 안에서 순서를 일괄 갱신하면 충돌 없이 안전하고 빠르다.
 
-### 이유 3. `post_places` 매핑 테이블을 없애고 `post_images.place_id NOT NULL`만 둔 이유
+### 이유 3. 사진 태그에 `post_places` 매핑 테이블을 없애고 `post_images.place_id NOT NULL`만 둔 이유
 
 - **비교한 대안**: `post_places` 테이블을 따로 유지 vs **`post_images.place_id NOT NULL` 단일 진실 원천(SSOT) (채택)**
 - **선택 이유**: 최종 정책상 게시물은 이미지 1~5장이 필수이며, 공통·사진별 장소 모드 모두 **모든 이미지에 장소 1개를 반드시 연결**한다. 또한 게시물 수정은 **본문만 허용**되어 이미지와 장소 매핑은 생성 후 바뀌지 않는다. 이런 구조에서 `post_places`를 별도로 유지하면 똑같은 정보를 두 곳에 중복 저장하는 셈이 되어 동기화 버그 위험만 커진다.
@@ -114,10 +114,11 @@
 - **`place_ai_summaries`** (`places 1 : 0..1 place_ai_summaries`): `place_id`가 PK이자 FK인 1:1 식별 관계. P0에서는 초기 수집 시 선생성한 요약(`summary_type = INITIAL`)을 캐시하고, P1에서는 사용자 후기가 충분히 쌓였을 때 `REVIEW_ENHANCED`로 갱신하며 근거 게시물 수(`source_post_count`)를 기록한다.
 - **`place_bookmarks`** (`users N : M places`): 개인 관심 장소 저장(P0). `(user_id, place_id)` 복합 PK로 중복 저장을 막으며 공동 일정 등록 상태와 완전히 분리된다.
 
-### 3. 여행 피드 · 이미지 · 좋아요 (posts, post_images, post_likes)
+### 3. 여행 피드 · 이미지 · 코스 · 좋아요 (posts, post_images, post_course_places, post_likes)
 
 - **`posts`** (`users 0..1 : N posts`): 사용자 후기와 AI 초기 피드를 함께 저장한다. 초기 AI 피드는 `is_ai_generated = true`, `author_id = NULL`로 저장해 AI 배지를 표시한다. 수정은 `content`(최대 1,000자)만 허용하고, 삭제는 `deleted_at` 논리 삭제를 사용한다.
 - **`post_images`** (`posts 1 : 1..5 post_images`, `places 1 : N post_images`): 첨부 이미지 1~5장. `UNIQUE(post_id, sort_order)`로 캐러셀 순서를 보장하고, 모든 이미지에 `place_id NOT NULL`을 강제한다. `(place_id, post_id)` 인덱스를 통해 별도 `post_places` 테이블 없이도 장소별 관련 피드 조회를 중복 없이 처리한다.
+- **`post_course_places`** (`posts 1 : 0..N post_course_places`, `places 1 : 0..N post_course_places`) · 게시 시점의 DAY와 방문 순서를 보존한다. `PRIMARY KEY (post_id, day_number, visit_order)`로 위치를, `UNIQUE (post_id, place_id)`로 게시물 내 장소를 유일하게 유지한다. 방과 연결하지 않으므로 여행방 변경·삭제 후에도 공개한 코스는 유지된다. [ERD-18](decisions.md#erd-18-피드-여행-코스-보존-2026-12-23) 참고.
 - **`post_likes`** (`users N : M posts`): 게시물 좋아요(P0). `(user_id, post_id)` 복합 PK로 회원별 중복 좋아요를 차단하고 `(post_id)` 인덱스로 좋아요 수 집계를 최적화한다.
 
 ### 4. 여행방 · 참여 멤버 · 초대 (trips, trip_members, trip_invitations)
@@ -155,6 +156,7 @@
 | --- | --- | --- |
 | **회원·인증·공지** | `users.email`/`nickname` 영구 UNIQUE, `refresh_tokens.token_hash` UNIQUE | 비밀번호 최소 8자·해시 검증, 탈퇴 시 현재 비밀번호 재입력 확인·탈퇴 계정 로그인 및 재사용 차단, 프로필 이미지(`jpg/jpeg/png/webp`·5MB·삭제 시 `NULL` 복귀), `ADMIN` 공지 쓰기 권한, SMTP 6자리 이메일 인증 코드 중복 선검사·목적(`SIGNUP`/`PASSWORD_RESET`)·5분 만료·60초 쿨타임·5회 오입력 차단·인증 완료(`verified_at`)·1회 사용(`used_at`) 검증, 탈퇴 시 여행방 이탈·게시물 논리 삭제·토큰 무효화 원자적 연동 |
 | **장소·피드** | `places(external_provider, external_id)` UNIQUE, `post_images.place_id` NOT NULL, `post_images(post_id, sort_order)` UNIQUE, `post_likes`/`place_bookmarks` 복합 PK | TourAPI 필수 6필드 누락 필터링·`places.category` 영문 코드 통일(Java `enum PlaceCategory`: `ATTRACTION`/`CAFE`/`RESTAURANT` 등), 이미지 1~5장·형식(`jpg/jpeg/png/webp`)·5MB 검증, `is_ai_generated=false` 시 `author_id` 필수, 본문만 수정 허용(최대 1,000자), 삭제 글 조회 제외 |
+| **피드 코스** | 게시물·DAY·순서 PK, 게시물·장소 UNIQUE, 게시물과 장소 FK | 활성 멤버십·버전, DAY 소속·원본 순서 검증, 장소 제외 후 연속 순번 부여 |
 | **여행방·초대·채팅** | `trip_members(trip_id, user_id)` UNIQUE, `trip_invitations.pending_guard` 가상 생성 컬럼 및 `UNIQUE(trip_id, invitee_user_id, pending_guard)`, `chat_messages(trip_id, id)` UNIQUE 및 복합 FK, `joined_at`/`chat_messages.created_at` `datetime(3)` | `start_date <= end_date`·기간 변경 낙관적 락(409), 초대 권한 검증, 자기 자신·활성 멤버 초대 차단, 대상자 본인 응답·대기 상태 전이 검증·수락 멱등성, 마지막 이탈과 초대 수락이 동시에 대기하면 이탈 우선·방 삭제 후 수락 차단, 탈퇴자 관련 `PENDING` 초대 처리(대상 탈퇴 시 보낸 목록 제외·초대자 탈퇴 시 활성 방 유효/"탈퇴한 사용자" 표시), `chat_messages` 유형별 필수값(`TEXT`/`POST_SHARE`/`PLACE_SHARE`), `joined_after_message_id` 기반 채팅 조회 제한·방 진입 시 읽음 갱신·공유 장소 최근 공유순 정렬 |
 | **공동 일정·AI** | `trip_plan_places(trip_id, place_id)` UNIQUE, `ai_itinerary_places(ai_itinerary_id, place_id)` UNIQUE, `ai_itinerary_places.ai_itinerary_id` `ON DELETE CASCADE`, `places.id` FK | `day_number`·`visit_order` 동시 NULL/양수 정합성 및 `1..total_days` 범위, `trips.planning_version` 낙관적 락(HTTP 409), `trips` 행 `SELECT ... FOR UPDATE` 기반 동시 생성 1건(30초+여유 경과 `RUNNING` 만료 간주) 및 `SAVED` 최대 3개 한도(`DRAFT` 재저장 유지·MVP 미정리), `user_prompt` 최대 500자·`title` 최대 100자, Spring AI 읽기 전용 Tool 권한 강제, 회원별 분당 5/일 20 호출 상한 |
 
@@ -164,12 +166,13 @@
 | --- | --- | --- |
 | **제거·통합** | `external_sources`, `collection_attempts`, `place_external_ids`, `post_places`, `trip_candidates`, `candidate_sources`, `candidate_comments`, `candidate_votes`, `itinerary_items`, `agent_runs`, `itinerary_drafts` | 외부 URL 크롤링·후보 댓글/투표·채팅 내 `@AI` 구조 폐기. TourAPI 단일 공급자, `post_images` SSOT, 후보+DAY 통합 `trip_plan_places`, 정규화 `ai_itineraries` 구조로 단순화 |
 | **신설** | `refresh_tokens`, `email_verification_codes`, `notices`, `place_ai_summaries`, `place_bookmarks`, `post_likes`, `chat_message_places`, `trip_plan_places`, `ai_itineraries`, `ai_itinerary_places`, `ai_call_logs` | 최종 P0 확정 범위(JWT Refresh, SMTP 회원가입·비밀번호 재설정 공용 이메일 인증, 공지사항, AI 장소 요약 선생성, 좋아요, 개인 저장, 공유 장소 스냅샷, 통합 일정, 정규화 AI 일정, 호출 상한·동시성 로그) 완전 반영 |
+| **P1 추가** | `post_course_places` | 사진 태그와 독립적으로 선택한 DAY와 방문 순서 보존 |
 | **개편** | `members`→`users`, `places`, `posts`, `post_images`, `trips`, `trip_members`, `trip_invitations`, `chat_messages` | 닉네임 UNIQUE, `role`/`deleted_at`, 이미지별 `place_id NOT NULL`, 방장 없는 동등 권한, `left_at`·`last_read_message_id`, 수락형 초대 `pending_guard`, `PLACE_SHARE` 추가 |
 
 ## 7. DBML 설계 원본 (`dbdiagram.io` 붙여넣기용)
 
-로컬 저장소의 단일 원본 파일인 [schema.dbml](schema.dbml)이 7개 도메인 · 19개 테이블 · 9개 Enum · 34개 관계(`Ref`)의 전체 정의(테이블별 `Note` 및 인덱스명 포함)를 담고 있다.
+로컬 저장소의 단일 원본 파일인 [schema.dbml](schema.dbml)이 7개 도메인 · 20개 테이블 · 9개 Enum · 36개 관계(`Ref`)의 전체 정의(테이블별 `Note` 및 인덱스명 포함)를 담고 있다.
 
-- **DBML 설계 원본**: [schema.dbml](schema.dbml) (v1.2 초기 최종본 · 그대로 복사해 `dbdiagram.io`에 붙여넣으면 인터랙티브 ERD 확인 가능)
+- **DBML 설계 원본**: [schema.dbml](schema.dbml) (v1.3 · 그대로 복사해 `dbdiagram.io`에 붙여넣으면 인터랙티브 ERD 확인 가능)
 - **ERD 설계 결정 기록 (ADR)**: [decisions.md](decisions.md)
-- **다이어그램 이미지**: [erd_v1.2.png](erd_v1.2.png) · [erd_v1.2.svg](erd_v1.2.svg) *(이전 이력: [erd_v1.0.png](erd_v1.0.png), [erd_v1.1.png](erd_v1.1.png))*
+- **다이어그램 이미지** · [PNG](erd_v1.3.png) · [SVG](erd_v1.3.svg) · 이전 이력 [v1.0](erd_v1.0.png), [v1.1](erd_v1.1.png), [v1.2](erd_v1.2.png)
