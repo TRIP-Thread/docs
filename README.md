@@ -13,10 +13,10 @@
 
 | 파일 | 설명 | 비고 |
 | --- | --- | --- |
-| [논리적_ERD_설계서.md](./database/논리적_ERD_설계서.md) | 7개 도메인 · 19개 테이블 논리적 ERD 설계서 및 설계 근거 9가지 | v1.2 (2026-12-14 `pending_guard` 가상 생성 컬럼 반영) |
+| [논리적_ERD_설계서.md](./database/논리적_ERD_설계서.md) | 7개 도메인 · 20개 테이블 논리적 ERD 설계서 | v1.3 (2026-12-23 피드 여행 코스 반영) |
 | [schema.dbml](./database/schema.dbml) | DBML 설계 원본 (`dbdiagram.io` 호환) | 단일 원본 (SSOT) |
-| [decisions.md](./database/decisions.md) | ERD 설계 결정 기록 (ADR) | v0.1 → v1.2 (2026-12-14 갱신) |
-| [erd_v1.2.png](./database/erd_v1.2.png) · [erd_v1.2.svg](./database/erd_v1.2.svg) | 최신 ERD 다이어그램 이미지 (래스터/벡터) | 이전 버전: `erd_v1.0`, `erd_v1.1` |
+| [decisions.md](./database/decisions.md) | ERD 설계 결정 기록 (ADR) | v0.1 → v1.3 (ERD-18 피드 여행 코스) |
+| [erd_v1.3.png](./database/erd_v1.3.png) · [erd_v1.3.svg](./database/erd_v1.3.svg) | 최신 ERD 다이어그램 이미지 (래스터/벡터) | 이전 버전 v1.0~v1.2 보존 |
 
 ---
 
@@ -75,5 +75,6 @@ docs/
     ├── decisions.md
     ├── erd_v1.0.png / .svg
     ├── erd_v1.1.png / .svg
-    └── erd_v1.2.png / .svg
+    ├── erd_v1.2.png / .svg
+    └── erd_v1.3.png / .svg
 ```

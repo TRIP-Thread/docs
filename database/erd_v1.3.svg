@@ -1,0 +1,717 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2936" height="1924" viewBox="0 0 2936 1924">
+<title>TRIP Thread · Logical ERD v1.3</title>
+<rect x="0" y="0" width="2936" height="1924" rx="0" fill="#f2f5f9" stroke="none"/>
+<rect x="0" y="0" width="2936" height="139" rx="0" fill="#12253d" stroke="none"/>
+<text x="48" y="58" fill="#ffffff" font-size="36" font-weight="700" font-family="Malgun Gothic, sans-serif">TRIP Thread    /    Logical ERD     v1.3</text>
+<text x="48" y="105" fill="#c3d3e4" font-size="20" font-weight="400" font-family="Malgun Gothic, sans-serif">MySQL 8.x     ·     7개 도메인     /     20개 테이블     /     36개 관계                                      2026.12.23</text>
+<text x="2886" y="57" fill="#ffd4ae" font-size="26" font-weight="700" font-family="Malgun Gothic, sans-serif" text-anchor="end">피드 여행 코스     /     post_course_places</text>
+<text x="2886" y="104" fill="#e5ecf4" font-size="19" font-weight="400" font-family="Malgun Gothic, sans-serif" text-anchor="end">PK   기본키         FK   외래키   →   참조 테이블         UK   유일키 구성 컬럼</text>
+<g id="users">
+<rect x="48" y="171" width="674" height="331" rx="11" fill="white" stroke="#c9d5e0"/>
+<rect x="48" y="171" width="674" height="45" rx="10" fill="#334e7d" stroke="none"/>
+<rect x="48" y="203" width="674" height="13" rx="0" fill="#334e7d" stroke="none"/>
+<text x="66" y="201" fill="#fff" font-size="23" font-weight="700" font-family="Consolas, monospace">users</text>
+<text x="704" y="200" fill="#fff" font-size="16" font-weight="700" font-family="Malgun Gothic, sans-serif" text-anchor="end">회원·인증·공지</text>
+<rect x="49" y="223" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="63" y="243" fill="#334e7d" font-size="14" font-weight="700" font-family="Consolas, monospace">PK</text>
+<text x="148" y="243" fill="#132740" font-size="17" font-weight="700" font-family="Consolas, monospace">id</text>
+<text x="395" y="243" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">bigint</text>
+<text x="63" y="273" fill="#334e7d" font-size="14" font-weight="700" font-family="Consolas, monospace">UK</text>
+<text x="148" y="273" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">email</text>
+<text x="395" y="273" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">varchar(255)</text>
+<rect x="49" y="283" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="63" y="303" fill="#334e7d" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="148" y="303" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">password_hash</text>
+<text x="395" y="303" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">varchar(255)</text>
+<text x="63" y="333" fill="#334e7d" font-size="14" font-weight="700" font-family="Consolas, monospace">UK</text>
+<text x="148" y="333" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">nickname</text>
+<text x="395" y="333" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">varchar(50)</text>
+<rect x="49" y="343" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="63" y="363" fill="#334e7d" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="148" y="363" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">profile_image_url</text>
+<text x="395" y="363" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">varchar(500)</text>
+<text x="63" y="393" fill="#334e7d" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="148" y="393" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">role</text>
+<text x="395" y="393" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">user_role</text>
+<rect x="49" y="403" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="63" y="423" fill="#334e7d" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="148" y="423" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">deleted_at</text>
+<text x="395" y="423" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">datetime</text>
+<text x="63" y="453" fill="#334e7d" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="148" y="453" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">created_at</text>
+<text x="395" y="453" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">datetime</text>
+<rect x="49" y="463" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="63" y="483" fill="#334e7d" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="148" y="483" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">updated_at</text>
+<text x="395" y="483" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">datetime</text>
+</g>
+<g id="refresh_tokens">
+<rect x="48" y="524" width="674" height="241" rx="11" fill="white" stroke="#c9d5e0"/>
+<rect x="48" y="524" width="674" height="45" rx="10" fill="#334e7d" stroke="none"/>
+<rect x="48" y="556" width="674" height="13" rx="0" fill="#334e7d" stroke="none"/>
+<text x="66" y="554" fill="#fff" font-size="23" font-weight="700" font-family="Consolas, monospace">refresh_tokens</text>
+<text x="704" y="553" fill="#fff" font-size="16" font-weight="700" font-family="Malgun Gothic, sans-serif" text-anchor="end">회원·인증·공지</text>
+<rect x="49" y="576" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="63" y="596" fill="#334e7d" font-size="14" font-weight="700" font-family="Consolas, monospace">PK</text>
+<text x="148" y="596" fill="#132740" font-size="17" font-weight="700" font-family="Consolas, monospace">id</text>
+<text x="395" y="596" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">bigint</text>
+<text x="63" y="626" fill="#334e7d" font-size="14" font-weight="700" font-family="Consolas, monospace">FK</text>
+<text x="148" y="626" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">user_id</text>
+<text x="395" y="626" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">bigint</text>
+<text x="708" y="626" fill="#334e7d" font-size="14" font-weight="700" font-family="Consolas, monospace" text-anchor="end">→ users</text>
+<rect x="49" y="636" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="63" y="656" fill="#334e7d" font-size="14" font-weight="700" font-family="Consolas, monospace">UK</text>
+<text x="148" y="656" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">token_hash</text>
+<text x="395" y="656" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">char(64)</text>
+<text x="63" y="686" fill="#334e7d" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="148" y="686" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">expires_at</text>
+<text x="395" y="686" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">datetime</text>
+<rect x="49" y="696" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="63" y="716" fill="#334e7d" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="148" y="716" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">revoked_at</text>
+<text x="395" y="716" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">datetime</text>
+<text x="63" y="746" fill="#334e7d" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="148" y="746" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">created_at</text>
+<text x="395" y="746" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">datetime</text>
+</g>
+<g id="email_verification_codes">
+<rect x="48" y="787" width="674" height="331" rx="11" fill="white" stroke="#c9d5e0"/>
+<rect x="48" y="787" width="674" height="45" rx="10" fill="#334e7d" stroke="none"/>
+<rect x="48" y="819" width="674" height="13" rx="0" fill="#334e7d" stroke="none"/>
+<text x="66" y="817" fill="#fff" font-size="23" font-weight="700" font-family="Consolas, monospace">email_verification_codes</text>
+<text x="704" y="816" fill="#fff" font-size="16" font-weight="700" font-family="Malgun Gothic, sans-serif" text-anchor="end">회원·인증·공지</text>
+<rect x="49" y="839" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="63" y="859" fill="#334e7d" font-size="14" font-weight="700" font-family="Consolas, monospace">PK</text>
+<text x="148" y="859" fill="#132740" font-size="17" font-weight="700" font-family="Consolas, monospace">id</text>
+<text x="395" y="859" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">bigint</text>
+<text x="63" y="889" fill="#334e7d" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="148" y="889" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">email</text>
+<text x="395" y="889" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">varchar(255)</text>
+<rect x="49" y="899" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="63" y="919" fill="#334e7d" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="148" y="919" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">code_hash</text>
+<text x="395" y="919" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">char(64)</text>
+<text x="63" y="949" fill="#334e7d" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="148" y="949" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">purpose</text>
+<text x="395" y="949" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">email_verification_purpose</text>
+<rect x="49" y="959" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="63" y="979" fill="#334e7d" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="148" y="979" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">failed_attempts</text>
+<text x="395" y="979" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">tinyint unsigned</text>
+<text x="63" y="1009" fill="#334e7d" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="148" y="1009" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">expires_at</text>
+<text x="395" y="1009" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">datetime</text>
+<rect x="49" y="1019" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="63" y="1039" fill="#334e7d" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="148" y="1039" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">verified_at</text>
+<text x="395" y="1039" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">datetime</text>
+<text x="63" y="1069" fill="#334e7d" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="148" y="1069" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">used_at</text>
+<text x="395" y="1069" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">datetime</text>
+<rect x="49" y="1079" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="63" y="1099" fill="#334e7d" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="148" y="1099" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">created_at</text>
+<text x="395" y="1099" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">datetime</text>
+</g>
+<g id="notices">
+<rect x="48" y="1140" width="674" height="241" rx="11" fill="white" stroke="#c9d5e0"/>
+<rect x="48" y="1140" width="674" height="45" rx="10" fill="#334e7d" stroke="none"/>
+<rect x="48" y="1172" width="674" height="13" rx="0" fill="#334e7d" stroke="none"/>
+<text x="66" y="1170" fill="#fff" font-size="23" font-weight="700" font-family="Consolas, monospace">notices</text>
+<text x="704" y="1169" fill="#fff" font-size="16" font-weight="700" font-family="Malgun Gothic, sans-serif" text-anchor="end">회원·인증·공지</text>
+<rect x="49" y="1192" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="63" y="1212" fill="#334e7d" font-size="14" font-weight="700" font-family="Consolas, monospace">PK</text>
+<text x="148" y="1212" fill="#132740" font-size="17" font-weight="700" font-family="Consolas, monospace">id</text>
+<text x="395" y="1212" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">bigint</text>
+<text x="63" y="1242" fill="#334e7d" font-size="14" font-weight="700" font-family="Consolas, monospace">FK</text>
+<text x="148" y="1242" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">author_id</text>
+<text x="395" y="1242" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">bigint</text>
+<text x="708" y="1242" fill="#334e7d" font-size="14" font-weight="700" font-family="Consolas, monospace" text-anchor="end">→ users</text>
+<rect x="49" y="1252" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="63" y="1272" fill="#334e7d" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="148" y="1272" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">title</text>
+<text x="395" y="1272" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">varchar(200)</text>
+<text x="63" y="1302" fill="#334e7d" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="148" y="1302" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">content</text>
+<text x="395" y="1302" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">text</text>
+<rect x="49" y="1312" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="63" y="1332" fill="#334e7d" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="148" y="1332" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">created_at</text>
+<text x="395" y="1332" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">datetime</text>
+<text x="63" y="1362" fill="#334e7d" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="148" y="1362" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">updated_at</text>
+<text x="395" y="1362" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">datetime</text>
+</g>
+<g id="place_ai_summaries">
+<rect x="48" y="1403" width="674" height="271" rx="11" fill="white" stroke="#c9d5e0"/>
+<rect x="48" y="1403" width="674" height="45" rx="10" fill="#916221" stroke="none"/>
+<rect x="48" y="1435" width="674" height="13" rx="0" fill="#916221" stroke="none"/>
+<text x="66" y="1433" fill="#fff" font-size="23" font-weight="700" font-family="Consolas, monospace">place_ai_summaries</text>
+<text x="704" y="1432" fill="#fff" font-size="16" font-weight="700" font-family="Malgun Gothic, sans-serif" text-anchor="end">장소</text>
+<rect x="49" y="1455" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="63" y="1475" fill="#916221" font-size="14" font-weight="700" font-family="Consolas, monospace">PK FK</text>
+<text x="148" y="1475" fill="#132740" font-size="17" font-weight="700" font-family="Consolas, monospace">place_id</text>
+<text x="395" y="1475" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">bigint</text>
+<text x="708" y="1475" fill="#916221" font-size="14" font-weight="700" font-family="Consolas, monospace" text-anchor="end">→ places</text>
+<text x="63" y="1505" fill="#916221" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="148" y="1505" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">summary_text</text>
+<text x="395" y="1505" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">text</text>
+<rect x="49" y="1515" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="63" y="1535" fill="#916221" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="148" y="1535" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">summary_type</text>
+<text x="395" y="1535" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">place_summary_type</text>
+<text x="63" y="1565" fill="#916221" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="148" y="1565" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">source_post_count</text>
+<text x="395" y="1565" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">int</text>
+<rect x="49" y="1575" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="63" y="1595" fill="#916221" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="148" y="1595" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">model_name</text>
+<text x="395" y="1595" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">varchar(100)</text>
+<text x="63" y="1625" fill="#916221" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="148" y="1625" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">generated_at</text>
+<text x="395" y="1625" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">datetime</text>
+<rect x="49" y="1635" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="63" y="1655" fill="#916221" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="148" y="1655" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">updated_at</text>
+<text x="395" y="1655" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">datetime</text>
+</g>
+<g id="place_bookmarks">
+<rect x="48" y="1696" width="674" height="151" rx="11" fill="white" stroke="#c9d5e0"/>
+<rect x="48" y="1696" width="674" height="45" rx="10" fill="#916221" stroke="none"/>
+<rect x="48" y="1728" width="674" height="13" rx="0" fill="#916221" stroke="none"/>
+<text x="66" y="1726" fill="#fff" font-size="23" font-weight="700" font-family="Consolas, monospace">place_bookmarks</text>
+<text x="704" y="1725" fill="#fff" font-size="16" font-weight="700" font-family="Malgun Gothic, sans-serif" text-anchor="end">장소</text>
+<rect x="49" y="1748" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="63" y="1768" fill="#916221" font-size="14" font-weight="700" font-family="Consolas, monospace">PK FK</text>
+<text x="148" y="1768" fill="#132740" font-size="17" font-weight="700" font-family="Consolas, monospace">user_id</text>
+<text x="395" y="1768" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">bigint</text>
+<text x="708" y="1768" fill="#916221" font-size="14" font-weight="700" font-family="Consolas, monospace" text-anchor="end">→ users</text>
+<text x="63" y="1798" fill="#916221" font-size="14" font-weight="700" font-family="Consolas, monospace">PK FK</text>
+<text x="148" y="1798" fill="#132740" font-size="17" font-weight="700" font-family="Consolas, monospace">place_id</text>
+<text x="395" y="1798" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">bigint</text>
+<text x="708" y="1798" fill="#916221" font-size="14" font-weight="700" font-family="Consolas, monospace" text-anchor="end">→ places</text>
+<rect x="49" y="1808" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="63" y="1828" fill="#916221" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="148" y="1828" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">created_at</text>
+<text x="395" y="1828" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">datetime</text>
+</g>
+<g id="places">
+<rect x="770" y="171" width="674" height="451" rx="11" fill="white" stroke="#c9d5e0"/>
+<rect x="770" y="171" width="674" height="45" rx="10" fill="#916221" stroke="none"/>
+<rect x="770" y="203" width="674" height="13" rx="0" fill="#916221" stroke="none"/>
+<text x="788" y="201" fill="#fff" font-size="23" font-weight="700" font-family="Consolas, monospace">places</text>
+<text x="1426" y="200" fill="#fff" font-size="16" font-weight="700" font-family="Malgun Gothic, sans-serif" text-anchor="end">장소</text>
+<rect x="771" y="223" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="785" y="243" fill="#916221" font-size="14" font-weight="700" font-family="Consolas, monospace">PK</text>
+<text x="870" y="243" fill="#132740" font-size="17" font-weight="700" font-family="Consolas, monospace">id</text>
+<text x="1117" y="243" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">bigint</text>
+<text x="785" y="273" fill="#916221" font-size="14" font-weight="700" font-family="Consolas, monospace">UK</text>
+<text x="870" y="273" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">external_provider</text>
+<text x="1117" y="273" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">varchar(30)</text>
+<rect x="771" y="283" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="785" y="303" fill="#916221" font-size="14" font-weight="700" font-family="Consolas, monospace">UK</text>
+<text x="870" y="303" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">external_id</text>
+<text x="1117" y="303" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">varchar(100)</text>
+<text x="785" y="333" fill="#916221" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="870" y="333" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">name</text>
+<text x="1117" y="333" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">varchar(200)</text>
+<rect x="771" y="343" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="785" y="363" fill="#916221" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="870" y="363" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">region</text>
+<text x="1117" y="363" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">varchar(100)</text>
+<text x="785" y="393" fill="#916221" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="870" y="393" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">category</text>
+<text x="1117" y="393" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">varchar(30)</text>
+<rect x="771" y="403" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="785" y="423" fill="#916221" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="870" y="423" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">address</text>
+<text x="1117" y="423" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">varchar(500)</text>
+<text x="785" y="453" fill="#916221" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="870" y="453" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">latitude</text>
+<text x="1117" y="453" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">decimal(10,7)</text>
+<rect x="771" y="463" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="785" y="483" fill="#916221" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="870" y="483" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">longitude</text>
+<text x="1117" y="483" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">decimal(10,7)</text>
+<text x="785" y="513" fill="#916221" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="870" y="513" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">thumbnail_url</text>
+<text x="1117" y="513" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">varchar(1000)</text>
+<rect x="771" y="523" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="785" y="543" fill="#916221" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="870" y="543" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">description</text>
+<text x="1117" y="543" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">text</text>
+<text x="785" y="573" fill="#916221" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="870" y="573" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">created_at</text>
+<text x="1117" y="573" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">datetime</text>
+<rect x="771" y="583" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="785" y="603" fill="#916221" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="870" y="603" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">updated_at</text>
+<text x="1117" y="603" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">datetime</text>
+</g>
+<g id="post_course_places">
+<rect x="770" y="710" width="674" height="181" rx="11" fill="white" stroke="#b94720"/>
+<rect x="770" y="710" width="674" height="45" rx="10" fill="#b94720" stroke="none"/>
+<rect x="770" y="742" width="674" height="13" rx="0" fill="#b94720" stroke="none"/>
+<text x="788" y="740" fill="#fff" font-size="23" font-weight="700" font-family="Consolas, monospace">post_course_places</text>
+<text x="1426" y="739" fill="#fff" font-size="16" font-weight="700" font-family="Malgun Gothic, sans-serif" text-anchor="end">NEW    /    피드</text>
+<rect x="771" y="762" width="672" height="30" rx="0" fill="#fff4eb" stroke="none"/>
+<text x="785" y="782" fill="#b94720" font-size="14" font-weight="700" font-family="Consolas, monospace">PK FK UK</text>
+<text x="870" y="782" fill="#132740" font-size="17" font-weight="700" font-family="Consolas, monospace">post_id</text>
+<text x="1117" y="782" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">bigint</text>
+<text x="1430" y="782" fill="#b94720" font-size="14" font-weight="700" font-family="Consolas, monospace" text-anchor="end">→ posts</text>
+<text x="785" y="812" fill="#b94720" font-size="14" font-weight="700" font-family="Consolas, monospace">PK</text>
+<text x="870" y="812" fill="#132740" font-size="17" font-weight="700" font-family="Consolas, monospace">day_number</text>
+<text x="1117" y="812" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">int</text>
+<rect x="771" y="822" width="672" height="30" rx="0" fill="#fff4eb" stroke="none"/>
+<text x="785" y="842" fill="#b94720" font-size="14" font-weight="700" font-family="Consolas, monospace">PK</text>
+<text x="870" y="842" fill="#132740" font-size="17" font-weight="700" font-family="Consolas, monospace">visit_order</text>
+<text x="1117" y="842" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">int</text>
+<text x="785" y="872" fill="#b94720" font-size="14" font-weight="700" font-family="Consolas, monospace">FK UK</text>
+<text x="870" y="872" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">place_id</text>
+<text x="1117" y="872" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">bigint</text>
+<text x="1430" y="872" fill="#b94720" font-size="14" font-weight="700" font-family="Consolas, monospace" text-anchor="end">→ places</text>
+</g>
+<g id="posts">
+<rect x="770" y="979" width="674" height="301" rx="11" fill="white" stroke="#c9d5e0"/>
+<rect x="770" y="979" width="674" height="45" rx="10" fill="#b94720" stroke="none"/>
+<rect x="770" y="1011" width="674" height="13" rx="0" fill="#b94720" stroke="none"/>
+<text x="788" y="1009" fill="#fff" font-size="23" font-weight="700" font-family="Consolas, monospace">posts</text>
+<text x="1426" y="1008" fill="#fff" font-size="16" font-weight="700" font-family="Malgun Gothic, sans-serif" text-anchor="end">피드</text>
+<rect x="771" y="1031" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="785" y="1051" fill="#b94720" font-size="14" font-weight="700" font-family="Consolas, monospace">PK</text>
+<text x="870" y="1051" fill="#132740" font-size="17" font-weight="700" font-family="Consolas, monospace">id</text>
+<text x="1117" y="1051" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">bigint</text>
+<text x="785" y="1081" fill="#b94720" font-size="14" font-weight="700" font-family="Consolas, monospace">FK</text>
+<text x="870" y="1081" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">author_id</text>
+<text x="1117" y="1081" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">bigint</text>
+<text x="1430" y="1081" fill="#b94720" font-size="14" font-weight="700" font-family="Consolas, monospace" text-anchor="end">→ users</text>
+<rect x="771" y="1091" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="785" y="1111" fill="#b94720" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="870" y="1111" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">content</text>
+<text x="1117" y="1111" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">varchar(1000)</text>
+<text x="785" y="1141" fill="#b94720" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="870" y="1141" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">is_ai_generated</text>
+<text x="1117" y="1141" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">boolean</text>
+<rect x="771" y="1151" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="785" y="1171" fill="#b94720" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="870" y="1171" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">place_mode</text>
+<text x="1117" y="1171" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">post_place_mode</text>
+<text x="785" y="1201" fill="#b94720" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="870" y="1201" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">deleted_at</text>
+<text x="1117" y="1201" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">datetime</text>
+<rect x="771" y="1211" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="785" y="1231" fill="#b94720" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="870" y="1231" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">created_at</text>
+<text x="1117" y="1231" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">datetime</text>
+<text x="785" y="1261" fill="#b94720" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="870" y="1261" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">updated_at</text>
+<text x="1117" y="1261" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">datetime</text>
+</g>
+<g id="post_images">
+<rect x="770" y="1368" width="674" height="241" rx="11" fill="white" stroke="#c9d5e0"/>
+<rect x="770" y="1368" width="674" height="45" rx="10" fill="#b94720" stroke="none"/>
+<rect x="770" y="1400" width="674" height="13" rx="0" fill="#b94720" stroke="none"/>
+<text x="788" y="1398" fill="#fff" font-size="23" font-weight="700" font-family="Consolas, monospace">post_images</text>
+<text x="1426" y="1397" fill="#fff" font-size="16" font-weight="700" font-family="Malgun Gothic, sans-serif" text-anchor="end">피드</text>
+<rect x="771" y="1420" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="785" y="1440" fill="#b94720" font-size="14" font-weight="700" font-family="Consolas, monospace">PK</text>
+<text x="870" y="1440" fill="#132740" font-size="17" font-weight="700" font-family="Consolas, monospace">id</text>
+<text x="1117" y="1440" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">bigint</text>
+<text x="785" y="1470" fill="#b94720" font-size="14" font-weight="700" font-family="Consolas, monospace">FK UK</text>
+<text x="870" y="1470" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">post_id</text>
+<text x="1117" y="1470" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">bigint</text>
+<text x="1430" y="1470" fill="#b94720" font-size="14" font-weight="700" font-family="Consolas, monospace" text-anchor="end">→ posts</text>
+<rect x="771" y="1480" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="785" y="1500" fill="#b94720" font-size="14" font-weight="700" font-family="Consolas, monospace">FK</text>
+<text x="870" y="1500" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">place_id</text>
+<text x="1117" y="1500" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">bigint</text>
+<text x="1430" y="1500" fill="#b94720" font-size="14" font-weight="700" font-family="Consolas, monospace" text-anchor="end">→ places</text>
+<text x="785" y="1530" fill="#b94720" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="870" y="1530" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">image_url</text>
+<text x="1117" y="1530" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">varchar(1000)</text>
+<rect x="771" y="1540" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="785" y="1560" fill="#b94720" font-size="14" font-weight="700" font-family="Consolas, monospace">UK</text>
+<text x="870" y="1560" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">sort_order</text>
+<text x="1117" y="1560" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">tinyint</text>
+<text x="785" y="1590" fill="#b94720" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="870" y="1590" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">created_at</text>
+<text x="1117" y="1590" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">datetime</text>
+</g>
+<g id="post_likes">
+<rect x="770" y="1697" width="674" height="151" rx="11" fill="white" stroke="#c9d5e0"/>
+<rect x="770" y="1697" width="674" height="45" rx="10" fill="#b94720" stroke="none"/>
+<rect x="770" y="1729" width="674" height="13" rx="0" fill="#b94720" stroke="none"/>
+<text x="788" y="1727" fill="#fff" font-size="23" font-weight="700" font-family="Consolas, monospace">post_likes</text>
+<text x="1426" y="1726" fill="#fff" font-size="16" font-weight="700" font-family="Malgun Gothic, sans-serif" text-anchor="end">피드</text>
+<rect x="771" y="1749" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="785" y="1769" fill="#b94720" font-size="14" font-weight="700" font-family="Consolas, monospace">PK FK</text>
+<text x="870" y="1769" fill="#132740" font-size="17" font-weight="700" font-family="Consolas, monospace">user_id</text>
+<text x="1117" y="1769" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">bigint</text>
+<text x="1430" y="1769" fill="#b94720" font-size="14" font-weight="700" font-family="Consolas, monospace" text-anchor="end">→ users</text>
+<text x="785" y="1799" fill="#b94720" font-size="14" font-weight="700" font-family="Consolas, monospace">PK FK</text>
+<text x="870" y="1799" fill="#132740" font-size="17" font-weight="700" font-family="Consolas, monospace">post_id</text>
+<text x="1117" y="1799" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">bigint</text>
+<text x="1430" y="1799" fill="#b94720" font-size="14" font-weight="700" font-family="Consolas, monospace" text-anchor="end">→ posts</text>
+<rect x="771" y="1809" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="785" y="1829" fill="#b94720" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="870" y="1829" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">created_at</text>
+<text x="1117" y="1829" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">datetime</text>
+</g>
+<g id="trips">
+<rect x="1492" y="171" width="674" height="331" rx="11" fill="white" stroke="#c9d5e0"/>
+<rect x="1492" y="171" width="674" height="45" rx="10" fill="#146e68" stroke="none"/>
+<rect x="1492" y="203" width="674" height="13" rx="0" fill="#146e68" stroke="none"/>
+<text x="1510" y="201" fill="#fff" font-size="23" font-weight="700" font-family="Consolas, monospace">trips</text>
+<text x="2148" y="200" fill="#fff" font-size="16" font-weight="700" font-family="Malgun Gothic, sans-serif" text-anchor="end">여행방</text>
+<rect x="1493" y="223" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="1507" y="243" fill="#146e68" font-size="14" font-weight="700" font-family="Consolas, monospace">PK</text>
+<text x="1592" y="243" fill="#132740" font-size="17" font-weight="700" font-family="Consolas, monospace">id</text>
+<text x="1839" y="243" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">bigint</text>
+<text x="1507" y="273" fill="#146e68" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="1592" y="273" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">title</text>
+<text x="1839" y="273" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">varchar(100)</text>
+<rect x="1493" y="283" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="1507" y="303" fill="#146e68" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="1592" y="303" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">start_date</text>
+<text x="1839" y="303" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">date</text>
+<text x="1507" y="333" fill="#146e68" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="1592" y="333" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">end_date</text>
+<text x="1839" y="333" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">date</text>
+<rect x="1493" y="343" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="1507" y="363" fill="#146e68" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="1592" y="363" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">planning_version</text>
+<text x="1839" y="363" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">bigint</text>
+<text x="1507" y="393" fill="#146e68" font-size="14" font-weight="700" font-family="Consolas, monospace">FK</text>
+<text x="1592" y="393" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">created_by_user_id</text>
+<text x="1839" y="393" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">bigint</text>
+<text x="2152" y="393" fill="#146e68" font-size="14" font-weight="700" font-family="Consolas, monospace" text-anchor="end">→ users</text>
+<rect x="1493" y="403" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="1507" y="423" fill="#146e68" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="1592" y="423" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">deleted_at</text>
+<text x="1839" y="423" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">datetime</text>
+<text x="1507" y="453" fill="#146e68" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="1592" y="453" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">created_at</text>
+<text x="1839" y="453" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">datetime</text>
+<rect x="1493" y="463" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="1507" y="483" fill="#146e68" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="1592" y="483" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">updated_at</text>
+<text x="1839" y="483" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">datetime</text>
+</g>
+<g id="trip_members">
+<rect x="1492" y="560" width="674" height="331" rx="11" fill="white" stroke="#c9d5e0"/>
+<rect x="1492" y="560" width="674" height="45" rx="10" fill="#146e68" stroke="none"/>
+<rect x="1492" y="592" width="674" height="13" rx="0" fill="#146e68" stroke="none"/>
+<text x="1510" y="590" fill="#fff" font-size="23" font-weight="700" font-family="Consolas, monospace">trip_members</text>
+<text x="2148" y="589" fill="#fff" font-size="16" font-weight="700" font-family="Malgun Gothic, sans-serif" text-anchor="end">여행방</text>
+<rect x="1493" y="612" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="1507" y="632" fill="#146e68" font-size="14" font-weight="700" font-family="Consolas, monospace">PK</text>
+<text x="1592" y="632" fill="#132740" font-size="17" font-weight="700" font-family="Consolas, monospace">id</text>
+<text x="1839" y="632" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">bigint</text>
+<text x="1507" y="662" fill="#146e68" font-size="14" font-weight="700" font-family="Consolas, monospace">FK UK</text>
+<text x="1592" y="662" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">trip_id</text>
+<text x="1839" y="662" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">bigint</text>
+<text x="2152" y="662" fill="#146e68" font-size="14" font-weight="700" font-family="Consolas, monospace" text-anchor="end">→ trips / chat_messages</text>
+<rect x="1493" y="672" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="1507" y="692" fill="#146e68" font-size="14" font-weight="700" font-family="Consolas, monospace">FK UK</text>
+<text x="1592" y="692" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">user_id</text>
+<text x="1839" y="692" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">bigint</text>
+<text x="2152" y="692" fill="#146e68" font-size="14" font-weight="700" font-family="Consolas, monospace" text-anchor="end">→ users</text>
+<text x="1507" y="722" fill="#146e68" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="1592" y="722" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">joined_at</text>
+<text x="1839" y="722" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">datetime(3)</text>
+<rect x="1493" y="732" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="1507" y="752" fill="#146e68" font-size="14" font-weight="700" font-family="Consolas, monospace">FK</text>
+<text x="1592" y="752" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">joined_after_message_id</text>
+<text x="1839" y="752" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">bigint</text>
+<text x="2152" y="752" fill="#146e68" font-size="14" font-weight="700" font-family="Consolas, monospace" text-anchor="end">→ chat_messages</text>
+<text x="1507" y="782" fill="#146e68" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="1592" y="782" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">left_at</text>
+<text x="1839" y="782" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">datetime</text>
+<rect x="1493" y="792" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="1507" y="812" fill="#146e68" font-size="14" font-weight="700" font-family="Consolas, monospace">FK</text>
+<text x="1592" y="812" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">last_read_message_id</text>
+<text x="1839" y="812" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">bigint</text>
+<text x="2152" y="812" fill="#146e68" font-size="14" font-weight="700" font-family="Consolas, monospace" text-anchor="end">→ chat_messages</text>
+<text x="1507" y="842" fill="#146e68" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="1592" y="842" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">created_at</text>
+<text x="1839" y="842" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">datetime</text>
+<rect x="1493" y="852" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="1507" y="872" fill="#146e68" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="1592" y="872" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">updated_at</text>
+<text x="1839" y="872" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">datetime</text>
+</g>
+<g id="trip_invitations">
+<rect x="1492" y="949" width="674" height="301" rx="11" fill="white" stroke="#c9d5e0"/>
+<rect x="1492" y="949" width="674" height="45" rx="10" fill="#146e68" stroke="none"/>
+<rect x="1492" y="981" width="674" height="13" rx="0" fill="#146e68" stroke="none"/>
+<text x="1510" y="979" fill="#fff" font-size="23" font-weight="700" font-family="Consolas, monospace">trip_invitations</text>
+<text x="2148" y="978" fill="#fff" font-size="16" font-weight="700" font-family="Malgun Gothic, sans-serif" text-anchor="end">여행방</text>
+<rect x="1493" y="1001" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="1507" y="1021" fill="#146e68" font-size="14" font-weight="700" font-family="Consolas, monospace">PK</text>
+<text x="1592" y="1021" fill="#132740" font-size="17" font-weight="700" font-family="Consolas, monospace">id</text>
+<text x="1839" y="1021" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">bigint</text>
+<text x="1507" y="1051" fill="#146e68" font-size="14" font-weight="700" font-family="Consolas, monospace">FK UK</text>
+<text x="1592" y="1051" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">trip_id</text>
+<text x="1839" y="1051" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">bigint</text>
+<text x="2152" y="1051" fill="#146e68" font-size="14" font-weight="700" font-family="Consolas, monospace" text-anchor="end">→ trips</text>
+<rect x="1493" y="1061" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="1507" y="1081" fill="#146e68" font-size="14" font-weight="700" font-family="Consolas, monospace">FK</text>
+<text x="1592" y="1081" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">inviter_user_id</text>
+<text x="1839" y="1081" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">bigint</text>
+<text x="2152" y="1081" fill="#146e68" font-size="14" font-weight="700" font-family="Consolas, monospace" text-anchor="end">→ users</text>
+<text x="1507" y="1111" fill="#146e68" font-size="14" font-weight="700" font-family="Consolas, monospace">FK UK</text>
+<text x="1592" y="1111" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">invitee_user_id</text>
+<text x="1839" y="1111" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">bigint</text>
+<text x="2152" y="1111" fill="#146e68" font-size="14" font-weight="700" font-family="Consolas, monospace" text-anchor="end">→ users</text>
+<rect x="1493" y="1121" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="1507" y="1141" fill="#146e68" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="1592" y="1141" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">status</text>
+<text x="1839" y="1141" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">invitation_status</text>
+<text x="1507" y="1171" fill="#146e68" font-size="14" font-weight="700" font-family="Consolas, monospace">UK</text>
+<text x="1592" y="1171" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">pending_guard</text>
+<text x="1839" y="1171" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">tinyint</text>
+<rect x="1493" y="1181" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="1507" y="1201" fill="#146e68" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="1592" y="1201" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">responded_at</text>
+<text x="1839" y="1201" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">datetime</text>
+<text x="1507" y="1231" fill="#146e68" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="1592" y="1231" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">created_at</text>
+<text x="1839" y="1231" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">datetime</text>
+</g>
+<g id="chat_messages">
+<rect x="1492" y="1308" width="674" height="271" rx="11" fill="white" stroke="#c9d5e0"/>
+<rect x="1492" y="1308" width="674" height="45" rx="10" fill="#6655a0" stroke="none"/>
+<rect x="1492" y="1340" width="674" height="13" rx="0" fill="#6655a0" stroke="none"/>
+<text x="1510" y="1338" fill="#fff" font-size="23" font-weight="700" font-family="Consolas, monospace">chat_messages</text>
+<text x="2148" y="1337" fill="#fff" font-size="16" font-weight="700" font-family="Malgun Gothic, sans-serif" text-anchor="end">채팅</text>
+<rect x="1493" y="1360" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="1507" y="1380" fill="#6655a0" font-size="14" font-weight="700" font-family="Consolas, monospace">PK UK</text>
+<text x="1592" y="1380" fill="#132740" font-size="17" font-weight="700" font-family="Consolas, monospace">id</text>
+<text x="1839" y="1380" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">bigint</text>
+<text x="1507" y="1410" fill="#6655a0" font-size="14" font-weight="700" font-family="Consolas, monospace">FK UK</text>
+<text x="1592" y="1410" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">trip_id</text>
+<text x="1839" y="1410" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">bigint</text>
+<text x="2152" y="1410" fill="#6655a0" font-size="14" font-weight="700" font-family="Consolas, monospace" text-anchor="end">→ trips</text>
+<rect x="1493" y="1420" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="1507" y="1440" fill="#6655a0" font-size="14" font-weight="700" font-family="Consolas, monospace">FK</text>
+<text x="1592" y="1440" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">sender_user_id</text>
+<text x="1839" y="1440" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">bigint</text>
+<text x="2152" y="1440" fill="#6655a0" font-size="14" font-weight="700" font-family="Consolas, monospace" text-anchor="end">→ users</text>
+<text x="1507" y="1470" fill="#6655a0" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="1592" y="1470" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">message_type</text>
+<text x="1839" y="1470" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">chat_message_type</text>
+<rect x="1493" y="1480" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="1507" y="1500" fill="#6655a0" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="1592" y="1500" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">content</text>
+<text x="1839" y="1500" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">varchar(1000)</text>
+<text x="1507" y="1530" fill="#6655a0" font-size="14" font-weight="700" font-family="Consolas, monospace">FK</text>
+<text x="1592" y="1530" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">post_id</text>
+<text x="1839" y="1530" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">bigint</text>
+<text x="2152" y="1530" fill="#6655a0" font-size="14" font-weight="700" font-family="Consolas, monospace" text-anchor="end">→ posts</text>
+<rect x="1493" y="1540" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="1507" y="1560" fill="#6655a0" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="1592" y="1560" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">created_at</text>
+<text x="1839" y="1560" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">datetime(3)</text>
+</g>
+<g id="chat_message_places">
+<rect x="1492" y="1637" width="674" height="211" rx="11" fill="white" stroke="#c9d5e0"/>
+<rect x="1492" y="1637" width="674" height="45" rx="10" fill="#6655a0" stroke="none"/>
+<rect x="1492" y="1669" width="674" height="13" rx="0" fill="#6655a0" stroke="none"/>
+<text x="1510" y="1667" fill="#fff" font-size="23" font-weight="700" font-family="Consolas, monospace">chat_message_places</text>
+<text x="2148" y="1666" fill="#fff" font-size="16" font-weight="700" font-family="Malgun Gothic, sans-serif" text-anchor="end">채팅</text>
+<rect x="1493" y="1689" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="1507" y="1709" fill="#6655a0" font-size="14" font-weight="700" font-family="Consolas, monospace">PK</text>
+<text x="1592" y="1709" fill="#132740" font-size="17" font-weight="700" font-family="Consolas, monospace">id</text>
+<text x="1839" y="1709" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">bigint</text>
+<text x="1507" y="1739" fill="#6655a0" font-size="14" font-weight="700" font-family="Consolas, monospace">FK</text>
+<text x="1592" y="1739" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">trip_id</text>
+<text x="1839" y="1739" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">bigint</text>
+<text x="2152" y="1739" fill="#6655a0" font-size="14" font-weight="700" font-family="Consolas, monospace" text-anchor="end">→ chat_messages</text>
+<rect x="1493" y="1749" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="1507" y="1769" fill="#6655a0" font-size="14" font-weight="700" font-family="Consolas, monospace">FK UK</text>
+<text x="1592" y="1769" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">message_id</text>
+<text x="1839" y="1769" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">bigint</text>
+<text x="2152" y="1769" fill="#6655a0" font-size="14" font-weight="700" font-family="Consolas, monospace" text-anchor="end">→ chat_messages</text>
+<text x="1507" y="1799" fill="#6655a0" font-size="14" font-weight="700" font-family="Consolas, monospace">FK UK</text>
+<text x="1592" y="1799" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">place_id</text>
+<text x="1839" y="1799" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">bigint</text>
+<text x="2152" y="1799" fill="#6655a0" font-size="14" font-weight="700" font-family="Consolas, monospace" text-anchor="end">→ places</text>
+<rect x="1493" y="1809" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="1507" y="1829" fill="#6655a0" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="1592" y="1829" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">created_at</text>
+<text x="1839" y="1829" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">datetime</text>
+</g>
+<g id="trip_plan_places">
+<rect x="2214" y="171" width="674" height="301" rx="11" fill="white" stroke="#c9d5e0"/>
+<rect x="2214" y="171" width="674" height="45" rx="10" fill="#297345" stroke="none"/>
+<rect x="2214" y="203" width="674" height="13" rx="0" fill="#297345" stroke="none"/>
+<text x="2232" y="201" fill="#fff" font-size="23" font-weight="700" font-family="Consolas, monospace">trip_plan_places</text>
+<text x="2870" y="200" fill="#fff" font-size="16" font-weight="700" font-family="Malgun Gothic, sans-serif" text-anchor="end">공동 일정</text>
+<rect x="2215" y="223" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="2229" y="243" fill="#297345" font-size="14" font-weight="700" font-family="Consolas, monospace">PK</text>
+<text x="2314" y="243" fill="#132740" font-size="17" font-weight="700" font-family="Consolas, monospace">id</text>
+<text x="2561" y="243" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">bigint</text>
+<text x="2229" y="273" fill="#297345" font-size="14" font-weight="700" font-family="Consolas, monospace">FK UK</text>
+<text x="2314" y="273" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">trip_id</text>
+<text x="2561" y="273" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">bigint</text>
+<text x="2874" y="273" fill="#297345" font-size="14" font-weight="700" font-family="Consolas, monospace" text-anchor="end">→ trips</text>
+<rect x="2215" y="283" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="2229" y="303" fill="#297345" font-size="14" font-weight="700" font-family="Consolas, monospace">FK UK</text>
+<text x="2314" y="303" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">place_id</text>
+<text x="2561" y="303" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">bigint</text>
+<text x="2874" y="303" fill="#297345" font-size="14" font-weight="700" font-family="Consolas, monospace" text-anchor="end">→ places</text>
+<text x="2229" y="333" fill="#297345" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="2314" y="333" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">day_number</text>
+<text x="2561" y="333" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">int</text>
+<rect x="2215" y="343" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="2229" y="363" fill="#297345" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="2314" y="363" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">visit_order</text>
+<text x="2561" y="363" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">int</text>
+<text x="2229" y="393" fill="#297345" font-size="14" font-weight="700" font-family="Consolas, monospace">FK</text>
+<text x="2314" y="393" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">added_by_user_id</text>
+<text x="2561" y="393" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">bigint</text>
+<text x="2874" y="393" fill="#297345" font-size="14" font-weight="700" font-family="Consolas, monospace" text-anchor="end">→ users</text>
+<rect x="2215" y="403" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="2229" y="423" fill="#297345" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="2314" y="423" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">created_at</text>
+<text x="2561" y="423" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">datetime</text>
+<text x="2229" y="453" fill="#297345" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="2314" y="453" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">updated_at</text>
+<text x="2561" y="453" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">datetime</text>
+</g>
+<g id="ai_itineraries">
+<rect x="2214" y="589" width="674" height="421" rx="11" fill="white" stroke="#c9d5e0"/>
+<rect x="2214" y="589" width="674" height="45" rx="10" fill="#95476d" stroke="none"/>
+<rect x="2214" y="621" width="674" height="13" rx="0" fill="#95476d" stroke="none"/>
+<text x="2232" y="619" fill="#fff" font-size="23" font-weight="700" font-family="Consolas, monospace">ai_itineraries</text>
+<text x="2870" y="618" fill="#fff" font-size="16" font-weight="700" font-family="Malgun Gothic, sans-serif" text-anchor="end">AI 일정</text>
+<rect x="2215" y="641" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="2229" y="661" fill="#95476d" font-size="14" font-weight="700" font-family="Consolas, monospace">PK</text>
+<text x="2314" y="661" fill="#132740" font-size="17" font-weight="700" font-family="Consolas, monospace">id</text>
+<text x="2561" y="661" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">bigint</text>
+<text x="2229" y="691" fill="#95476d" font-size="14" font-weight="700" font-family="Consolas, monospace">FK</text>
+<text x="2314" y="691" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">trip_id</text>
+<text x="2561" y="691" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">bigint</text>
+<text x="2874" y="691" fill="#95476d" font-size="14" font-weight="700" font-family="Consolas, monospace" text-anchor="end">→ trips</text>
+<rect x="2215" y="701" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="2229" y="721" fill="#95476d" font-size="14" font-weight="700" font-family="Consolas, monospace">FK</text>
+<text x="2314" y="721" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">created_by_user_id</text>
+<text x="2561" y="721" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">bigint</text>
+<text x="2874" y="721" fill="#95476d" font-size="14" font-weight="700" font-family="Consolas, monospace" text-anchor="end">→ users</text>
+<text x="2229" y="751" fill="#95476d" font-size="14" font-weight="700" font-family="Consolas, monospace">FK</text>
+<text x="2314" y="751" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">base_itinerary_id</text>
+<text x="2561" y="751" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">bigint</text>
+<text x="2874" y="751" fill="#95476d" font-size="14" font-weight="700" font-family="Consolas, monospace" text-anchor="end">→ ai_itineraries</text>
+<rect x="2215" y="761" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="2229" y="781" fill="#95476d" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="2314" y="781" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">status</text>
+<text x="2561" y="781" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">ai_itinerary_status</text>
+<text x="2229" y="811" fill="#95476d" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="2314" y="811" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">title</text>
+<text x="2561" y="811" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">varchar(100)</text>
+<rect x="2215" y="821" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="2229" y="841" fill="#95476d" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="2314" y="841" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">total_days</text>
+<text x="2561" y="841" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">int</text>
+<text x="2229" y="871" fill="#95476d" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="2314" y="871" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">user_prompt</text>
+<text x="2561" y="871" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">varchar(500)</text>
+<rect x="2215" y="881" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="2229" y="901" fill="#95476d" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="2314" y="901" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">summary_reason</text>
+<text x="2561" y="901" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">text</text>
+<text x="2229" y="931" fill="#95476d" font-size="14" font-weight="700" font-family="Consolas, monospace">FK</text>
+<text x="2314" y="931" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">saved_by_user_id</text>
+<text x="2561" y="931" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">bigint</text>
+<text x="2874" y="931" fill="#95476d" font-size="14" font-weight="700" font-family="Consolas, monospace" text-anchor="end">→ users</text>
+<rect x="2215" y="941" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="2229" y="961" fill="#95476d" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="2314" y="961" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">saved_at</text>
+<text x="2561" y="961" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">datetime</text>
+<text x="2229" y="991" fill="#95476d" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="2314" y="991" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">created_at</text>
+<text x="2561" y="991" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">datetime</text>
+</g>
+<g id="ai_itinerary_places">
+<rect x="2214" y="1127" width="674" height="241" rx="11" fill="white" stroke="#c9d5e0"/>
+<rect x="2214" y="1127" width="674" height="45" rx="10" fill="#95476d" stroke="none"/>
+<rect x="2214" y="1159" width="674" height="13" rx="0" fill="#95476d" stroke="none"/>
+<text x="2232" y="1157" fill="#fff" font-size="23" font-weight="700" font-family="Consolas, monospace">ai_itinerary_places</text>
+<text x="2870" y="1156" fill="#fff" font-size="16" font-weight="700" font-family="Malgun Gothic, sans-serif" text-anchor="end">AI 일정</text>
+<rect x="2215" y="1179" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="2229" y="1199" fill="#95476d" font-size="14" font-weight="700" font-family="Consolas, monospace">PK</text>
+<text x="2314" y="1199" fill="#132740" font-size="17" font-weight="700" font-family="Consolas, monospace">id</text>
+<text x="2561" y="1199" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">bigint</text>
+<text x="2229" y="1229" fill="#95476d" font-size="14" font-weight="700" font-family="Consolas, monospace">FK UK</text>
+<text x="2314" y="1229" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">ai_itinerary_id</text>
+<text x="2561" y="1229" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">bigint</text>
+<text x="2874" y="1229" fill="#95476d" font-size="14" font-weight="700" font-family="Consolas, monospace" text-anchor="end">→ ai_itineraries</text>
+<rect x="2215" y="1239" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="2229" y="1259" fill="#95476d" font-size="14" font-weight="700" font-family="Consolas, monospace">FK UK</text>
+<text x="2314" y="1259" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">place_id</text>
+<text x="2561" y="1259" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">bigint</text>
+<text x="2874" y="1259" fill="#95476d" font-size="14" font-weight="700" font-family="Consolas, monospace" text-anchor="end">→ places</text>
+<text x="2229" y="1289" fill="#95476d" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="2314" y="1289" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">day_number</text>
+<text x="2561" y="1289" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">int</text>
+<rect x="2215" y="1299" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="2229" y="1319" fill="#95476d" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="2314" y="1319" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">visit_order</text>
+<text x="2561" y="1319" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">int</text>
+<text x="2229" y="1349" fill="#95476d" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="2314" y="1349" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">reason</text>
+<text x="2561" y="1349" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">varchar(500)</text>
+</g>
+<g id="ai_call_logs">
+<rect x="2214" y="1485" width="674" height="361" rx="11" fill="white" stroke="#c9d5e0"/>
+<rect x="2214" y="1485" width="674" height="45" rx="10" fill="#95476d" stroke="none"/>
+<rect x="2214" y="1517" width="674" height="13" rx="0" fill="#95476d" stroke="none"/>
+<text x="2232" y="1515" fill="#fff" font-size="23" font-weight="700" font-family="Consolas, monospace">ai_call_logs</text>
+<text x="2870" y="1514" fill="#fff" font-size="16" font-weight="700" font-family="Malgun Gothic, sans-serif" text-anchor="end">AI 일정</text>
+<rect x="2215" y="1537" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="2229" y="1557" fill="#95476d" font-size="14" font-weight="700" font-family="Consolas, monospace">PK</text>
+<text x="2314" y="1557" fill="#132740" font-size="17" font-weight="700" font-family="Consolas, monospace">id</text>
+<text x="2561" y="1557" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">bigint</text>
+<text x="2229" y="1587" fill="#95476d" font-size="14" font-weight="700" font-family="Consolas, monospace">FK</text>
+<text x="2314" y="1587" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">user_id</text>
+<text x="2561" y="1587" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">bigint</text>
+<text x="2874" y="1587" fill="#95476d" font-size="14" font-weight="700" font-family="Consolas, monospace" text-anchor="end">→ users</text>
+<rect x="2215" y="1597" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="2229" y="1617" fill="#95476d" font-size="14" font-weight="700" font-family="Consolas, monospace">FK</text>
+<text x="2314" y="1617" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">trip_id</text>
+<text x="2561" y="1617" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">bigint</text>
+<text x="2874" y="1617" fill="#95476d" font-size="14" font-weight="700" font-family="Consolas, monospace" text-anchor="end">→ trips</text>
+<text x="2229" y="1647" fill="#95476d" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="2314" y="1647" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">call_type</text>
+<text x="2561" y="1647" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">ai_call_type</text>
+<rect x="2215" y="1657" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="2229" y="1677" fill="#95476d" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="2314" y="1677" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">status</text>
+<text x="2561" y="1677" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">ai_call_status</text>
+<text x="2229" y="1707" fill="#95476d" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="2314" y="1707" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">model_name</text>
+<text x="2561" y="1707" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">varchar(100)</text>
+<rect x="2215" y="1717" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="2229" y="1737" fill="#95476d" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="2314" y="1737" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">duration_ms</text>
+<text x="2561" y="1737" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">int</text>
+<text x="2229" y="1767" fill="#95476d" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="2314" y="1767" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">error_message</text>
+<text x="2561" y="1767" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">varchar(500)</text>
+<rect x="2215" y="1777" width="672" height="30" rx="0" fill="#f3f6fa" stroke="none"/>
+<text x="2229" y="1797" fill="#95476d" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="2314" y="1797" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">created_at</text>
+<text x="2561" y="1797" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">datetime</text>
+<text x="2229" y="1827" fill="#95476d" font-size="14" font-weight="700" font-family="Consolas, monospace"></text>
+<text x="2314" y="1827" fill="#132740" font-size="17" font-weight="400" font-family="Consolas, monospace">finished_at</text>
+<text x="2561" y="1827" fill="#465b74" font-size="14" font-weight="400" font-family="Consolas, monospace">datetime</text>
+</g>
+<path d="M 1444 867 h 22 V 238 H 1444" stroke="#bc4821" stroke-width="3" fill="none"/>
+<circle cx="1444" cy="867" r="5" fill="#bc4821"/>
+<path d="M 1444 238 l 10 -6 v 12 z" fill="#bc4821"/>
+<path d="M 770 777 h -22 V 1046 H 770" stroke="#bc4821" stroke-width="3" fill="none"/>
+<circle cx="770" cy="777" r="5" fill="#bc4821"/>
+<path d="M 770 1046 l -10 -6 v 12 z" fill="#bc4821"/>
+<text x="48" y="1898" fill="#536881" font-size="16" font-weight="700" font-family="Malgun Gothic, sans-serif">TRIP THREAD     /     database/schema.dbml</text>
+<text x="2888" y="1898" fill="#536881" font-size="16" font-weight="400" font-family="Malgun Gothic, sans-serif" text-anchor="end">복합 키와 세부 제약은 DBML 참조     ·     여행 코스는 게시 시점의 DAY와 방문 순서를 보존합니다.</text>
+</svg>

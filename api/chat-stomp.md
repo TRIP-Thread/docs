@@ -1,7 +1,7 @@
 # 채팅·공유 REST 및 STOMP API 명세
 
 > 담당 양유진 · P0  
-> 근거 문서 · 요구사항 명세서 v1.1, 비즈니스 정책서, 논리적 ERD v1.2  
+> 근거 문서 · 요구사항 명세서 v1.1, 비즈니스 정책서, 논리적 ERD v1.3
 > 공통 계약 · [여행방·초대](./trip-invitation.md) · [공동 일정](./plan.md) · [API 및 DTO 규격](../conventions/api-convention.md) · [예외 처리](../conventions/error-handling.md)
 
 - **범위** · 채팅 내역, 방 진입 시 읽음 처리, 장소·게시물 공유, 공유 장소 모아보기, 실시간 텍스트 송수신.
@@ -92,7 +92,7 @@
 | `type`        | 필수 대상 | 저장하는 장소 참조             |
 | ------------- | --------- | ------------------------------ |
 | `PLACE_SHARE` | `placeId` | 해당 장소 1개                  |
-| `POST_SHARE`  | `postId`  | 공유 시점의 고유 장소 ID 1~5개 |
+| `POST_SHARE`  | `postId`  | 공유 시점의 사진 태그 고유 장소 ID 1~5개 |
 
 각 요청에 유형에 맞는 양의 정수 ID 하나를 보낸다.
 
@@ -105,6 +105,7 @@
 ```
 
 - **저장** · 메시지와 장소 참조를 한 트랜잭션에서 저장한다. 장소 공유는 `PlaceService.getPlaceSummaries`, 게시물 공유는 `FeedService.getPostShareData`를 사용한다.
+- **여행 코스가 있는 게시물** · `POST_SHARE` 카드와 공유 장소 모아보기는 사진 태그만 사용한다. 코스에만 있는 장소를 `chat_message_places`나 STOMP 메시지에 추가하지 않는다. 코스는 [게시물 상세](place-feed.md)에서 확인하며 원본 삭제·탈퇴 후에도 기존 사진 태그 장소는 유지한다.
 - **`201 Created`** · 저장된 `ChatMessage`를 `data`로 반환한다. 커밋 후 같은 메시지를 STOMP로 발행한다.
 - **`400 CHAT_SHARE_TARGET_INVALID`** · 지원하지 않는 유형, 대상 ID 누락·동시 전달·유형 불일치, 존재하지 않는 장소 또는 공유할 수 없는 게시물.
 
