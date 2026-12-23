@@ -4,7 +4,7 @@
 > 기반 문서 · 요구사항 명세서 v1.1, 비즈니스 정책서, 논리적 ERD v1.2  
 > 연관 명세 · [여행방·초대](./trip-invitation.md) · [AI 추천 일정](./ai-itinerary.md) · [API 및 DTO 규격](../conventions/api-convention.md) · [예외 처리](../conventions/error-handling.md)
 
-- **범위** · 공동 일정 조회, 장소 추가·이동·제거, DAY 내 방문 순서 변경, AI 추천안 적용.
+- **범위** · 공동 일정 조회, 장소 추가·이동·제거, DAY 내 방문 순서 변경, AI 추천안 적용, DAY 자동차 경로 조회(P1).
 - **기존 연동 계약** · 장소 추가와 AI 적용은 팀원 문서의 경로와 요청 필드를 사용한다.
 - **리뷰 대상** · 조회·이동·제거·순서 변경의 경로, 응답 DTO, 같은 위치로 이동할 때의 응답.
 
@@ -52,6 +52,7 @@
 | Method | Path                                           | 성공 | 요구사항                      |
 | ------ | ---------------------------------------------- | ---- | ----------------------------- |
 | GET    | `/trips/{tripId}/plan`                         | 200  | PLAN-01~02                    |
+| GET    | `/trips/{tripId}/plan/days/{dayNumber}/route`  | 200  | PLAN-19                       |
 | POST   | `/trips/{tripId}/plan/places`                  | 201  | PLAN-03~05, CHAT-12, PLACE-09 |
 | PATCH  | `/trips/{tripId}/plan/places/{placeId}`        | 200  | PLAN-06~08                    |
 | POST   | `/trips/{tripId}/plan/places/{placeId}/remove` | 200  | PLAN-08~09, CHAT-13           |
@@ -104,6 +105,51 @@
   ]
 }
 ```
+
+### DAY 자동차 경로 조회 · PLAN-19
+
+`GET /api/v1/trips/{tripId}/plan/days/{dayNumber}/route?expectedVersion=7`
+
+활성 멤버가 공동 일정을 열면 클라이언트가 경로를 표시할 수 있는 각 DAY에 대해 이 API를 호출한다. 전체 지도와 개별 DAY, 일정 목록이 같은 결과를 사용한다. `dayNumber`는 1부터 시작하며 필수 쿼리 `expectedVersion`에는 화면에 표시한 일정의 `planningVersion`(0 이상)을 보낸다. 서버가 해당 DAY의 방문 순서대로 장소를 읽는다. 후보지는 제외하며 순서와 일정 버전은 변경하지 않는다.
+
+**200 응답의 `data` 예시** · 설명을 위해 좌표를 줄인 예시다.
+
+```json
+{
+  "planningVersion": 7,
+  "dayNumber": 1,
+  "distanceMeters": 2100,
+  "durationSeconds": 420,
+  "legs": [
+    {
+      "fromPlaceId": 12,
+      "toPlaceId": 34,
+      "distanceMeters": 2100,
+      "durationSeconds": 420,
+      "path": [
+        { "latitude": 33.49, "longitude": 126.51 },
+        { "latitude": 33.495, "longitude": 126.52 },
+        { "latitude": 33.501, "longitude": 126.524 }
+      ]
+    }
+  ]
+}
+```
+
+- 장소 N개에 대해 `legs`는 방문 순서대로 인접한 장소 쌍 N−1개다. 각 `path`는 출발지에서 도착지 방향으로 정렬한 도로 좌표 2개 이상이다.
+- `distanceMeters`는 거리(m), `durationSeconds`는 조회 시점의 예상 운전 시간(초)이다. DAY 합계는 각 구간의 원래 값을 더하며 장소 체류 시간은 제외한다.
+- 서버는 [카카오모빌리티 다중 경유지 길찾기](https://developers.kakaomobility.com/guide/navi-api/waypoints)에 출발지·경유지·도착지 좌표를 보낸다. 같은 서버에서 동시에 처리 중인 동일한 방·DAY·버전 요청은 외부 호출을 공유한다. 조회 결과는 DB에 저장하지 않는다.
+- 외부 요청 전과 경로 반환 전에 활성 멤버십과 버전을 확인한다. 기존 공동 일정의 401·403·404 규칙을 따른다.
+
+| 상태와 코드 | 처리 조건 |
+| --- | --- |
+| `400 COMMON_INVALID_INPUT` | 필수 버전 누락, 음수 버전 또는 숫자 형식 오류 |
+| `400 PLAN_INVALID_DAY_NUMBER` | 현재 여행 기간을 벗어난 DAY |
+| `400 PLAN_ROUTE_UNSUPPORTED` | 장소가 2~32개 범위를 벗어나거나 유효한 좌표가 없는 장소가 포함됨 |
+| `409 PLAN_VERSION_CONFLICT` | 조회 전 또는 도중 버전 불일치. `details.currentVersion`과 기존 충돌 안내 사용 |
+| `503 PLAN_ROUTE_UNAVAILABLE` | 서버 키 미설정, 외부 호출 실패·시간 초과, 경로 없음, 구간 누락 또는 잘못된 도로 좌표 |
+
+TC-54에서는 전체와 개별 DAY 전환 시 중복 호출이 없는지, 일정 변경 후 이전 응답이 표시되지 않는지 확인한다. 일부 DAY의 조회가 실패하면 해당 DAY만 점선으로 표시하고 구간 추정값과 불완전한 전체 합계는 숨긴다.
 
 ### 장소 등록 상태 DTO
 

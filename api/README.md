@@ -149,3 +149,7 @@
 | 61  | `GET`  | `/api/v1/trips/{tripId}/shared-places`  | 수락 전 공유 장소까지 포함해 장소별 중복 제거·최근 공유순 조회 | Auth(활성 멤버) | `CHAT-09`~`CHAT-14`                                              |
 
 채팅방 목록은 [여행방 목록 API](./trip-invitation.md#11-get-trips)를 재사용한다. 실시간 텍스트 전송과 메시지 구독은 [WebSocket 및 STOMP 규격](./chat-stomp.md#4-websocket-및-stomp)을 따른다.
+
+## 5. P1 공동 일정 확장
+
+활성 멤버는 [DAY 자동차 경로 조회](./plan.md#day-자동차-경로-조회--plan-19)에서 `GET /api/v1/trips/{tripId}/plan/days/{dayNumber}/route?expectedVersion=7`로 해당 일정 버전의 구간별 도로 좌표와 예상 이동 정보를 받는다.
