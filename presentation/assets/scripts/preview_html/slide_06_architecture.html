@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<title>Slide 06 - AWS Architecture</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+    background: #112224; color: #F2F7F6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .mono { font-family: 'Cascadia Mono', 'Consolas', monospace; }
+  .slide {
+    position: relative; width: 1920px; height: 1080px;
+    padding: 64px 86px 50px;
+    display: flex; flex-direction: column;
+  }
+  .header { margin-bottom: 22px; }
+  .cue { font-size: 17px; font-weight: 700; color: #54C7BF; margin-bottom: 8px; }
+  .headline {
+    font-size: 36px; font-weight: 800; line-height: 1.24; letter-spacing: -0.025em;
+    color: #FFFFFF;
+  }
+  .rule {
+    margin-top: 16px; height: 1.5px; background: #234144; position: relative;
+  }
+  .rule::before {
+    content: ""; position: absolute; left: 0; top: -0.75px; width: 140px; height: 3px; background: #2CB5AE;
+  }
+
+  .body {
+    flex: 1; display: grid; grid-template-columns: 500px 1fr; gap: 34px;
+    align-items: stretch; min-height: 0;
+  }
+
+  .stack-col {
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding-top: 4px;
+  }
+  .stack-list { display: flex; flex-direction: column; gap: 22px; }
+  .stack-group {
+    padding-top: 16px; border-top: 1.5px solid #244347;
+  }
+  .stack-group:first-child { border-top: 3px solid #2CB5AE; }
+  .stack-title {
+    font-size: 21px; font-weight: 800; color: #FFFFFF; margin-bottom: 10px;
+    display: flex; justify-content: space-between; align-items: baseline;
+  }
+  .stack-title span { font-size: 14.5px; font-weight: 700; color: #7ED3CC; }
+  .stack-items {
+    font-size: 17px; line-height: 1.62; color: #C5D8D9;
+  }
+  .stack-items strong { color: #FFFFFF; font-weight: 700; }
+
+  .qr-card {
+    display: flex; align-items: center; gap: 18px;
+    background: #172E31; border: 1.5px solid #2A5054; border-radius: 14px;
+    padding: 14px 18px;
+  }
+  .qr-card img { width: 108px; height: 108px; border-radius: 8px; display: block; background: #FFFFFF; }
+  .qr-meta { display: flex; flex-direction: column; gap: 6px; }
+  .qr-k { font-size: 14.5px; font-weight: 700; color: #7ED3CC; }
+  .qr-u { font-size: 18px; font-weight: 700; color: #FFFFFF; }
+  .qr-n { font-size: 14px; color: #9BB3B4; line-height: 1.4; }
+
+  .diagram-col {
+    display: flex; align-items: center; justify-content: center;
+  }
+  .diagram-col img {
+    width: 100%; height: 100%; object-fit: contain; display: block;
+    border-radius: 14px;
+  }
+
+  .footer {
+    margin-top: 16px; display: flex; justify-content: space-between; align-items: center;
+    font-size: 14.5px; color: #729294;
+  }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="header">
+    <div class="cue">05 · 개발 환경 &amp; 시스템 구조 (1/2)</div>
+    <div class="headline">단일 AWS EC2 실배포 아키텍처와 자동 배포 구조</div>
+    <div class="rule"></div>
+  </div>
+
+  <div class="body">
+    <div class="stack-col">
+      <div class="stack-list">
+        <div class="stack-group">
+          <div class="stack-title">Frontend <span>Vue 3 생태계</span></div>
+          <div class="stack-items">
+            <strong>Vue 3.5</strong> · Vite 8 · Pinia 4 · Tailwind 4<br/>
+            <span class="mono">@stomp/stompjs</span> · 카카오맵 JS SDK
+          </div>
+        </div>
+
+        <div class="stack-group">
+          <div class="stack-title">Backend <span>Java 21 · Spring 4.2</span></div>
+          <div class="stack-items">
+            <strong>Spring Boot 4.2</strong> · MyBatis 4.1 · JWT<br/>
+            WebSocket/STOMP · SMTP STARTTLS
+          </div>
+        </div>
+
+        <div class="stack-group">
+          <div class="stack-title">AI &amp; Data <span>Spring AI · MySQL 8</span></div>
+          <div class="stack-items">
+            <strong>Spring AI 2.0</strong> · GMS <span class="mono">gpt-6-luna</span><br/>
+            TourAPI · MySQL 8 (19테이블)
+          </div>
+        </div>
+      </div>
+
+      <div class="qr-card">
+        <img src="../../qr_trip_thread_live.png" alt="실서비스 QR"/>
+        <div class="qr-meta">
+          <div class="qr-k">실서비스 바로 접속</div>
+          <div class="qr-u mono">http://43.201.17.144</div>
+          <div class="qr-n">HTTPS/WSS 전환은 08장 확장 과제</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="diagram-col">
+      <img src="../../diagram_06_aws_architecture_stage.png" alt="AWS EC2 실배포 아키텍처 투사용"/>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div>TRIP Thread · 최종 발표</div>
+    <div class="mono">06 / 15</div>
+  </div>
+</div>
+</body>
+</html>

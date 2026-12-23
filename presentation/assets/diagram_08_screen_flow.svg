@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 620" width="1600" height="620" role="img" aria-label="TRIP Thread 6단계 End-to-End 화면 흐름도">
+  <title>TRIP Thread 6단계 End-to-End 화면 흐름도</title>
+  <defs>
+    <style>
+      .sans { font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif; }
+      .mono { font-family: 'Cascadia Mono', 'Consolas', monospace; }
+    </style>
+    <marker id="flow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#087E78"/>
+    </marker>
+    <marker id="flow-coral" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#D65A31"/>
+    </marker>
+  </defs>
+
+  <!-- Cartographic Light Canvas -->
+  <g id="layer-canvas">
+    <rect x="0" y="0" width="1600" height="620" rx="18" fill="#F6F8F7"/>
+    <!-- Subtle map grid & topographic lines -->
+    <g stroke="#E3ECEA" stroke-width="1" opacity="0.9">
+      <line x1="0" y1="155" x2="1600" y2="155"/>
+      <line x1="0" y1="310" x2="1600" y2="310"/>
+      <line x1="0" y1="465" x2="1600" y2="465"/>
+      <line x1="278" y1="0" x2="278" y2="620"/>
+      <line x1="538" y1="0" x2="538" y2="620"/>
+      <line x1="798" y1="0" x2="798" y2="620"/>
+      <line x1="1058" y1="0" x2="1058" y2="620"/>
+      <line x1="1318" y1="0" x2="1318" y2="620"/>
+    </g>
+    <g fill="none" stroke="#DCE7E5" stroke-width="1.3">
+      <path d="M -20 520 C 260 470, 520 570, 820 510 C 1100 455, 1340 540, 1620 480"/>
+      <path d="M -20 110 C 310 70, 620 155, 960 95 C 1220 50, 1410 115, 1620 85"/>
+    </g>
+    <rect x="1" y="1" width="1598" height="618" rx="17" fill="none" stroke="#D5E1DF" stroke-width="1.5"/>
+  </g>
+
+  <!-- Return Loop Arc: Stage 6 (기록) -> Stage 1 (발견) -->
+  <g id="layer-return-loop">
+    <path d="M 1452 168 C 1452 44, 1280 30, 800 30 C 320 30, 148 44, 148 128"
+          fill="none" stroke="#087E78" stroke-width="2.2" stroke-dasharray="8 6" marker-end="url(#flow-teal)"/>
+    <rect x="572" y="15" width="456" height="30" rx="15" fill="#E8F5F2" stroke="#087E78" stroke-width="1.2"/>
+    <text x="800" y="35" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#087E78">선순환 루프 · 여행 후 사진별 장소 기록이 다음 여행자의 탐색으로 연결</text>
+  </g>
+
+  <!-- Main Continuous Journey Thread Connecting 6 Pins -->
+  <g id="layer-main-thread">
+    <path d="M 148 158 C 242 158, 314 196, 408 196 C 502 196, 574 158, 668 158 C 762 158, 834 196, 928 196 C 1022 196, 1094 158, 1188 158 C 1282 158, 1358 196, 1452 196"
+          fill="none" stroke="#087E78" stroke-width="3.2"/>
+    <!-- Direction chevrons aligned along spline slope -->
+    <polygon points="274,170 286,177 274,184" fill="#087E78" transform="rotate(10 278 177)"/>
+    <polygon points="534,170 546,177 534,184" fill="#087E78" transform="rotate(-10 538 177)"/>
+    <polygon points="794,170 806,177 794,184" fill="#087E78" transform="rotate(10 798 177)"/>
+    <polygon points="1054,170 1066,177 1054,184" fill="#087E78" transform="rotate(-10 1058 177)"/>
+    <polygon points="1314,170 1326,177 1314,184" fill="#087E78" transform="rotate(10 1318 177)"/>
+  </g>
+
+  <!-- Approval Feedback Arc: Stage 5 (AI 완성) -> Stage 4 (편집) -->
+  <g id="layer-ai-approval-arc">
+    <path d="M 1188 492 L 1188 570 Q 1188 584 1174 584 L 942 584 Q 928 584 928 570 L 928 536"
+          fill="none" stroke="#D65A31" stroke-width="2.4" marker-end="url(#flow-coral)"/>
+    <rect x="942" y="569" width="232" height="30" rx="15" fill="#FDF2EE" stroke="#D65A31" stroke-width="1.3"/>
+    <text x="1058" y="589" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#B5411C">확인 모달 승인 후 반영 (apply-ai)</text>
+  </g>
+
+  <!-- STAGE 1: 발견 (x center 148, pin y=158) -->
+  <g id="stage-01">
+    <circle cx="148" cy="158" r="22" fill="#087E78"/>
+    <circle cx="148" cy="158" r="18" fill="none" stroke="#E8F5F2" stroke-width="1.5" opacity="0.6"/>
+    <text x="148" y="164" text-anchor="middle" class="sans" font-size="15" font-weight="900" fill="#FFFFFF">01</text>
+
+    <rect x="34" y="200" width="228" height="292" rx="14" fill="#FFFFFF" stroke="#C8DAD7" stroke-width="1.5"/>
+    <rect x="34" y="200" width="228" height="6" rx="3" fill="#087E78"/>
+    <text x="52" y="236" class="sans" font-size="20" font-weight="900" fill="#192B2C">발견</text>
+    <text x="100" y="236" class="sans" font-size="13" font-weight="600" fill="#087E78">피드 · 장소 탐색</text>
+
+    <!-- Routes -->
+    <rect x="52" y="254" width="192" height="62" rx="8" fill="#F2F7F6"/>
+    <text x="64" y="274" class="mono" font-size="12.5" font-weight="600" fill="#087E78">/  ·  /places</text>
+    <text x="64" y="294" class="mono" font-size="12.5" font-weight="600" fill="#087E78">/places/:id</text>
+    <text x="64" y="310" class="sans" font-size="11" fill="#5C6F70">서귀포 정제 460곳 실데이터</text>
+
+    <g class="sans" font-size="13" fill="#2A3E40">
+      <text x="52" y="344">• AI 초기 코스 캐러셀 탐색</text>
+      <text x="52" y="368">• 사진별 실제 place_id 연결</text>
+      <text x="52" y="392">• 카카오맵 · DB AI 장소 요약</text>
+      <text x="52" y="416">• 개인 저장 · 공유 · 담기</text>
+    </g>
+    <rect x="52" y="446" width="192" height="28" rx="6" fill="#E8F5F2"/>
+    <text x="148" y="465" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#087E78">재검색 없는 1클릭 장소 이동</text>
+  </g>
+
+  <!-- STAGE 2: 모임 (x center 408, pin y=196) -->
+  <g id="stage-02">
+    <circle cx="408" cy="196" r="22" fill="#087E78"/>
+    <circle cx="408" cy="196" r="18" fill="none" stroke="#E8F5F2" stroke-width="1.5" opacity="0.6"/>
+    <text x="408" y="202" text-anchor="middle" class="sans" font-size="15" font-weight="900" fill="#FFFFFF">02</text>
+
+    <rect x="294" y="238" width="228" height="292" rx="14" fill="#FFFFFF" stroke="#C8DAD7" stroke-width="1.5"/>
+    <rect x="294" y="238" width="228" height="6" rx="3" fill="#087E78"/>
+    <text x="312" y="274" class="sans" font-size="20" font-weight="900" fill="#192B2C">모임</text>
+    <text x="360" y="274" class="sans" font-size="13" font-weight="600" fill="#087E78">여행방 · 동행 초대</text>
+
+    <rect x="312" y="292" width="192" height="62" rx="8" fill="#F2F7F6"/>
+    <text x="324" y="312" class="mono" font-size="12.5" font-weight="600" fill="#087E78">/trips/new</text>
+    <text x="324" y="330" class="mono" font-size="12" font-weight="600" fill="#087E78">/trips/:id</text>
+    <text x="324" y="348" class="mono" font-size="12" font-weight="600" fill="#087E78">/trips/invitations</text>
+
+    <g class="sans" font-size="13" fill="#2A3E40">
+      <text x="312" y="382">• 여행명 · 기간(N일) 생성</text>
+      <text x="312" y="406">• 여행방=채팅=일정 1:1 통합</text>
+      <text x="312" y="430">• 닉네임 검색 수락형 초대</text>
+      <text x="312" y="454">• 수락 즉시 동등 관리 권한</text>
+    </g>
+    <rect x="312" y="484" width="192" height="28" rx="6" fill="#E8F5F2"/>
+    <text x="408" y="503" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#087E78">수락 전 접근 차단 · 방장 없음</text>
+  </g>
+
+  <!-- STAGE 3: 소통 (x center 668, pin y=158) -->
+  <g id="stage-03">
+    <circle cx="668" cy="158" r="22" fill="#087E78"/>
+    <circle cx="668" cy="158" r="18" fill="none" stroke="#E8F5F2" stroke-width="1.5" opacity="0.6"/>
+    <text x="668" y="164" text-anchor="middle" class="sans" font-size="15" font-weight="900" fill="#FFFFFF">03</text>
+
+    <rect x="554" y="200" width="228" height="292" rx="14" fill="#FFFFFF" stroke="#C8DAD7" stroke-width="1.5"/>
+    <rect x="554" y="200" width="228" height="6" rx="3" fill="#087E78"/>
+    <text x="572" y="236" class="sans" font-size="20" font-weight="900" fill="#192B2C">소통</text>
+    <text x="620" y="236" class="sans" font-size="13" font-weight="600" fill="#087E78">실시간 채팅 · 공유</text>
+
+    <rect x="572" y="254" width="192" height="62" rx="8" fill="#F2F7F6"/>
+    <text x="584" y="276" class="mono" font-size="12.5" font-weight="600" fill="#087E78">/chats/:id</text>
+    <text x="584" y="296" class="mono" font-size="11.2" font-weight="600" fill="#087E78">/chats/:id/shared-places</text>
+    <text x="584" y="311" class="sans" font-size="11" fill="#5C6F70">WebSocket /ws/chat STOMP</text>
+
+    <g class="sans" font-size="13" fill="#2A3E40">
+      <text x="572" y="344">• 여행방 전용 실시간 대화</text>
+      <text x="572" y="368">• 피드(다중 장소)·장소 공유</text>
+      <text x="572" y="392">• 공유 장소 중복 제거 모아보기</text>
+      <text x="572" y="416">• 카드에서 후보지·DAY 직담기</text>
+    </g>
+    <rect x="572" y="446" width="192" height="28" rx="6" fill="#E8F5F2"/>
+    <text x="668" y="465" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#087E78">원글 삭제 독립 · 스냅샷 보존</text>
+  </g>
+
+  <!-- STAGE 4: 편집 (x center 928, pin y=196) -->
+  <g id="stage-04">
+    <circle cx="928" cy="196" r="22" fill="#192B2C"/>
+    <circle cx="928" cy="196" r="18" fill="none" stroke="#D65A31" stroke-width="2"/>
+    <text x="928" y="202" text-anchor="middle" class="sans" font-size="15" font-weight="900" fill="#FFFFFF">04</text>
+
+    <rect x="814" y="238" width="228" height="292" rx="14" fill="#FFFFFF" stroke="#192B2C" stroke-width="1.8"/>
+    <rect x="814" y="238" width="228" height="6" rx="3" fill="#D65A31"/>
+    <text x="832" y="274" class="sans" font-size="20" font-weight="900" fill="#192B2C">편집</text>
+    <text x="880" y="274" class="sans" font-size="13" font-weight="700" fill="#D65A31">공동 일정 협업</text>
+
+    <rect x="832" y="292" width="192" height="62" rx="8" fill="#F2F7F6"/>
+    <text x="844" y="318" class="mono" font-size="13" font-weight="600" fill="#192B2C">/trips/:id/plan</text>
+    <text x="844" y="340" class="sans" font-size="11.5" fill="#5C6F70">단일 planning_version 관리</text>
+
+    <g class="sans" font-size="13" fill="#2A3E40">
+      <text x="832" y="382">• 후보지 ↔ DAY 이동 · 순서 변경</text>
+      <text x="832" y="406">• 동일 장소 단일 위치 불변식</text>
+      <text x="832" y="430">• 기간 단축 시 후보지 자동 복귀</text>
+      <text x="832" y="454">• 동시 수정 시 409 충돌 보호</text>
+    </g>
+    <rect x="832" y="484" width="192" height="28" rx="6" fill="#FDF2EE" stroke="#E8B8A7" stroke-width="1"/>
+    <text x="928" y="503" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#B5411C">낙관적 락 · 덮어쓰기 원천 차단</text>
+  </g>
+
+  <!-- STAGE 5: AI 완성 (x center 1188, pin y=158) -->
+  <g id="stage-05">
+    <circle cx="1188" cy="158" r="22" fill="#087E78"/>
+    <circle cx="1188" cy="158" r="18" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+    <text x="1188" y="164" text-anchor="middle" class="sans" font-size="15" font-weight="900" fill="#FFFFFF">05</text>
+
+    <rect x="1074" y="200" width="228" height="292" rx="14" fill="#E8F5F2" stroke="#087E78" stroke-width="2"/>
+    <rect x="1074" y="200" width="228" height="6" rx="3" fill="#087E78"/>
+    <text x="1092" y="236" class="sans" font-size="20" font-weight="900" fill="#192B2C">AI 완성</text>
+    <text x="1164" y="236" class="sans" font-size="13" font-weight="700" fill="#087E78">검증형 추천</text>
+
+    <rect x="1092" y="254" width="192" height="62" rx="8" fill="#FFFFFF" stroke="#B7DBD4" stroke-width="1"/>
+    <text x="1102" y="273" class="mono" font-size="11.5" font-weight="600" fill="#087E78">/trips/:id/ai/generate</text>
+    <text x="1102" y="291" class="mono" font-size="11.5" font-weight="600" fill="#087E78">/trips/:id/ai/:id</text>
+    <text x="1102" y="309" class="mono" font-size="11.5" font-weight="600" fill="#087E78">/trips/:id/ai</text>
+
+    <g class="sans" font-size="13" fill="#192B2C">
+      <text x="1092" y="344">• 등록 장소 한정 Tool Calling</text>
+      <text x="1092" y="368">• 추가 요청 기반 원본 유지 재생성</text>
+      <text x="1092" y="392">• 읽기 전용 추천안 최대 3개 비교</text>
+      <text x="1092" y="416">• 사용자 승인 모달로 일정 교체</text>
+    </g>
+    <rect x="1092" y="446" width="192" height="28" rx="6" fill="#087E78"/>
+    <text x="1188" y="465" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#FFFFFF">등록 장소 검증 · 승인제 적용</text>
+  </g>
+
+  <!-- STAGE 6: 기록 (x center 1452, pin y=196) -->
+  <g id="stage-06">
+    <circle cx="1452" cy="196" r="22" fill="#087E78"/>
+    <circle cx="1452" cy="196" r="18" fill="none" stroke="#E8F5F2" stroke-width="1.5" opacity="0.6"/>
+    <text x="1452" y="202" text-anchor="middle" class="sans" font-size="15" font-weight="900" fill="#FFFFFF">06</text>
+
+    <rect x="1338" y="238" width="228" height="292" rx="14" fill="#FFFFFF" stroke="#C8DAD7" stroke-width="1.5"/>
+    <rect x="1338" y="238" width="228" height="6" rx="3" fill="#087E78"/>
+    <text x="1356" y="274" class="sans" font-size="20" font-weight="900" fill="#192B2C">기록</text>
+    <text x="1404" y="274" class="sans" font-size="13" font-weight="600" fill="#087E78">후기 · 마이 · 공지</text>
+
+    <rect x="1356" y="292" width="192" height="62" rx="8" fill="#F2F7F6"/>
+    <text x="1368" y="314" class="mono" font-size="12.5" font-weight="600" fill="#087E78">/posts/new</text>
+    <text x="1368" y="334" class="mono" font-size="12.5" font-weight="600" fill="#087E78">/my  ·  /notices</text>
+    <text x="1368" y="350" class="sans" font-size="11" fill="#5C6F70">사진 1~5장별 장소 필수 매핑</text>
+
+    <g class="sans" font-size="13" fill="#2A3E40">
+      <text x="1356" y="382">• 여행 후 사진별 장소 연결 게시</text>
+      <text x="1356" y="406">• 좋아요 · 저장 장소 통합 관리</text>
+      <text x="1356" y="430">• 내 여행 · 초대 · 공지사항 확인</text>
+      <text x="1356" y="454">• 홈 피드 신규 탐색으로 재유입</text>
+    </g>
+    <rect x="1356" y="484" width="192" height="28" rx="6" fill="#E8F5F2"/>
+    <text x="1452" y="503" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#087E78">① 발견 피드로 콘텐츠 선순환</text>
+  </g>
+</svg>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<title>Slide 11 - Spring AI Pipeline</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+    background: #112224; color: #F2F7F6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .mono { font-family: 'Cascadia Mono', 'Consolas', monospace; }
+  .slide {
+    position: relative; width: 1920px; height: 1080px;
+    padding: 64px 86px 50px;
+    display: flex; flex-direction: column;
+  }
+  .header { margin-bottom: 20px; }
+  .cue { font-size: 17px; font-weight: 700; color: #54C7BF; margin-bottom: 8px; }
+  .headline {
+    font-size: 35px; font-weight: 800; line-height: 1.24; letter-spacing: -0.025em;
+    color: #FFFFFF;
+  }
+  .rule {
+    margin-top: 16px; height: 1.5px; background: #234144; position: relative;
+  }
+  .rule::before {
+    content: ""; position: absolute; left: 0; top: -0.75px; width: 140px; height: 3px; background: #2CB5AE;
+  }
+
+  .stage {
+    flex: 1; display: flex; flex-direction: column; justify-content: space-between;
+    gap: 22px; min-height: 0;
+  }
+  .diagram-wrap {
+    height: 522px; display: flex; align-items: center; justify-content: center;
+  }
+  .diagram-wrap img {
+    width: 100%; height: 100%; object-fit: contain; display: block;
+  }
+
+  .bottom-grid {
+    flex: 1; display: grid; grid-template-columns: 1.38fr 1fr; gap: 28px;
+  }
+  .trouble-panel {
+    background: #172E31; border: 1.5px solid #2CB5AE; border-radius: 14px;
+    padding: 24px 28px; display: flex; flex-direction: column; justify-content: center; gap: 18px;
+  }
+  .panel-top {
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .panel-title { font-size: 20px; font-weight: 800; color: #FFFFFF; }
+  .badge-done {
+    background: #087E78; color: #FFFFFF; font-size: 13.5px; font-weight: 700;
+    padding: 5px 14px; border-radius: 20px;
+  }
+  .trouble-rows { display: flex; flex-direction: column; gap: 12px; font-size: 17px; line-height: 1.48; }
+  .t-row { display: flex; gap: 14px; align-items: baseline; }
+  .t-tag-p {
+    flex-shrink: 0; width: 58px; text-align: center;
+    background: #3A211B; color: #FFAA8D; border: 1px solid #D65A31;
+    border-radius: 6px; font-size: 14px; font-weight: 800; padding: 3px 0;
+  }
+  .t-tag-s {
+    flex-shrink: 0; width: 58px; text-align: center;
+    background: #143A37; color: #7ED3CC; border: 1px solid #2CB5AE;
+    border-radius: 6px; font-size: 14px; font-weight: 800; padding: 3px 0;
+  }
+  .t-text { color: #DCEAEA; }
+  .t-text strong { color: #FFFFFF; }
+  .t-code { color: #7ED3CC; font-size: 15.5px; font-weight: 700; }
+
+  .slot-panel {
+    background: #142629; border: 2px dashed #345B60; border-radius: 14px;
+    padding: 24px 28px; display: flex; flex-direction: column; justify-content: center; gap: 10px;
+  }
+  .slot-title { font-size: 20px; font-weight: 800; color: #DCEAEA; }
+  .slot-desc { font-size: 16.5px; line-height: 1.5; color: #8EA8AA; }
+
+  .footer {
+    margin-top: 16px; display: flex; justify-content: space-between; align-items: center;
+    font-size: 14.5px; color: #729294;
+  }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="header">
+    <div class="cue">07 · 적용 패턴 &amp; 핵심 알고리즘 (2/2)</div>
+    <div class="headline">Spring AI 읽기 전용 Tool Calling과 <span class="mono" style="font-size:32px;">gpt-6-luna</span> 400 해결</div>
+    <div class="rule"></div>
+  </div>
+
+  <div class="stage">
+    <div class="diagram-wrap">
+      <img src="../../diagram_11_spring_ai_pipeline_stage.png" alt="Spring AI 파이프라인 투사용"/>
+    </div>
+
+    <div class="bottom-grid">
+      <div class="trouble-panel">
+        <div class="panel-top">
+          <div class="panel-title">트러블슈팅 — 추론 모델 Tool Calling 400 충돌</div>
+          <span class="badge-done">운영 배포 완료</span>
+        </div>
+        <div class="trouble-rows">
+          <div class="t-row">
+            <span class="t-tag-p">문제</span>
+            <div class="t-text"><span class="mono t-code">gpt-6-luna</span>에서 <span class="mono t-code">tool_choice="required"</span>와 추론 활성 충돌 → <strong>HTTP 400</strong></div>
+          </div>
+          <div class="t-row">
+            <span class="t-tag-s">해결</span>
+            <div class="t-text">Tool 호출 단계에 <span class="mono t-code">reasoningEffort("none")</span> 분기 적용으로 100% 해결</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slot-panel">
+        <div class="slot-title">AI 여행일정 고도화</div>
+        <div class="slot-desc">Before / After 핵심 정량 지표 및 개선 구조 요약 (추가 예정)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div>TRIP Thread · 최종 발표</div>
+    <div class="mono">11 / 15</div>
+  </div>
+</div>
+</body>
+</html>
