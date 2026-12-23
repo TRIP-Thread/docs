@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 620" width="1600" height="620" role="img" aria-label="TRIP Thread 6단계 여행 여정 경로도 투사용">
+  <title>TRIP Thread 6단계 화면 흐름 경로도 (슬라이드 투사용)</title>
+  <defs>
+    <style>
+      .sans { font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif; }
+      .mono { font-family: 'Cascadia Mono', 'Consolas', monospace; }
+    </style>
+    <marker id="rt-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#087E78"/>
+    </marker>
+    <marker id="rt-coral" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#D65A31"/>
+    </marker>
+  </defs>
+
+  <!-- Cartographic Map Paper Canvas (No 6 Repetitive Cards!) -->
+  <g id="stage-canvas">
+    <rect x="0" y="0" width="1600" height="620" rx="18" fill="#F6F8F7"/>
+    <!-- Delicate cartographic contours & meridians -->
+    <g stroke="#E3ECEA" stroke-width="1.2">
+      <line x1="0" y1="312" x2="1600" y2="312" stroke-dasharray="4 8"/>
+      <line x1="274" y1="0" x2="274" y2="620" opacity="0.6"/>
+      <line x1="538" y1="0" x2="538" y2="620" opacity="0.6"/>
+      <line x1="802" y1="0" x2="802" y2="620" opacity="0.6"/>
+      <line x1="1066" y1="0" x2="1066" y2="620" opacity="0.6"/>
+      <line x1="1330" y1="0" x2="1330" y2="620" opacity="0.6"/>
+    </g>
+    <g fill="none" stroke="#DDE8E6" stroke-width="1.6">
+      <path d="M -30 510 C 310 455, 620 565, 960 495 C 1220 440, 1410 520, 1630 470"/>
+      <path d="M -30 120 C 340 75, 680 165, 1040 105 C 1280 65, 1440 120, 1630 90"/>
+    </g>
+    <rect x="1" y="1" width="1598" height="618" rx="17" fill="none" stroke="#D3E0DE" stroke-width="1.8"/>
+  </g>
+
+  <!-- Return Loop Arc: 기록 -> 발견 (Feed Flywheel) -->
+  <g id="stage-return-arc">
+    <path d="M 1456 266 C 1456 76, 1280 54, 800 54 C 320 54, 144 76, 144 252"
+          fill="none" stroke="#087E78" stroke-width="3.2" stroke-dasharray="10 7" marker-end="url(#rt-teal)"/>
+    <rect x="614" y="30" width="372" height="48" rx="24" fill="#E8F5F2" stroke="#087E78" stroke-width="1.8"/>
+    <text x="800" y="63" text-anchor="middle" class="sans" font-size="25" font-weight="800" fill="#087E78">기록 후 홈 피드 선순환</text>
+  </g>
+
+  <!-- Approval Feedback Arc: 05 AI 완성 -> 04 편집 -->
+  <g id="stage-approval-arc">
+    <path d="M 1192 362 L 1192 528 Q 1192 548 1172 548 L 950 548 Q 930 548 930 528 L 930 374"
+          fill="none" stroke="#D65A31" stroke-width="3.4" marker-end="url(#rt-coral)"/>
+    <rect x="892" y="524" width="338" height="48" rx="24" fill="#FDF2EE" stroke="#D65A31" stroke-width="1.8"/>
+    <text x="1061" y="556" text-anchor="middle" class="sans" font-size="23" font-weight="800" fill="#B5411C">승인 후 공동 일정 반영</text>
+  </g>
+
+  <!-- Continuous Central Journey Route Thread (6 Waystations) -->
+  <g id="stage-main-route">
+    <path d="M 144 312 C 232 312, 318 312, 406 312 C 494 312, 580 312, 668 312 C 756 312, 842 312, 930 312 C 1018 312, 1104 312, 1192 312 C 1280 312, 1368 312, 1456 312"
+          fill="none" stroke="#087E78" stroke-width="6" stroke-linecap="round"/>
+    <!-- Direction Chevrons -->
+    <polygon points="266,301 286,312 266,323" fill="#087E78"/>
+    <polygon points="528,301 548,312 528,323" fill="#087E78"/>
+    <polygon points="790,301 810,312 790,323" fill="#087E78"/>
+    <polygon points="1052,301 1072,312 1052,323" fill="#087E78"/>
+    <polygon points="1314,301 1334,312 1314,323" fill="#087E78"/>
+  </g>
+
+  <!-- WAYSTATION 01: 발견 (Label BELOW) -->
+  <g id="wp-01">
+    <circle cx="144" cy="312" r="34" fill="#087E78" stroke="#FFFFFF" stroke-width="5"/>
+    <text x="144" y="322" text-anchor="middle" class="sans" font-size="25" font-weight="900" fill="#FFFFFF">01</text>
+    <line x1="144" y1="348" x2="144" y2="386" stroke="#087E78" stroke-width="2.5"/>
+    <text x="144" y="424" text-anchor="middle" class="sans" font-size="33" font-weight="900" fill="#192B2C">발견</text>
+    <text x="144" y="460" text-anchor="middle" class="sans" font-size="23" font-weight="600" fill="#354B4D">사진별 장소 탐색</text>
+    <text x="144" y="492" text-anchor="middle" class="mono" font-size="20" font-weight="600" fill="#087E78">/ · /places/:id</text>
+  </g>
+
+  <!-- WAYSTATION 02: 모임 (Label ABOVE) -->
+  <g id="wp-02">
+    <circle cx="406" cy="312" r="34" fill="#087E78" stroke="#FFFFFF" stroke-width="5"/>
+    <text x="406" y="322" text-anchor="middle" class="sans" font-size="25" font-weight="900" fill="#FFFFFF">02</text>
+    <line x1="406" y1="276" x2="406" y2="238" stroke="#087E78" stroke-width="2.5"/>
+    <text x="406" y="160" text-anchor="middle" class="sans" font-size="33" font-weight="900" fill="#192B2C">모임</text>
+    <text x="406" y="196" text-anchor="middle" class="sans" font-size="23" font-weight="600" fill="#354B4D">여행방 · 수락 초대</text>
+    <text x="406" y="226" text-anchor="middle" class="mono" font-size="20" font-weight="600" fill="#087E78">/trips/new</text>
+  </g>
+
+  <!-- WAYSTATION 03: 소통 (Label BELOW) -->
+  <g id="wp-03">
+    <circle cx="668" cy="312" r="34" fill="#087E78" stroke="#FFFFFF" stroke-width="5"/>
+    <text x="668" y="322" text-anchor="middle" class="sans" font-size="25" font-weight="900" fill="#FFFFFF">03</text>
+    <line x1="668" y1="348" x2="668" y2="386" stroke="#087E78" stroke-width="2.5"/>
+    <text x="668" y="424" text-anchor="middle" class="sans" font-size="33" font-weight="900" fill="#192B2C">소통</text>
+    <text x="668" y="460" text-anchor="middle" class="sans" font-size="23" font-weight="600" fill="#354B4D">실시간 채팅 · 모아보기</text>
+    <text x="668" y="492" text-anchor="middle" class="mono" font-size="20" font-weight="600" fill="#087E78">/chats/:id</text>
+  </g>
+
+  <!-- WAYSTATION 04: 편집 (Label ABOVE · Coral Collaboration Focus) -->
+  <g id="wp-04">
+    <circle cx="930" cy="312" r="44" fill="#D65A31" opacity="0.16"/>
+    <circle cx="930" cy="312" r="34" fill="#192B2C" stroke="#D65A31" stroke-width="5"/>
+    <text x="930" y="322" text-anchor="middle" class="sans" font-size="25" font-weight="900" fill="#FFFFFF">04</text>
+    <line x1="930" y1="274" x2="930" y2="238" stroke="#D65A31" stroke-width="2.5"/>
+    <text x="930" y="160" text-anchor="middle" class="sans" font-size="33" font-weight="900" fill="#192B2C">편집</text>
+    <text x="930" y="196" text-anchor="middle" class="sans" font-size="23" font-weight="700" fill="#B5411C">공동 일정 · 409 보호</text>
+    <text x="930" y="226" text-anchor="middle" class="mono" font-size="20" font-weight="600" fill="#192B2C">/trips/:id/plan</text>
+  </g>
+
+  <!-- WAYSTATION 05: AI 완성 (Label ABOVE · Teal Verification Focus) -->
+  <g id="wp-05">
+    <circle cx="1192" cy="312" r="44" fill="#087E78" opacity="0.18"/>
+    <circle cx="1192" cy="312" r="34" fill="#087E78" stroke="#E8F5F2" stroke-width="5"/>
+    <text x="1192" y="322" text-anchor="middle" class="sans" font-size="25" font-weight="900" fill="#FFFFFF">05</text>
+    <line x1="1192" y1="274" x2="1192" y2="238" stroke="#087E78" stroke-width="2.5"/>
+    <text x="1192" y="160" text-anchor="middle" class="sans" font-size="33" font-weight="900" fill="#087E78">AI 완성</text>
+    <text x="1192" y="196" text-anchor="middle" class="sans" font-size="23" font-weight="700" fill="#192B2C">등록 장소 검증 추천</text>
+    <text x="1192" y="226" text-anchor="middle" class="mono" font-size="20" font-weight="600" fill="#087E78">/trips/:id/ai</text>
+  </g>
+
+  <!-- WAYSTATION 06: 기록 (Label BELOW) -->
+  <g id="wp-06">
+    <circle cx="1456" cy="312" r="34" fill="#087E78" stroke="#FFFFFF" stroke-width="5"/>
+    <text x="1456" y="322" text-anchor="middle" class="sans" font-size="25" font-weight="900" fill="#FFFFFF">06</text>
+    <line x1="1456" y1="348" x2="1456" y2="386" stroke="#087E78" stroke-width="2.5"/>
+    <text x="1456" y="424" text-anchor="middle" class="sans" font-size="33" font-weight="900" fill="#192B2C">기록</text>
+    <text x="1456" y="460" text-anchor="middle" class="sans" font-size="23" font-weight="600" fill="#354B4D">사진별 장소 후기</text>
+    <text x="1456" y="492" text-anchor="middle" class="mono" font-size="20" font-weight="600" fill="#087E78">/posts/new</text>
+  </g>
+</svg>

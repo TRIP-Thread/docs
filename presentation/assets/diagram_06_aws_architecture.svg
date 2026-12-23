@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900" role="img" aria-label="TRIP Thread AWS EC2 실배포 아키텍처 및 자동 배포 구조">
+  <title>TRIP Thread AWS EC2 실배포 아키텍처</title>
+  <defs>
+    <style>
+      .sans { font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif; }
+      .mono { font-family: 'Cascadia Mono', 'Consolas', monospace; }
+    </style>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#2CB5AE"/>
+    </marker>
+    <marker id="arr-mint" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#7ED3CC"/>
+    </marker>
+    <marker id="arr-coral" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#E6734D"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#9BB3B4"/>
+    </marker>
+  </defs>
+
+  <!-- Background: Deep Marine Blueprint -->
+  <g id="layer-background">
+    <rect x="0" y="0" width="1440" height="900" rx="18" fill="#112224"/>
+    <!-- Subtle Seogwipo topographic contours -->
+    <g fill="none" stroke="#1E3A3D" stroke-width="1.2" opacity="0.7">
+      <path d="M -40 160 C 180 120, 320 260, 560 220 C 820 175, 1080 60, 1480 130"/>
+      <path d="M -40 240 C 210 210, 380 340, 620 295 C 880 245, 1120 135, 1480 215"/>
+      <path d="M -40 720 C 240 670, 480 790, 780 740 C 1060 695, 1260 610, 1480 660"/>
+      <path d="M 1020 -20 C 1100 180, 1290 250, 1470 360"/>
+    </g>
+    <rect x="1" y="1" width="1438" height="898" rx="17" fill="none" stroke="#244245" stroke-width="2"/>
+  </g>
+
+  <!-- Left Column: Client & KakaoMap JS SDK -->
+  <g id="layer-client">
+    <!-- Client Node -->
+    <rect x="34" y="92" width="234" height="196" rx="14" fill="#172E31" stroke="#2CB5AE" stroke-width="2"/>
+    <rect x="34" y="92" width="234" height="36" rx="14" fill="#087E78"/>
+    <rect x="34" y="114" width="234" height="14" fill="#087E78"/>
+    <text x="52" y="116" class="sans" font-size="14" font-weight="700" fill="#FFFFFF">클라이언트 (모바일 · 웹)</text>
+
+    <text x="52" y="156" class="sans" font-size="15.5" font-weight="700" fill="#F2F7F6">사용자 브라우저</text>
+    <text x="52" y="180" class="sans" font-size="13" fill="#B5C8C9">Vue 3 SPA · STOMP 클라이언트</text>
+    <text x="52" y="200" class="sans" font-size="13" fill="#B5C8C9">반응형 하단 탭 / 사이드바</text>
+    <rect x="52" y="220" width="198" height="28" rx="6" fill="#0E1C1E" stroke="#284B4E" stroke-width="1"/>
+    <text x="64" y="239" class="mono" font-size="12.5" font-weight="600" fill="#7ED3CC">http://43.201.17.144</text>
+    <text x="52" y="272" class="mono" font-size="11.5" fill="#8EA6A8">Port 80 · HTTP / WebSocket</text>
+
+    <!-- KakaoMap JS SDK (Loaded by Client directly) -->
+    <rect x="34" y="366" width="234" height="150" rx="14" fill="#15292C" stroke="#365B5E" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="52" y="396" class="sans" font-size="12" font-weight="700" fill="#7ED3CC">외부 연동 · 브라우저 직결</text>
+    <text x="52" y="424" class="sans" font-size="16" font-weight="700" fill="#F2F7F6">카카오맵 JS SDK</text>
+    <text x="52" y="450" class="sans" font-size="13" fill="#B5C8C9">장소 상세 마커 · 위치 지도</text>
+    <text x="52" y="472" class="sans" font-size="12.5" fill="#8EA6A8">공개 IP 도메인 키 검증 연동</text>
+    <text x="52" y="498" class="mono" font-size="11.5" fill="#7ED3CC">VITE_KAKAO_MAP_KEY</text>
+
+    <!-- Client <-> KakaoMap Arrow -->
+    <line x1="151" y1="288" x2="151" y2="362" stroke="#7ED3CC" stroke-width="2" stroke-dasharray="5 4" marker-start="url(#arr-mint)" marker-end="url(#arr-mint)"/>
+    <rect x="87" y="313" width="128" height="24" rx="12" fill="#112224" stroke="#2C5256" stroke-width="1"/>
+    <text x="151" y="329" text-anchor="middle" class="sans" font-size="11.5" font-weight="600" fill="#A9DDD8">지도 SDK 로드</text>
+  </g>
+
+  <!-- Center Main Zone: Single AWS EC2 Instance -->
+  <g id="layer-ec2-boundary">
+    <rect x="330" y="30" width="768" height="584" rx="16" fill="#14272A" fill-opacity="0.88" stroke="#2CB5AE" stroke-width="2"/>
+    <!-- EC2 Top Header Strip -->
+    <rect x="330" y="30" width="768" height="44" rx="16" fill="#1A3539"/>
+    <rect x="330" y="58" width="768" height="16" fill="#1A3539"/>
+    <line x1="330" y1="74" x2="1098" y2="74" stroke="#285054" stroke-width="1.2"/>
+    <circle cx="354" cy="52" r="5.5" fill="#2CB5AE"/>
+    <text x="370" y="57" class="sans" font-size="15.5" font-weight="700" fill="#FFFFFF">단일 AWS EC2 인스턴스</text>
+    <text x="546" y="57" class="mono" font-size="12.5" fill="#7ED3CC">ap-northeast-2 · Ubuntu 24.04 · t3.small · Swap 2GiB</text>
+    <rect x="974" y="40" width="108" height="24" rx="12" fill="#087E78"/>
+    <text x="1028" y="56" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#FFFFFF">실서비스 가동</text>
+
+    <!-- Nginx Reverse Proxy -->
+    <g id="node-nginx">
+      <rect x="356" y="98" width="290" height="278" rx="12" fill="#192F32" stroke="#366267" stroke-width="1.5"/>
+      <rect x="356" y="98" width="290" height="40" rx="12" fill="#1E3C40"/>
+      <rect x="356" y="124" width="290" height="14" fill="#1E3C40"/>
+      <text x="374" y="123" class="sans" font-size="15" font-weight="700" fill="#FFFFFF">Nginx Reverse Proxy</text>
+      <text x="628" y="123" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#7ED3CC">:80 공개</text>
+
+      <!-- Route rows -->
+      <rect x="372" y="152" width="258" height="46" rx="8" fill="#122426" stroke="#27474B" stroke-width="1"/>
+      <text x="384" y="172" class="mono" font-size="12.5" font-weight="600" fill="#7ED3CC">/</text>
+      <text x="412" y="172" class="sans" font-size="12.5" font-weight="600" fill="#E9F2F1">Vue 정적 SPA 서빙</text>
+      <text x="384" y="190" class="mono" font-size="11" fill="#8EA6A8">/var/www/tripthread/</text>
+
+      <rect x="372" y="206" width="258" height="46" rx="8" fill="#122426" stroke="#27474B" stroke-width="1"/>
+      <text x="384" y="226" class="mono" font-size="12.5" font-weight="600" fill="#7ED3CC">/uploads/</text>
+      <text x="470" y="226" class="sans" font-size="12.5" font-weight="600" fill="#E9F2F1">업로드 이미지 서빙</text>
+      <text x="384" y="244" class="mono" font-size="11" fill="#8EA6A8">/var/lib/tripthread/uploads/</text>
+
+      <rect x="372" y="260" width="258" height="46" rx="8" fill="#122426" stroke="#2CB5AE" stroke-width="1.2"/>
+      <text x="384" y="280" class="mono" font-size="12.5" font-weight="600" fill="#2CB5AE">/api/v1/*</text>
+      <text x="470" y="280" class="sans" font-size="12.5" font-weight="600" fill="#FFFFFF">REST API 프록시</text>
+      <text x="384" y="298" class="mono" font-size="11" fill="#9BB3B4">proxy_pass 127.0.0.1:8080</text>
+
+      <rect x="372" y="314" width="258" height="46" rx="8" fill="#122426" stroke="#E6734D" stroke-width="1.2"/>
+      <text x="384" y="334" class="mono" font-size="12.5" font-weight="600" fill="#F29574">/ws/chat</text>
+      <text x="464" y="334" class="sans" font-size="12.5" font-weight="600" fill="#FFFFFF">WebSocket Upgrade</text>
+      <text x="384" y="352" class="mono" font-size="11" fill="#9BB3B4">STOMP 실시간 채팅 (:8080)</text>
+    </g>
+
+    <!-- Local Static & Upload Storage -->
+    <g id="node-static">
+      <rect x="356" y="428" width="290" height="162" rx="12" fill="#162A2D" stroke="#2D5256" stroke-width="1.5"/>
+      <text x="374" y="458" class="sans" font-size="15" font-weight="700" fill="#F2F7F6">로컬 정적 · 업로드 파일</text>
+      <text x="374" y="486" class="sans" font-size="12.5" font-weight="600" fill="#A9DDD8">프론트엔드 정적 번들</text>
+      <text x="374" y="505" class="mono" font-size="11.5" fill="#9BB3B4">/var/www/tripthread/ (SPA 번들)</text>
+      <line x1="374" y1="520" x2="628" y2="520" stroke="#254346" stroke-width="1"/>
+      <text x="374" y="544" class="sans" font-size="12.5" font-weight="600" fill="#A9DDD8">사용자 피드 · 프로필 업로드</text>
+      <text x="374" y="563" class="mono" font-size="11.5" fill="#9BB3B4">/var/lib/tripthread/uploads/</text>
+      <text x="374" y="580" class="sans" font-size="11.5" fill="#7D9799">재배포 시 기존 업로드 데이터 영구 보존</text>
+    </g>
+
+    <!-- Spring Boot Application -->
+    <g id="node-spring">
+      <rect x="738" y="98" width="334" height="278" rx="12" fill="#192F32" stroke="#2CB5AE" stroke-width="2"/>
+      <rect x="738" y="98" width="334" height="40" rx="12" fill="#087E78"/>
+      <rect x="738" y="124" width="334" height="14" fill="#087E78"/>
+      <text x="756" y="123" class="sans" font-size="14.5" font-weight="700" fill="#FFFFFF">Spring Boot 4.2 (systemd)</text>
+      <text x="1058" y="123" text-anchor="end" class="mono" font-size="11.5" font-weight="600" fill="#E8F5F2">127.0.0.1:8080</text>
+
+      <text x="756" y="166" class="sans" font-size="13.5" font-weight="700" fill="#FFFFFF">Java 21 · MyBatis 4.1 · Spring Security</text>
+      <g class="sans" font-size="12.5" fill="#C7D9DA">
+        <text x="756" y="196">• P0 REST API 61종 · JWT + HttpOnly 쿠키</text>
+        <text x="756" y="220">• WebSocket/STOMP 채팅 (3단계 멤버십 검증)</text>
+        <text x="756" y="244">• 공동 일정 낙관적 락 (HTTP 409 충돌 보호)</text>
+        <text x="756" y="268">• Spring AI 2.0 읽기 전용 Tool Calling</text>
+        <text x="756" y="292">• TourAPI 정제 파이프라인 · 이미지 저장</text>
+      </g>
+      <rect x="756" y="314" width="298" height="46" rx="8" fill="#122426" stroke="#284B4E" stroke-width="1"/>
+      <text x="768" y="334" class="mono" font-size="11.5" fill="#7ED3CC">/opt/tripthread/app.jar</text>
+      <text x="768" y="352" class="sans" font-size="11.5" fill="#8EA6A8">외부 포트 차단 · Nginx 루프백 프록시 전용</text>
+    </g>
+
+    <!-- MySQL 8 Database -->
+    <g id="node-mysql">
+      <rect x="738" y="428" width="334" height="162" rx="12" fill="#162A2D" stroke="#366267" stroke-width="1.5"/>
+      <rect x="738" y="428" width="334" height="36" rx="12" fill="#1E3C40"/>
+      <rect x="738" y="450" width="334" height="14" fill="#1E3C40"/>
+      <text x="756" y="452" class="sans" font-size="14.5" font-weight="700" fill="#FFFFFF">MySQL 8.x (내부 전용)</text>
+      <text x="1056" y="452" text-anchor="end" class="mono" font-size="12" fill="#7ED3CC">127.0.0.1:3306</text>
+
+      <text x="756" y="490" class="sans" font-size="13" font-weight="700" fill="#E9F2F1">DB: trip_thread · 7개 도메인 · 19개 테이블</text>
+      <text x="756" y="514" class="sans" font-size="12.5" fill="#B5C8C9">• 서귀포 정제 장소 460곳 · AI 피드 20 · 요약 30</text>
+      <text x="756" y="538" class="sans" font-size="12.5" fill="#B5C8C9">• UNIQUE / pending_guard / planning_version</text>
+      <text x="756" y="566" class="sans" font-size="11.5" fill="#7D9799">보안 그룹 3306 외부 차단 · 로컬 루프백 접근만 허용</text>
+    </g>
+
+    <!-- Internal Arrows inside EC2 -->
+    <!-- Client -> Nginx -->
+    <line x1="268" y1="184" x2="352" y2="184" stroke="#2CB5AE" stroke-width="2.5" marker-end="url(#arr-teal)"/>
+    <text x="308" y="172" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="#7ED3CC">:80</text>
+
+    <!-- Nginx -> Spring Boot (REST) -->
+    <line x1="646" y1="283" x2="734" y2="283" stroke="#2CB5AE" stroke-width="2.2" marker-end="url(#arr-teal)"/>
+    <text x="690" y="274" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="#7ED3CC">REST</text>
+
+    <!-- Nginx <-> Spring Boot (WS) -->
+    <line x1="650" y1="337" x2="734" y2="337" stroke="#E6734D" stroke-width="2.2" marker-start="url(#arr-coral)" marker-end="url(#arr-coral)"/>
+    <text x="692" y="328" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="#F29574">WS</text>
+
+    <!-- Nginx -> Local Static -->
+    <line x1="501" y1="376" x2="501" y2="424" stroke="#7ED3CC" stroke-width="2" marker-end="url(#arr-mint)"/>
+    <text x="512" y="405" class="sans" font-size="11.5" font-weight="600" fill="#A9DDD8">정적 파일 서빙</text>
+
+    <!-- Spring Boot -> Uploads (diagonal/orthogonal clean path) -->
+    <path d="M 738 364 L 692 364 L 692 544 L 650 544" fill="none" stroke="#9BB3B4" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#arr-slate)"/>
+    <rect x="656" y="446" width="72" height="22" rx="6" fill="#14272A"/>
+    <text x="692" y="461" text-anchor="middle" class="sans" font-size="11" fill="#B5C8C9">업로드 저장</text>
+
+    <!-- Spring Boot <-> MySQL -->
+    <line x1="905" y1="380" x2="905" y2="424" stroke="#2CB5AE" stroke-width="2.2" marker-start="url(#arr-teal)" marker-end="url(#arr-teal)"/>
+    <text x="918" y="406" class="mono" font-size="11.5" font-weight="600" fill="#7ED3CC">JDBC :3306</text>
+  </g>
+
+  <!-- Right Column: External Server Integrations -->
+  <g id="layer-external">
+    <text x="1162" y="56" class="sans" font-size="13.5" font-weight="700" fill="#A9DDD8">외부 API · AI 연동 (서버 아웃바운드)</text>
+
+    <!-- SSAFY GMS -->
+    <rect x="1162" y="92" width="244" height="146" rx="12" fill="#172E31" stroke="#2CB5AE" stroke-width="1.8"/>
+    <text x="1180" y="122" class="sans" font-size="12" font-weight="700" fill="#7ED3CC">AI 일정 · 요약 · 초기 피드</text>
+    <text x="1180" y="150" class="sans" font-size="16" font-weight="700" fill="#FFFFFF">SSAFY GMS</text>
+    <text x="1180" y="176" class="mono" font-size="12.5" font-weight="600" fill="#F29574">gpt-6-luna</text>
+    <text x="1180" y="200" class="sans" font-size="12" fill="#B5C8C9">OpenAI 호환 · Tool Calling</text>
+    <text x="1180" y="220" class="mono" font-size="11" fill="#8EA6A8">reasoningEffort("none")</text>
+
+    <!-- TourAPI -->
+    <rect x="1162" y="266" width="244" height="140" rx="12" fill="#15292C" stroke="#365B5E" stroke-width="1.5"/>
+    <text x="1180" y="296" class="sans" font-size="12" font-weight="700" fill="#7ED3CC">공공 관광 데이터</text>
+    <text x="1180" y="324" class="sans" font-size="15.5" font-weight="700" fill="#FFFFFF">한국관광공사 TourAPI</text>
+    <text x="1180" y="350" class="sans" font-size="12.5" fill="#B5C8C9">서귀포시 515건 → 460곳 정제</text>
+    <text x="1180" y="372" class="sans" font-size="12" fill="#8EA6A8">필수 6필드 · 좌표 검증 적재</text>
+    <text x="1180" y="392" class="mono" font-size="11" fill="#7ED3CC">sample→collect→replay</text>
+
+    <!-- SMTP -->
+    <rect x="1162" y="434" width="244" height="132" rx="12" fill="#15292C" stroke="#365B5E" stroke-width="1.5"/>
+    <text x="1180" y="464" class="sans" font-size="12" font-weight="700" fill="#7ED3CC">메일 발송</text>
+    <text x="1180" y="492" class="sans" font-size="15.5" font-weight="700" fill="#FFFFFF">SMTP STARTTLS</text>
+    <text x="1180" y="518" class="sans" font-size="12.5" fill="#B5C8C9">회원가입 이메일 인증 코드</text>
+    <text x="1180" y="540" class="sans" font-size="12" fill="#8EA6A8">비밀번호 재설정 메일 발송</text>
+
+    <!-- Outbound Bus from Spring Boot to External Services -->
+    <path d="M 1072 165 L 1158 165" fill="none" stroke="#2CB5AE" stroke-width="2" marker-end="url(#arr-teal)"/>
+    <path d="M 1072 228 L 1126 228 L 1126 336 L 1158 336" fill="none" stroke="#7ED3CC" stroke-width="1.8" marker-end="url(#arr-mint)"/>
+    <path d="M 1072 252 L 1114 252 L 1114 500 L 1158 500" fill="none" stroke="#9BB3B4" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  </g>
+
+  <!-- Bottom Separated Lane: CI vs EC2 CD Auto-Deploy Pipeline -->
+  <g id="layer-cicd">
+    <line x1="34" y1="642" x2="1406" y2="642" stroke="#2C5256" stroke-width="1.5" stroke-dasharray="8 6"/>
+    <rect x="34" y="660" width="1372" height="208" rx="14" fill="#132528" stroke="#2B4E52" stroke-width="1.5"/>
+
+    <!-- Lane Header -->
+    <text x="58" y="692" class="sans" font-size="15" font-weight="700" fill="#FFFFFF">CI / CD 배포 경계 구분</text>
+    <rect x="234" y="673" width="234" height="26" rx="13" fill="#1D3A3E" stroke="#336066" stroke-width="1"/>
+    <text x="351" y="690" text-anchor="middle" class="sans" font-size="12" font-weight="600" fill="#A9DDD8">GitHub Actions = PR CI 품질 검증</text>
+    <rect x="480" y="673" width="276" height="26" rx="13" fill="#087E78"/>
+    <text x="618" y="690" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#FFFFFF">실배포 CD = EC2 tripthread-cd.timer</text>
+    <text x="1382" y="690" text-anchor="end" class="sans" font-size="12" fill="#8EA6A8">로컬 PC 종료 상태에서도 무인 자동 배포</text>
+
+    <!-- Step 1: GitHub main -->
+    <rect x="58" y="718" width="286" height="128" rx="10" fill="#183033" stroke="#31575B" stroke-width="1.2"/>
+    <text x="76" y="746" class="sans" font-size="12" font-weight="700" fill="#7ED3CC">1 · GitHub CI 통과 &amp; 병합</text>
+    <text x="76" y="772" class="sans" font-size="15" font-weight="700" fill="#FFFFFF">main 브랜치 머지</text>
+    <text x="76" y="798" class="sans" font-size="12.5" fill="#B5C8C9">PR 자동 테스트 (BE 879 / FE 28)</text>
+    <text x="76" y="818" class="sans" font-size="12.5" fill="#B5C8C9">CodeRabbit 리뷰 + 팀원 승인</text>
+    <text x="76" y="836" class="mono" font-size="11" fill="#8EA6A8">main-server / main-client</text>
+
+    <!-- Arrow 1->2 -->
+    <line x1="344" y1="782" x2="394" y2="782" stroke="#2CB5AE" stroke-width="2.2" marker-end="url(#arr-teal)"/>
+
+    <!-- Step 2: EC2 Timer -->
+    <rect x="398" y="718" width="292" height="128" rx="10" fill="#183033" stroke="#2CB5AE" stroke-width="1.5"/>
+    <text x="416" y="746" class="sans" font-size="12" font-weight="700" fill="#7ED3CC">2 · EC2 자율 변경 감지</text>
+    <text x="416" y="772" class="mono" font-size="14.5" font-weight="700" fill="#FFFFFF">tripthread-cd.timer</text>
+    <text x="416" y="798" class="sans" font-size="12.5" fill="#B5C8C9">60초 주기 원격 main SHA 폴링</text>
+    <text x="416" y="818" class="sans" font-size="12.5" fill="#B5C8C9">변경된 서비스만 선별 빌드 트리거</text>
+    <text x="416" y="836" class="mono" font-size="11" fill="#7ED3CC">git ls-remote origin main</text>
+
+    <!-- Arrow 2->3 -->
+    <line x1="690" y1="782" x2="740" y2="782" stroke="#2CB5AE" stroke-width="2.2" marker-end="url(#arr-teal)"/>
+
+    <!-- Step 3: Build & Health Check -->
+    <rect x="744" y="718" width="292" height="128" rx="10" fill="#183033" stroke="#31575B" stroke-width="1.2"/>
+    <text x="762" y="746" class="sans" font-size="12" font-weight="700" fill="#7ED3CC">3 · 빌드 &amp; 라이브 검증</text>
+    <text x="762" y="772" class="sans" font-size="15" font-weight="700" fill="#FFFFFF">패키징 및 헬스체크</text>
+    <text x="762" y="798" class="sans" font-size="12.5" fill="#B5C8C9">Maven 패키징 · npm 린트/빌드</text>
+    <text x="762" y="818" class="mono" font-size="11.5" fill="#B5C8C9">/api/v1/health · /notices</text>
+    <text x="762" y="836" class="sans" font-size="11.5" fill="#8EA6A8">웹 진입 파일 및 번들 자산 점검</text>
+
+    <!-- Arrow 3->4 -->
+    <line x1="1036" y1="782" x2="1086" y2="782" stroke="#2CB5AE" stroke-width="2.2" marker-end="url(#arr-teal)"/>
+
+    <!-- Step 4: Swap / Auto Rollback -->
+    <rect x="1090" y="718" width="292" height="128" rx="10" fill="#183033" stroke="#E6734D" stroke-width="1.6"/>
+    <text x="1108" y="746" class="sans" font-size="12" font-weight="700" fill="#F29574">4 · 배포 확인 및 실패 복구</text>
+    <text x="1108" y="772" class="sans" font-size="15" font-weight="700" fill="#FFFFFF">검증 통과 시 교체 · 자동 롤백</text>
+    <text x="1108" y="798" class="sans" font-size="12.5" fill="#C7D9DA">성공 → app.jar · /var/www 교체</text>
+    <rect x="1108" y="810" width="258" height="26" rx="6" fill="#3A211B" stroke="#D65A31" stroke-width="1"/>
+    <text x="1118" y="827" class="sans" font-size="11.5" font-weight="700" fill="#FFAA8D">실패 시 .previous 직전 버전 자동 복구</text>
+  </g>
+</svg>

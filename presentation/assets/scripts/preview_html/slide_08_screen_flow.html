@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<title>Slide 08 - Screen Flow</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+    background: #F6F8F7; color: #192B2C;
+    -webkit-font-smoothing: antialiased;
+  }
+  .mono { font-family: 'Cascadia Mono', 'Consolas', monospace; }
+  .slide {
+    position: relative; width: 1920px; height: 1080px;
+    padding: 64px 86px 50px;
+    display: flex; flex-direction: column;
+  }
+  .header { margin-bottom: 22px; }
+  .cue { font-size: 17px; font-weight: 700; color: #087E78; margin-bottom: 8px; }
+  .headline {
+    font-size: 36px; font-weight: 800; line-height: 1.24; letter-spacing: -0.025em;
+    color: #192B2C;
+  }
+  .rule {
+    margin-top: 16px; height: 1.5px; background: #D5E2E0; position: relative;
+  }
+  .rule::before {
+    content: ""; position: absolute; left: 0; top: -0.75px; width: 140px; height: 3px; background: #087E78;
+  }
+
+  .stage {
+    flex: 1; display: flex; flex-direction: column; justify-content: space-between;
+    gap: 18px; min-height: 0;
+  }
+  .diagram-wrap {
+    flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0;
+  }
+  .diagram-wrap img {
+    width: 100%; height: 100%; object-fit: contain; display: block;
+  }
+
+  .nav-strip {
+    display: flex; align-items: center; justify-content: space-between;
+    background: #FFFFFF; border: 1.5px solid #D3E0DE; border-radius: 12px;
+    padding: 16px 26px;
+  }
+  .nav-left { display: flex; align-items: center; gap: 16px; }
+  .nav-badge {
+    background: #087E78; color: #FFFFFF; font-size: 15px; font-weight: 700;
+    padding: 7px 16px; border-radius: 20px;
+  }
+  .nav-desc { font-size: 18px; font-weight: 700; color: #192B2C; }
+  .nav-tabs { display: flex; gap: 10px; }
+  .tab-pill {
+    background: #E8F5F2; color: #087E78; font-size: 16px; font-weight: 700;
+    padding: 7px 16px; border-radius: 8px;
+  }
+
+  .footer {
+    margin-top: 16px; display: flex; justify-content: space-between; align-items: center;
+    font-size: 14.5px; color: #677A7C;
+  }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="header">
+    <div class="cue">06 · 화면 흐름도 및 시연 (1/2)</div>
+    <div class="headline">발견부터 기록까지 순환하는 6단계 모바일 퍼스트 UX</div>
+    <div class="rule"></div>
+  </div>
+
+  <div class="stage">
+    <div class="diagram-wrap">
+      <img src="../../diagram_08_screen_flow_stage.png" alt="6단계 여행 여정 경로도 투사용"/>
+    </div>
+
+    <div class="nav-strip">
+      <div class="nav-left">
+        <span class="nav-badge">반응형 22개 화면</span>
+        <span class="nav-desc">모바일 하단 5탭 ↔ 데스크톱 좌측 사이드바 자동 전환</span>
+      </div>
+      <div class="nav-tabs">
+        <span class="tab-pill">피드</span>
+        <span class="tab-pill">탐색</span>
+        <span class="tab-pill">내 여행</span>
+        <span class="tab-pill">채팅</span>
+        <span class="tab-pill">마이</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div>TRIP Thread · 최종 발표</div>
+    <div class="mono">08 / 15</div>
+  </div>
+</div>
+</body>
+</html>

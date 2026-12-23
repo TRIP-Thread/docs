@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<title>Slide 10 - Optimistic Lock 409</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+    background: #F6F8F7; color: #192B2C;
+    -webkit-font-smoothing: antialiased;
+  }
+  .mono { font-family: 'Cascadia Mono', 'Consolas', monospace; }
+  .slide {
+    position: relative; width: 1920px; height: 1080px;
+    padding: 64px 86px 50px;
+    display: flex; flex-direction: column;
+  }
+  .header { margin-bottom: 22px; }
+  .cue { font-size: 17px; font-weight: 700; color: #087E78; margin-bottom: 8px; }
+  .headline {
+    font-size: 36px; font-weight: 800; line-height: 1.24; letter-spacing: -0.025em;
+    color: #192B2C;
+  }
+  .rule {
+    margin-top: 16px; height: 1.5px; background: #D5E2E0; position: relative;
+  }
+  .rule::before {
+    content: ""; position: absolute; left: 0; top: -0.75px; width: 140px; height: 3px; background: #D65A31;
+  }
+
+  .body {
+    flex: 1; display: grid; grid-template-columns: 1126px 1fr; gap: 38px;
+    align-items: stretch; min-height: 0;
+  }
+  .diagram-col {
+    display: flex; align-items: center; justify-content: center;
+  }
+  .diagram-col img {
+    width: 100%; height: 100%; object-fit: contain; display: block;
+  }
+
+  .invariants {
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 4px 0;
+  }
+  .inv-head {
+    font-size: 22px; font-weight: 800; color: #192B2C;
+    padding-bottom: 14px; border-bottom: 2.5px solid #192B2C;
+  }
+  .inv-item {
+    padding: 20px 0 20px 22px;
+    border-left: 4px solid #087E78;
+    border-bottom: 1px solid #D8E4E2;
+  }
+  .inv-item.alert { border-left-color: #D65A31; }
+  .inv-item:last-child { border-bottom: none; }
+  .inv-num { font-size: 15px; font-weight: 800; color: #087E78; margin-bottom: 6px; }
+  .inv-item.alert .inv-num { color: #D65A31; }
+  .inv-title { font-size: 21px; font-weight: 800; color: #192B2C; margin-bottom: 10px; line-height: 1.3; }
+  .inv-desc { font-size: 17px; line-height: 1.56; color: #364B4D; word-break: keep-all; }
+  .inv-code {
+    display: inline-block; margin-top: 10px;
+    background: #E8F5F2; color: #087E78; padding: 5px 12px; border-radius: 6px;
+    font-size: 14px; font-weight: 700;
+  }
+  .inv-item.alert .inv-code { background: #FDF2EE; color: #B5411C; }
+
+  .footer {
+    margin-top: 16px; display: flex; justify-content: space-between; align-items: center;
+    font-size: 14.5px; color: #677A7C;
+  }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="header">
+    <div class="cue">07 · 적용 패턴 &amp; 핵심 알고리즘 (1/2)</div>
+    <div class="headline">공동 일정 낙관적 락(HTTP 409)과 3대 정합성 불변식</div>
+    <div class="rule"></div>
+  </div>
+
+  <div class="body">
+    <div class="diagram-col">
+      <img src="../../diagram_10_optimistic_lock_409_stage.png" alt="낙관적 락 HTTP 409 시퀀스 투사용"/>
+    </div>
+
+    <div class="invariants">
+      <div class="inv-head">3대 도메인 불변식</div>
+
+      <div class="inv-item">
+        <div class="inv-num">불변식 01</div>
+        <div class="inv-title">후보지 보존 · 단일 위치 유일성</div>
+        <div class="inv-desc">동일 장소 중복을 DB 제약으로 차단하고, DAY 제거·기간 단축 시 후보지로 자동 복귀합니다.</div>
+        <div class="inv-code mono">UNIQUE(trip_id, place_id)</div>
+      </div>
+
+      <div class="inv-item alert">
+        <div class="inv-num">불변식 02</div>
+        <div class="inv-title">수락형 초대 중복 차단</div>
+        <div class="inv-desc">가상 생성 컬럼으로 거절 후 재초대는 허용하면서 동시 중복 초대만 차단합니다.</div>
+        <div class="inv-code mono">pending_guard (PENDING=1)</div>
+      </div>
+
+      <div class="inv-item">
+        <div class="inv-num">불변식 03</div>
+        <div class="inv-title">채팅 참여 경계 · 이탈 우선</div>
+        <div class="inv-desc">메시지 ID 경계와 행 잠금 직렬화로 마지막 멤버 이탈 경합을 차단합니다.</div>
+        <div class="inv-code mono">joined_after_message_id</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div>TRIP Thread · 최종 발표</div>
+    <div class="mono">10 / 15</div>
+  </div>
+</div>
+</body>
+</html>

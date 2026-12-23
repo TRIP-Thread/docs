@@ -1,0 +1,39 @@
+{
+  "warnings": [],
+  "diagrams": [
+    "diagram_06_aws_architecture_stage.png",
+    "diagram_08_screen_flow_stage.png",
+    "diagram_10_optimistic_lock_409_stage.png",
+    "diagram_11_spring_ai_pipeline_stage.png"
+  ],
+  "svg_sources": [
+    "cover_route.svg",
+    "diagram_06_aws_architecture_stage.svg",
+    "diagram_08_screen_flow_stage.svg",
+    "diagram_10_optimistic_lock_409_stage.svg",
+    "diagram_11_spring_ai_pipeline_stage.svg"
+  ],
+  "slide_size": {
+    "cx": "12192000",
+    "cy": "6858000",
+    "type": "screen16x9"
+  },
+  "verified_scripts": 15,
+  "asset_sync_verified": true,
+  "wrap_enabled": 267,
+  "text_frames_and_cells": 267,
+  "office": {
+    "count": 267,
+    "overflows": [],
+    "overlaps": [],
+    "url_right_edge": 897.63,
+    "url_plus_8_percent": 909.6
+  },
+  "fallback_office": {
+    "count": 267,
+    "overflows": [],
+    "overlaps": [],
+    "url_right_edge": 889.75,
+    "url_plus_8_percent": 901.09
+  }
+}

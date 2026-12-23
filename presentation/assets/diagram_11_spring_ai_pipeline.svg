@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 480" width="1600" height="480" role="img" aria-label="Spring AI 5단계 읽기 전용 Tool Calling 및 승인 분리 파이프라인">
+  <title>Spring AI 5단계 Tool Calling 파이프라인</title>
+  <defs>
+    <style>
+      .sans { font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif; }
+      .mono { font-family: 'Cascadia Mono', 'Consolas', monospace; }
+    </style>
+    <marker id="ai-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#2CB5AE"/>
+    </marker>
+    <marker id="ai-coral" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#E6734D"/>
+    </marker>
+    <marker id="ai-mint" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#7ED3CC"/>
+    </marker>
+  </defs>
+
+  <!-- Deep Marine Blueprint Canvas -->
+  <g id="layer-bg">
+    <rect x="0" y="0" width="1600" height="480" rx="16" fill="#112224"/>
+    <g fill="none" stroke="#1C373A" stroke-width="1.2" opacity="0.8">
+      <path d="M -30 90 C 320 40, 740 130, 1140 70 C 1340 40, 1480 80, 1630 60"/>
+      <path d="M -30 415 C 340 370, 780 450, 1190 395 C 1390 370, 1500 410, 1630 390"/>
+    </g>
+    <rect x="1" y="1" width="1598" height="478" rx="15" fill="none" stroke="#244245" stroke-width="1.8"/>
+  </g>
+
+  <!-- Top Read-Only Zone vs Write Approval Zone Bracket -->
+  <g id="layer-zone-headers">
+    <rect x="28" y="20" width="1216" height="32" rx="8" fill="#183236" stroke="#285156" stroke-width="1"/>
+    <circle cx="48" cy="36" r="5" fill="#2CB5AE"/>
+    <text x="62" y="41" class="sans" font-size="13" font-weight="700" fill="#A9DDD8">읽기 전용 생성 · 검증 영역 (공동 일정 원본 DB 절대 미변경)</text>
+    <text x="1228" y="41" text-anchor="end" class="mono" font-size="12" fill="#7ED3CC">Spring AI 2.0.2 · SSAFY GMS gpt-6-luna</text>
+
+    <rect x="1312" y="20" width="260" height="32" rx="8" fill="#3B211A" stroke="#D65A31" stroke-width="1.2"/>
+    <circle cx="1332" cy="36" r="5" fill="#E6734D"/>
+    <text x="1346" y="41" class="sans" font-size="13" font-weight="700" fill="#FFBEAA">사용자 승인 후 쓰기 영역</text>
+  </g>
+
+  <!-- STAGE 1: 동시성·호출 제한 -->
+  <g id="stage-1">
+    <rect x="28" y="72" width="224" height="380" rx="12" fill="#172D30" stroke="#2F565A" stroke-width="1.5"/>
+    <rect x="28" y="72" width="224" height="44" rx="12" fill="#1D393D"/>
+    <rect x="28" y="102" width="224" height="14" fill="#1D393D"/>
+    <text x="44" y="100" class="sans" font-size="14.5" font-weight="900" fill="#FFFFFF">01 · 동시성·호출 제한</text>
+
+    <rect x="44" y="132" width="192" height="34" rx="7" fill="#112224" stroke="#2A4C50" stroke-width="1"/>
+    <text x="140" y="154" text-anchor="middle" class="mono" font-size="12.5" font-weight="600" fill="#7ED3CC">SELECT FOR UPDATE</text>
+
+    <g class="sans" font-size="13" fill="#D5E4E5">
+      <text x="44" y="196" font-weight="700" fill="#FFFFFF">방당 동시 실행 제한</text>
+      <text x="44" y="218">• 동시 <tspan font-weight="700" fill="#7ED3CC">1건(RUNNING)</tspan>만 허용</text>
+      <text x="44" y="240">• 중복 생성 요청 즉시 차단</text>
+
+      <line x1="44" y1="262" x2="236" y2="262" stroke="#254549" stroke-width="1"/>
+
+      <text x="44" y="290" font-weight="700" fill="#FFFFFF">회원별 호출 상한</text>
+      <text x="44" y="312">• 분당 <tspan font-weight="700" fill="#7ED3CC">5회</tspan> / 일 <tspan font-weight="700" fill="#7ED3CC">20회</tspan></text>
+      <text x="44" y="334">• 등록 장소 1곳 이상 검증</text>
+    </g>
+
+    <rect x="44" y="388" width="192" height="46" rx="8" fill="#122426" stroke="#2CB5AE" stroke-width="1"/>
+    <text x="140" y="408" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#A9DDD8">상태 선점 커밋 후</text>
+    <text x="140" y="426" text-anchor="middle" class="sans" font-size="11.5" fill="#8EA6A8">DB 커넥션 즉시 반환</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="252" y1="262" x2="282" y2="262" stroke="#2CB5AE" stroke-width="2.4" marker-end="url(#ai-teal)"/>
+
+  <!-- STAGE 2: 트랜잭션 외부 호출 -->
+  <g id="stage-2">
+    <rect x="286" y="72" width="228" height="380" rx="12" fill="#172D30" stroke="#2F565A" stroke-width="1.5"/>
+    <rect x="286" y="72" width="228" height="44" rx="12" fill="#1D393D"/>
+    <rect x="286" y="102" width="228" height="14" fill="#1D393D"/>
+    <text x="302" y="100" class="sans" font-size="14.5" font-weight="900" fill="#FFFFFF">02 · 트랜잭션 외부 호출</text>
+
+    <rect x="302" y="132" width="196" height="34" rx="7" fill="#112224" stroke="#2A4C50" stroke-width="1"/>
+    <text x="400" y="154" text-anchor="middle" class="mono" font-size="12.5" font-weight="600" fill="#7ED3CC">Propagation.NEVER</text>
+
+    <g class="sans" font-size="13" fill="#D5E4E5">
+      <text x="302" y="196" font-weight="700" fill="#FFFFFF">DB 락 점유 완전 분리</text>
+      <text x="302" y="218">• 외부 LLM 대기 중 락 0초</text>
+      <text x="302" y="240">• Virtual Thread + <tspan font-weight="700" fill="#7ED3CC">30초</tspan> 제한</text>
+
+      <line x1="302" y1="262" x2="498" y2="262" stroke="#254549" stroke-width="1"/>
+
+      <text x="302" y="290" font-weight="700" fill="#FFFFFF">중복 과금 · 재전송 차단</text>
+      <text x="302" y="312">• <tspan class="mono" font-size="12" fill="#7ED3CC">SingleUseBody</tspan> 적용</text>
+      <text x="302" y="334">• OkHttp 408 자동 재전송 금지</text>
+    </g>
+
+    <rect x="302" y="388" width="196" height="46" rx="8" fill="#122426" stroke="#31575B" stroke-width="1"/>
+    <text x="400" y="408" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#E9F2F1">장애 격리 보장</text>
+    <text x="400" y="426" text-anchor="middle" class="sans" font-size="11.5" fill="#8EA6A8">실패 시 RUNNING 안전 해제</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="514" y1="262" x2="544" y2="262" stroke="#2CB5AE" stroke-width="2.4" marker-end="url(#ai-teal)"/>
+
+  <!-- STAGE 3: 읽기 전용 2단계 Tool Calling (WIDER FOCAL STAGE!) -->
+  <g id="stage-3">
+    <rect x="548" y="72" width="424" height="380" rx="12" fill="#173235" stroke="#2CB5AE" stroke-width="2.2"/>
+    <rect x="548" y="72" width="424" height="44" rx="12" fill="#087E78"/>
+    <rect x="548" y="102" width="424" height="14" fill="#087E78"/>
+    <text x="566" y="100" class="sans" font-size="15" font-weight="900" fill="#FFFFFF">03 · 서버 제어 2단계 Tool Calling</text>
+    <text x="954" y="100" text-anchor="end" class="mono" font-size="11.5" font-weight="600" fill="#E8F5F2">ItineraryModelClient</text>
+
+    <!-- Sequential Tool Chain Container -->
+    <rect x="566" y="132" width="388" height="142" rx="10" fill="#102123" stroke="#2B565B" stroke-width="1.4"/>
+    <text x="582" y="154" class="sans" font-size="12" font-weight="700" fill="#7ED3CC">고정 호출 순서 (읽기 전용 · 모델의 임의 ID 주입 원천 차단)</text>
+
+    <!-- Tool 1 -->
+    <rect x="582" y="168" width="160" height="90" rx="9" fill="#18363A" stroke="#2CB5AE" stroke-width="1.6"/>
+    <text x="594" y="190" class="sans" font-size="11.5" font-weight="700" fill="#7ED3CC">1단계 호출</text>
+    <text x="594" y="212" class="mono" font-size="14" font-weight="700" fill="#FFFFFF">registeredPlan</text>
+    <text x="594" y="232" class="mono" font-size="11" fill="#A9DDD8">inputSchema: {}</text>
+    <text x="594" y="249" class="sans" font-size="11" fill="#B5C8C9">등록 장소 · 기간 조회</text>
+
+    <!-- Arrow Tool 1 -> Tool 2 -->
+    <line x1="742" y1="213" x2="774" y2="213" stroke="#7ED3CC" stroke-width="2.4" marker-end="url(#ai-mint)"/>
+
+    <!-- Tool 2 -->
+    <rect x="778" y="168" width="160" height="90" rx="9" fill="#18363A" stroke="#2CB5AE" stroke-width="1.6"/>
+    <text x="790" y="190" class="sans" font-size="11.5" font-weight="700" fill="#7ED3CC">2단계 호출</text>
+    <text x="790" y="212" class="mono" font-size="14" font-weight="700" fill="#FFFFFF">placeDetails</text>
+    <text x="790" y="232" class="mono" font-size="11" fill="#A9DDD8">inputSchema: {}</text>
+    <text x="790" y="249" class="sans" font-size="11" fill="#B5C8C9">좌표 · 카테고리 · 요약</text>
+
+    <!-- Guardrails Grid inside Stage 3 -->
+    <g class="sans" font-size="12.5" fill="#E9F2F1">
+      <rect x="566" y="288" width="388" height="42" rx="8" fill="#142A2D" stroke="#284C50" stroke-width="1"/>
+      <text x="580" y="314" font-weight="600">• 매 Tool 호출마다 <tspan class="mono" font-size="12" fill="#7ED3CC">PlanService.getPlan()</tspan> 멤버십 재검증</text>
+
+      <rect x="566" y="340" width="388" height="42" rx="8" fill="#142A2D" stroke="#284C50" stroke-width="1"/>
+      <text x="580" y="366" font-weight="600">• <tspan class="mono" font-size="12" fill="#7ED3CC">SENSITIVE</tspan> 정규식 마스킹 (메일·전화·토큰 → [삭제])</text>
+
+      <rect x="566" y="392" width="388" height="42" rx="8" fill="#2F1E1A" stroke="#D65A31" stroke-width="1.2"/>
+      <text x="580" y="418" font-weight="700" fill="#FFBEAA">• Tool 단계 <tspan class="mono" font-size="12" fill="#FFFFFF">reasoningEffort("none")</tspan> 분기 (400 충돌 해결)</text>
+    </g>
+  </g>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="972" y1="262" x2="1002" y2="262" stroke="#2CB5AE" stroke-width="2.4" marker-end="url(#ai-teal)"/>
+
+  <!-- STAGE 4: 엄격 출력 검증 -->
+  <g id="stage-4">
+    <rect x="1006" y="72" width="238" height="380" rx="12" fill="#172D30" stroke="#2F565A" stroke-width="1.5"/>
+    <rect x="1006" y="72" width="238" height="44" rx="12" fill="#1D393D"/>
+    <rect x="1006" y="102" width="238" height="14" fill="#1D393D"/>
+    <text x="1022" y="100" class="sans" font-size="14.5" font-weight="900" fill="#FFFFFF">04 · 엄격 출력 검증</text>
+
+    <rect x="1022" y="132" width="206" height="34" rx="7" fill="#112224" stroke="#2A4C50" stroke-width="1"/>
+    <text x="1125" y="154" text-anchor="middle" class="mono" font-size="12.5" font-weight="600" fill="#7ED3CC">ItineraryOutput</text>
+
+    <g class="sans" font-size="13" fill="#D5E4E5">
+      <text x="1022" y="196" font-weight="700" fill="#FFFFFF">서버 5중 무결성 검증</text>
+      <text x="1022" y="220">• 등록 장소 집합 100% 포함</text>
+      <text x="1022" y="244">• 외부 미등록 장소 환각 차단</text>
+      <text x="1022" y="268">• 좌표 범위 · DAY 범위 검증</text>
+      <text x="1022" y="292">• 방문 순서 연속성 · 중복 차단</text>
+      <text x="1022" y="316">• 일반 채팅 잡담 입력 제외</text>
+    </g>
+
+    <rect x="1022" y="388" width="206" height="46" rx="8" fill="#122426" stroke="#2CB5AE" stroke-width="1.2"/>
+    <text x="1125" y="408" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#7ED3CC">검증 통과 시만 DRAFT 저장</text>
+    <text x="1125" y="426" text-anchor="middle" class="sans" font-size="11.5" fill="#8EA6A8">실패 시 일정 오염 없이 오류 반환</text>
+  </g>
+
+  <!-- Vertical Approval Separation Gate -->
+  <g id="layer-approval-gate">
+    <line x1="1278" y1="62" x2="1278" y2="462" stroke="#D65A31" stroke-width="3" stroke-dasharray="9 6"/>
+    <!-- Gate Arrow across boundary -->
+    <line x1="1244" y1="262" x2="1308" y2="262" stroke="#E6734D" stroke-width="2.8" marker-end="url(#ai-coral)"/>
+    <!-- Gate Pill -->
+    <rect x="1250" y="176" width="56" height="62" rx="10" fill="#D65A31"/>
+    <text x="1278" y="202" text-anchor="middle" class="sans" font-size="12" font-weight="900" fill="#FFFFFF">승인</text>
+    <text x="1278" y="222" text-anchor="middle" class="sans" font-size="12" font-weight="900" fill="#FFFFFF">분리</text>
+  </g>
+
+  <!-- STAGE 5: 사용자 승인 반영 -->
+  <g id="stage-5">
+    <rect x="1312" y="72" width="260" height="380" rx="12" fill="#231E1E" stroke="#D65A31" stroke-width="2"/>
+    <rect x="1312" y="72" width="260" height="44" rx="12" fill="#D65A31"/>
+    <rect x="1312" y="102" width="260" height="14" fill="#D65A31"/>
+    <text x="1328" y="100" class="sans" font-size="14.5" font-weight="900" fill="#FFFFFF">05 · 사용자 승인 반영</text>
+
+    <rect x="1328" y="132" width="228" height="34" rx="7" fill="#171414" stroke="#7A3A28" stroke-width="1"/>
+    <text x="1442" y="154" text-anchor="middle" class="mono" font-size="12" font-weight="600" fill="#FFBEAA">POST .../plan/apply-ai</text>
+
+    <g class="sans" font-size="13" fill="#F0DFDA">
+      <text x="1328" y="196" font-weight="700" fill="#FFFFFF">읽기 전용 비교 보관</text>
+      <text x="1328" y="220">• DRAFT 생성 · SAVED 최대 3개</text>
+      <text x="1328" y="244">• 추가 요청 시 원본 유지 재생성</text>
+
+      <line x1="1328" y1="266" x2="1556" y2="266" stroke="#5A332A" stroke-width="1"/>
+
+      <text x="1328" y="294" font-weight="700" fill="#FFFFFF">확인 모달 승인 후 교체</text>
+      <text x="1328" y="318">• 낙관적 락 (<tspan class="mono" font-size="11.5" fill="#FFBEAA">expectedVersion</tspan>)</text>
+      <text x="1328" y="342">• 단일 트랜잭션 공동 일정 갱신</text>
+    </g>
+
+    <rect x="1328" y="388" width="228" height="46" rx="8" fill="#3A211B" stroke="#E6734D" stroke-width="1.2"/>
+    <text x="1442" y="408" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#FFFFFF">승인 전 자동 덮어쓰기 0%</text>
+    <text x="1442" y="426" text-anchor="middle" class="sans" font-size="11.5" fill="#FFBEAA">적용 후에도 자유로운 수동 편집</text>
+  </g>
+</svg>
