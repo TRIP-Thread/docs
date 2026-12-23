@@ -1,0 +1,63 @@
+{
+  "id" : "daily-cafe-pace-order",
+  "mode" : "before",
+  "model" : "gpt-6-luna",
+  "calls" : 3,
+  "elapsedMs" : 6139,
+  "matched" : 5,
+  "possible" : 6,
+  "violations" : [ 0 ],
+  "totalDistanceKm" : 67.01,
+  "extracted" : [ ],
+  "output" : {
+    "title" : "제주 동부·남부·서부를 잇는 3일 여행",
+    "summaryReason" : "등록된 장소를 권역별로 묶어 이동을 줄이고, 매일 카페를 포함해 하루 최대 세 곳으로 구성했습니다. 첫날은 감따남에서 마무리하고, 둘째 날에는 가을동화 감귤밭을 방문하며, 셋째 날은 가시오름에서 시작합니다. 가시리국산화풍력발전단지는 가을동화 감귤밭보다 먼저 배치했습니다.",
+    "visits" : [ {
+      "placeId" : 1,
+      "dayNumber" : 1,
+      "visitOrder" : 1,
+      "reason" : "첫날 동쪽 권역의 오름부터 방문하며 일정을 시작합니다."
+    }, {
+      "placeId" : 2,
+      "dayNumber" : 1,
+      "visitOrder" : 2,
+      "reason" : "인근의 가세오름으로 이동해 동쪽 권역의 방문을 이어갑니다."
+    }, {
+      "placeId" : 6,
+      "dayNumber" : 1,
+      "visitOrder" : 3,
+      "reason" : "첫날 마지막 방문지이자 카페 휴식 장소로 들릅니다."
+    }, {
+      "placeId" : 3,
+      "dayNumber" : 2,
+      "visitOrder" : 1,
+      "reason" : "가시리 일대에서 먼저 방문해 가을동화 감귤밭보다 앞선 순서를 지킵니다."
+    }, {
+      "placeId" : 4,
+      "dayNumber" : 2,
+      "visitOrder" : 2,
+      "reason" : "둘째 날 필수 방문지로 들러 감귤밭을 둘러봅니다."
+    }, {
+      "placeId" : 5,
+      "dayNumber" : 2,
+      "visitOrder" : 3,
+      "reason" : "남쪽 권역의 오름을 둘러본 뒤 하루를 마무리합니다."
+    }, {
+      "placeId" : 7,
+      "dayNumber" : 3,
+      "visitOrder" : 1,
+      "reason" : "요청한 대로 셋째 날 첫 장소로 가시오름을 방문합니다."
+    }, {
+      "placeId" : 8,
+      "dayNumber" : 3,
+      "visitOrder" : 2,
+      "reason" : "가시오름과 가까운 나비정원에서 카페 시간을 갖습니다."
+    }, {
+      "placeId" : 9,
+      "dayNumber" : 3,
+      "visitOrder" : 3,
+      "reason" : "서쪽 권역의 카페에서 마지막 휴식을 즐기며 일정을 마칩니다."
+    } ]
+  },
+  "error" : null
+}

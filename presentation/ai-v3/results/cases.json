@@ -1,0 +1,263 @@
+[ {
+  "id" : "free-day",
+  "prompt" : "둘째 날은 하루 종일 쉬고 싶어서 방문 일정을 비워 주세요. 각시바위오름은 이번 여행에서 빼 주세요.\n첫날은 가문이오름(감은이오름)에서 시작하고, 그날 가세오름을 감따남보다 먼저 방문해 주세요.\n셋째 날에는 가을동화 감귤밭에 꼭 들르고, 그날 방문하는 곳은 모두 합쳐 세 곳을 넘기지 말아 주세요.\n",
+  "expected" : [ {
+    "type" : "FREE_DAY",
+    "day" : 2,
+    "placeId" : null,
+    "otherPlaceId" : null,
+    "category" : null,
+    "count" : null
+  }, {
+    "type" : "EXCLUDE",
+    "day" : null,
+    "placeId" : 5,
+    "otherPlaceId" : null,
+    "category" : null,
+    "count" : null
+  }, {
+    "type" : "FIRST",
+    "day" : 1,
+    "placeId" : 1,
+    "otherPlaceId" : null,
+    "category" : null,
+    "count" : null
+  }, {
+    "type" : "BEFORE",
+    "day" : 1,
+    "placeId" : 2,
+    "otherPlaceId" : 6,
+    "category" : null,
+    "count" : null
+  }, {
+    "type" : "INCLUDE",
+    "day" : 3,
+    "placeId" : 4,
+    "otherPlaceId" : null,
+    "category" : null,
+    "count" : null
+  }, {
+    "type" : "MAX_VISITS",
+    "day" : 3,
+    "placeId" : null,
+    "otherPlaceId" : null,
+    "category" : null,
+    "count" : 3
+  } ]
+}, {
+  "id" : "daily-cafe",
+  "prompt" : "매일 카페에 적어도 한 곳은 들르고 싶어요. 카페까지 포함해서 하루에 최대 세 곳만 방문하게 짜 주세요.\n첫날 마지막 방문지는 감따남으로 하고, 둘째 날엔 가을동화 감귤밭에 꼭 들러 주세요.\n셋째 날은 가시오름에서 시작해 주세요. 여행 전체 순서로 봤을 때 가시리국산화풍력발전단지는 가을동화 감귤밭보다 먼저 방문하고 싶어요.\n",
+  "expected" : [ {
+    "type" : "MIN_CATEGORY",
+    "day" : null,
+    "placeId" : null,
+    "otherPlaceId" : null,
+    "category" : "CAFE",
+    "count" : 1
+  }, {
+    "type" : "MAX_VISITS",
+    "day" : null,
+    "placeId" : null,
+    "otherPlaceId" : null,
+    "category" : null,
+    "count" : 3
+  }, {
+    "type" : "LAST",
+    "day" : 1,
+    "placeId" : 6,
+    "otherPlaceId" : null,
+    "category" : null,
+    "count" : null
+  }, {
+    "type" : "INCLUDE",
+    "day" : 2,
+    "placeId" : 4,
+    "otherPlaceId" : null,
+    "category" : null,
+    "count" : null
+  }, {
+    "type" : "FIRST",
+    "day" : 3,
+    "placeId" : 7,
+    "otherPlaceId" : null,
+    "category" : null,
+    "count" : null
+  }, {
+    "type" : "BEFORE",
+    "day" : null,
+    "placeId" : 3,
+    "otherPlaceId" : 4,
+    "category" : null,
+    "count" : null
+  } ]
+}, {
+  "id" : "day-specific-pace",
+  "prompt" : "첫날은 관광지를 최대 한 곳만 넣어 주세요. 둘째 날은 세 곳 이상 방문하고 싶고, 나비정원은 그날 일정에서 빼 주세요.\n둘째 날에는 각시바위오름을 감따남보다 먼저 방문해 주세요.\n셋째 날은 가시리국산화풍력발전단지에 꼭 들르고, 마지막 방문지는 날쌘카페 제주그림카페점으로 해 주세요.\n",
+  "expected" : [ {
+    "type" : "MAX_CATEGORY",
+    "day" : 1,
+    "placeId" : null,
+    "otherPlaceId" : null,
+    "category" : "ATTRACTION",
+    "count" : 1
+  }, {
+    "type" : "MIN_VISITS",
+    "day" : 2,
+    "placeId" : null,
+    "otherPlaceId" : null,
+    "category" : null,
+    "count" : 3
+  }, {
+    "type" : "EXCLUDE",
+    "day" : 2,
+    "placeId" : 8,
+    "otherPlaceId" : null,
+    "category" : null,
+    "count" : null
+  }, {
+    "type" : "BEFORE",
+    "day" : 2,
+    "placeId" : 5,
+    "otherPlaceId" : 6,
+    "category" : null,
+    "count" : null
+  }, {
+    "type" : "INCLUDE",
+    "day" : 3,
+    "placeId" : 3,
+    "otherPlaceId" : null,
+    "category" : null,
+    "count" : null
+  }, {
+    "type" : "LAST",
+    "day" : 3,
+    "placeId" : 9,
+    "otherPlaceId" : null,
+    "category" : null,
+    "count" : null
+  } ]
+}, {
+  "id" : "daily-visit-minimum",
+  "prompt" : "하루에 두 곳 이상은 둘러보고 싶어요. 카페는 하루에 한 곳까지만 넣어 주세요.\n가시리국산화풍력발전단지는 날짜에 상관없이 꼭 들르고, 가을동화 감귤밭은 첫날에 방문해 주세요.\n가시오름은 둘째 날 일정에서 빼 주세요.\n",
+  "expected" : [ {
+    "type" : "MIN_VISITS",
+    "day" : null,
+    "placeId" : null,
+    "otherPlaceId" : null,
+    "category" : null,
+    "count" : 2
+  }, {
+    "type" : "MAX_CATEGORY",
+    "day" : null,
+    "placeId" : null,
+    "otherPlaceId" : null,
+    "category" : "CAFE",
+    "count" : 1
+  }, {
+    "type" : "INCLUDE",
+    "day" : null,
+    "placeId" : 3,
+    "otherPlaceId" : null,
+    "category" : null,
+    "count" : null
+  }, {
+    "type" : "INCLUDE",
+    "day" : 1,
+    "placeId" : 4,
+    "otherPlaceId" : null,
+    "category" : null,
+    "count" : null
+  }, {
+    "type" : "EXCLUDE",
+    "day" : 2,
+    "placeId" : 7,
+    "otherPlaceId" : null,
+    "category" : null,
+    "count" : null
+  } ]
+}, {
+  "id" : "first-day-endpoints",
+  "prompt" : "첫날은 각시바위오름에서 시작하고 감따남에서 방문 일정을 마치고 싶어요.\n둘째 날에는 관광지를 두 곳 이상 들러 주세요. 셋째 날에는 나비정원에 꼭 가고,\n날쌘카페 제주그림카페점은 셋째 날 일정에서 빼 주세요.\n",
+  "expected" : [ {
+    "type" : "FIRST",
+    "day" : 1,
+    "placeId" : 5,
+    "otherPlaceId" : null,
+    "category" : null,
+    "count" : null
+  }, {
+    "type" : "LAST",
+    "day" : 1,
+    "placeId" : 6,
+    "otherPlaceId" : null,
+    "category" : null,
+    "count" : null
+  }, {
+    "type" : "MIN_CATEGORY",
+    "day" : 2,
+    "placeId" : null,
+    "otherPlaceId" : null,
+    "category" : "ATTRACTION",
+    "count" : 2
+  }, {
+    "type" : "INCLUDE",
+    "day" : 3,
+    "placeId" : 8,
+    "otherPlaceId" : null,
+    "category" : null,
+    "count" : null
+  }, {
+    "type" : "EXCLUDE",
+    "day" : 3,
+    "placeId" : 9,
+    "otherPlaceId" : null,
+    "category" : null,
+    "count" : null
+  } ]
+}, {
+  "id" : "last-day-free",
+  "prompt" : "셋째 날에는 쉬려고 하니 방문할 곳을 하나도 잡지 말아 주세요. 첫날 마지막은 나비정원으로 해 주세요.\n둘째 날에는 카페를 적어도 한 곳 들르고, 관광지는 최대 두 곳만 방문하고 싶어요.\n날짜와 상관없이 여행 전체 순서에서 가을동화 감귤밭을 가시오름보다 먼저 방문하고,\n날쌘카페 제주그림카페점도 여행 중에 꼭 들러 주세요.\n",
+  "expected" : [ {
+    "type" : "FREE_DAY",
+    "day" : 3,
+    "placeId" : null,
+    "otherPlaceId" : null,
+    "category" : null,
+    "count" : null
+  }, {
+    "type" : "LAST",
+    "day" : 1,
+    "placeId" : 8,
+    "otherPlaceId" : null,
+    "category" : null,
+    "count" : null
+  }, {
+    "type" : "MIN_CATEGORY",
+    "day" : 2,
+    "placeId" : null,
+    "otherPlaceId" : null,
+    "category" : "CAFE",
+    "count" : 1
+  }, {
+    "type" : "MAX_CATEGORY",
+    "day" : 2,
+    "placeId" : null,
+    "otherPlaceId" : null,
+    "category" : "ATTRACTION",
+    "count" : 2
+  }, {
+    "type" : "BEFORE",
+    "day" : null,
+    "placeId" : 4,
+    "otherPlaceId" : 7,
+    "category" : null,
+    "count" : null
+  }, {
+    "type" : "INCLUDE",
+    "day" : null,
+    "placeId" : 9,
+    "otherPlaceId" : null,
+    "category" : null,
+    "count" : null
+  } ]
+} ]

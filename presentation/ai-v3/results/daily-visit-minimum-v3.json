@@ -1,0 +1,48 @@
+{
+  "id" : "daily-visit-minimum",
+  "version" : "v3",
+  "model" : "gpt-6-luna",
+  "calls" : 4,
+  "elapsedMs" : 7902,
+  "matched" : 0,
+  "possible" : 5,
+  "violations" : [ ],
+  "extracted" : [ {
+    "type" : "MIN_VISITS",
+    "day" : null,
+    "placeId" : null,
+    "otherPlaceId" : null,
+    "category" : null,
+    "count" : 2
+  }, {
+    "type" : "MAX_CATEGORY",
+    "day" : null,
+    "placeId" : null,
+    "otherPlaceId" : null,
+    "category" : "CAFE",
+    "count" : 1
+  }, {
+    "type" : "INCLUDE",
+    "day" : null,
+    "placeId" : 3,
+    "otherPlaceId" : null,
+    "category" : null,
+    "count" : null
+  }, {
+    "type" : "INCLUDE",
+    "day" : 1,
+    "placeId" : 4,
+    "otherPlaceId" : null,
+    "category" : null,
+    "count" : null
+  }, {
+    "type" : "EXCLUDE",
+    "day" : 2,
+    "placeId" : 7,
+    "otherPlaceId" : null,
+    "category" : null,
+    "count" : null
+  } ],
+  "output" : null,
+  "error" : "AI 호출 실패 (BusinessException)"
+}

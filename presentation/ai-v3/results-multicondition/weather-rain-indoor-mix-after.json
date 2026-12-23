@@ -1,0 +1,100 @@
+{
+  "id" : "weather-rain-indoor-mix",
+  "mode" : "after",
+  "model" : "gpt-6-luna",
+  "calls" : 4,
+  "elapsedMs" : 9246,
+  "matched" : 6,
+  "possible" : 6,
+  "violations" : [ ],
+  "totalDistanceKm" : 42.17,
+  "extracted" : [ {
+    "type" : "FIRST",
+    "day" : 1,
+    "placeId" : 1,
+    "otherPlaceId" : null,
+    "category" : null,
+    "count" : null
+  }, {
+    "type" : "PREFER_OUTDOOR",
+    "day" : 1,
+    "placeId" : null,
+    "otherPlaceId" : null,
+    "category" : null,
+    "count" : null
+  }, {
+    "type" : "PREFER_INDOOR",
+    "day" : 2,
+    "placeId" : null,
+    "otherPlaceId" : null,
+    "category" : null,
+    "count" : null
+  }, {
+    "type" : "INCLUDE",
+    "day" : 2,
+    "placeId" : 6,
+    "otherPlaceId" : null,
+    "category" : null,
+    "count" : null
+  }, {
+    "type" : "INCLUDE",
+    "day" : 3,
+    "placeId" : 4,
+    "otherPlaceId" : null,
+    "category" : null,
+    "count" : null
+  }, {
+    "type" : "MAX_VISITS",
+    "day" : null,
+    "placeId" : null,
+    "otherPlaceId" : null,
+    "category" : null,
+    "count" : 3
+  } ],
+  "output" : {
+    "title" : "제주 동부·서남부를 잇는 3일 일정",
+    "summaryReason" : "맑은 첫날은 동부 오름과 풍력발전단지를 한 권역에서 야외 중심으로 둘러보고, 비 예보인 둘째 날은 실내 카페에서 쉬도록 구성했습니다. 셋째 날에는 필수 방문지인 감귤밭을 포함해 가까운 장소끼리 묶었습니다. 매일 세 곳 이하로 배치했습니다.",
+    "visits" : [ {
+      "placeId" : 1,
+      "dayNumber" : 1,
+      "visitOrder" : 1,
+      "reason" : "맑은 날 탁 트인 동부 전경을 즐길 수 있는 야외 오름에서 하루를 시작합니다."
+    }, {
+      "placeId" : 2,
+      "dayNumber" : 1,
+      "visitOrder" : 2,
+      "reason" : "가문이오름에서 약 3.4km 거리라 이동을 줄이며, 화창한 날 걷기 좋은 오름을 이어 방문합니다."
+    }, {
+      "placeId" : 3,
+      "dayNumber" : 1,
+      "visitOrder" : 3,
+      "reason" : "가세오름에서 약 1km 떨어져 있어 동선을 짧게 마무리하고, 맑은 하늘 아래 풍력발전기 전망을 즐기기 좋습니다."
+    }, {
+      "placeId" : 8,
+      "dayNumber" : 2,
+      "visitOrder" : 1,
+      "reason" : "비 오는 날 조용히 머물기 좋은 실내 카페에서 편안하게 일정을 시작합니다."
+    }, {
+      "placeId" : 9,
+      "dayNumber" : 2,
+      "visitOrder" : 2,
+      "reason" : "나비정원에서 약 10.4km 거리의 실내 카페로 이동해 궂은 날씨에도 아늑한 분위기에서 쉬어 갑니다."
+    }, {
+      "placeId" : 6,
+      "dayNumber" : 2,
+      "visitOrder" : 3,
+      "reason" : "실내에서 감귤밭 풍경을 바라보며 쉴 수 있는 카페로, 비 예보에 잘 맞는 하루를 마무리합니다."
+    }, {
+      "placeId" : 4,
+      "dayNumber" : 3,
+      "visitOrder" : 1,
+      "reason" : "맑은 날 감귤 체험과 산책을 즐길 수 있는 필수 방문지를 먼저 찾습니다."
+    }, {
+      "placeId" : 5,
+      "dayNumber" : 3,
+      "visitOrder" : 2,
+      "reason" : "감귤밭에서 약 8.6km 거리라 무리한 이동 없이 숲길 트레킹을 이어가기 좋습니다."
+    } ]
+  },
+  "error" : null
+}

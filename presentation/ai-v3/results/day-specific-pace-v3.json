@@ -1,0 +1,99 @@
+{
+  "id" : "day-specific-pace",
+  "version" : "v3",
+  "model" : "gpt-6-luna",
+  "calls" : 4,
+  "elapsedMs" : 7651,
+  "matched" : 6,
+  "possible" : 6,
+  "violations" : [ ],
+  "extracted" : [ {
+    "type" : "MAX_CATEGORY",
+    "day" : 1,
+    "placeId" : null,
+    "otherPlaceId" : null,
+    "category" : "ATTRACTION",
+    "count" : 1
+  }, {
+    "type" : "MIN_VISITS",
+    "day" : 2,
+    "placeId" : null,
+    "otherPlaceId" : null,
+    "category" : null,
+    "count" : 3
+  }, {
+    "type" : "EXCLUDE",
+    "day" : 2,
+    "placeId" : 8,
+    "otherPlaceId" : null,
+    "category" : null,
+    "count" : null
+  }, {
+    "type" : "BEFORE",
+    "day" : 2,
+    "placeId" : 5,
+    "otherPlaceId" : 6,
+    "category" : null,
+    "count" : null
+  }, {
+    "type" : "INCLUDE",
+    "day" : 3,
+    "placeId" : 3,
+    "otherPlaceId" : null,
+    "category" : null,
+    "count" : null
+  }, {
+    "type" : "LAST",
+    "day" : 3,
+    "placeId" : 9,
+    "otherPlaceId" : null,
+    "category" : null,
+    "count" : null
+  } ],
+  "output" : {
+    "title" : "제주 남부·동부와 서부를 잇는 3일 일정",
+    "summaryReason" : "등록 장소를 지역별로 묶어 이동을 줄였습니다. 첫날에는 관광지를 한 곳만 배치했고, 둘째 날은 세 곳 이상 방문하되 나비정원은 제외했습니다. 셋째 날에는 가시리국산화풍력발전단지를 포함하고 날쌘카페 제주그림카페점에서 마무리합니다.",
+    "visits" : [ {
+      "placeId" : 7,
+      "dayNumber" : 1,
+      "visitOrder" : 1,
+      "reason" : "첫날 관광지는 가시오름 한 곳만 배치했습니다."
+    }, {
+      "placeId" : 4,
+      "dayNumber" : 2,
+      "visitOrder" : 1,
+      "reason" : "둘째 날 일정은 서귀포 남부의 감귤밭에서 시작합니다."
+    }, {
+      "placeId" : 5,
+      "dayNumber" : 2,
+      "visitOrder" : 2,
+      "reason" : "감귤밭에서 이동해 각시바위오름을 둘러본 뒤 카페로 향합니다."
+    }, {
+      "placeId" : 6,
+      "dayNumber" : 2,
+      "visitOrder" : 3,
+      "reason" : "각시바위오름을 먼저 방문한 후 인근의 감따남에서 쉬어 갑니다."
+    }, {
+      "placeId" : 1,
+      "dayNumber" : 3,
+      "visitOrder" : 1,
+      "reason" : "셋째 날은 동쪽에 있는 가문이오름에서 시작해 동부 장소들을 이어 방문합니다."
+    }, {
+      "placeId" : 2,
+      "dayNumber" : 3,
+      "visitOrder" : 2,
+      "reason" : "가문이오름에서 가까운 가세오름을 다음으로 방문합니다."
+    }, {
+      "placeId" : 3,
+      "dayNumber" : 3,
+      "visitOrder" : 3,
+      "reason" : "동부 일정을 이어 가시리국산화풍력발전단지에 들릅니다."
+    }, {
+      "placeId" : 9,
+      "dayNumber" : 3,
+      "visitOrder" : 4,
+      "reason" : "마지막 방문지로 날쌘카페 제주그림카페점에 들러 일정을 마무리합니다."
+    } ]
+  },
+  "error" : null
+}

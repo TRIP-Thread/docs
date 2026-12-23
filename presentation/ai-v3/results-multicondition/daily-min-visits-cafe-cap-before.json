@@ -1,0 +1,63 @@
+{
+  "id" : "daily-min-visits-cafe-cap",
+  "mode" : "before",
+  "model" : "gpt-6-luna",
+  "calls" : 3,
+  "elapsedMs" : 5436,
+  "matched" : 4,
+  "possible" : 5,
+  "violations" : [ 1 ],
+  "totalDistanceKm" : 40.53,
+  "extracted" : [ ],
+  "output" : {
+    "title" : "제주 남동부에서 서부로 이어지는 3일 여행",
+    "summaryReason" : "첫날은 가을동화 감귤밭을 시작으로 남동부의 오름과 풍력발전단지를 둘러봅니다. 둘째 날은 서귀포 일대의 자연 명소와 카페를 방문하고, 셋째 날은 서부의 오름과 카페를 묶어 이동을 줄였습니다. 매일 두 곳 이상 방문하며 카페는 하루 한 곳 이하로 배치했습니다.",
+    "visits" : [ {
+      "placeId" : 4,
+      "dayNumber" : 1,
+      "visitOrder" : 1,
+      "reason" : "첫날 방문 요청을 반영해 일정의 첫 장소로 배치했습니다."
+    }, {
+      "placeId" : 1,
+      "dayNumber" : 1,
+      "visitOrder" : 2,
+      "reason" : "감귤밭에서 멀리 벗어나지 않고 오름을 이어서 둘러볼 수 있습니다."
+    }, {
+      "placeId" : 2,
+      "dayNumber" : 1,
+      "visitOrder" : 3,
+      "reason" : "앞선 남동부 장소들과 가까워 이동 부담이 적습니다."
+    }, {
+      "placeId" : 3,
+      "dayNumber" : 1,
+      "visitOrder" : 4,
+      "reason" : "가세오름과 인접한 곳으로, 요청한 풍력발전단지를 같은 날 연계했습니다."
+    }, {
+      "placeId" : 5,
+      "dayNumber" : 2,
+      "visitOrder" : 1,
+      "reason" : "둘째 날 자연 명소 일정의 시작점으로 배치했습니다."
+    }, {
+      "placeId" : 6,
+      "dayNumber" : 2,
+      "visitOrder" : 2,
+      "reason" : "각시바위오름과 가까운 카페에서 쉬어갈 수 있습니다."
+    }, {
+      "placeId" : 7,
+      "dayNumber" : 3,
+      "visitOrder" : 1,
+      "reason" : "서부 지역의 오름을 먼저 방문해 이날의 이동 동선을 잡았습니다."
+    }, {
+      "placeId" : 9,
+      "dayNumber" : 3,
+      "visitOrder" : 2,
+      "reason" : "가시오름에서 동쪽으로 이동하며 들르기 좋은 카페입니다."
+    }, {
+      "placeId" : 8,
+      "dayNumber" : 3,
+      "visitOrder" : 3,
+      "reason" : "날쌘카페에서 멀지 않아 서부 일정의 마지막 장소로 연결하기 좋습니다."
+    } ]
+  },
+  "error" : null
+}

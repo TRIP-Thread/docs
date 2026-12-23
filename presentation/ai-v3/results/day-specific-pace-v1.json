@@ -1,0 +1,62 @@
+{
+  "id" : "day-specific-pace",
+  "version" : "v1",
+  "model" : "gpt-6-luna",
+  "calls" : 3,
+  "elapsedMs" : 6161,
+  "matched" : 4,
+  "possible" : 6,
+  "violations" : [ 3, 4 ],
+  "extracted" : [ ],
+  "output" : {
+    "title" : "제주 동부에서 서부로 이어지는 3일 일정",
+    "summaryReason" : "등록된 장소를 지역별로 묶어 이동을 줄이고, 오름·관광지와 카페를 적절히 섞었습니다. 첫날은 관광지를 한 곳만 배치하고, 둘째 날은 세 곳을 방문하며, 셋째 날은 풍력발전단지 방문 뒤 날쌘카페에서 마무리합니다.",
+    "visits" : [ {
+      "placeId" : 1,
+      "dayNumber" : 1,
+      "visitOrder" : 1,
+      "reason" : "동부 지역의 오름에서 첫날 일정을 가볍게 시작합니다."
+    }, {
+      "placeId" : 2,
+      "dayNumber" : 2,
+      "visitOrder" : 1,
+      "reason" : "둘째 날 동부의 오름을 먼저 둘러봅니다."
+    }, {
+      "placeId" : 3,
+      "dayNumber" : 2,
+      "visitOrder" : 2,
+      "reason" : "가세오름과 가까워 이동 부담이 적습니다."
+    }, {
+      "placeId" : 4,
+      "dayNumber" : 2,
+      "visitOrder" : 3,
+      "reason" : "남쪽으로 이동해 감귤밭을 방문하며 둘째 날 일정을 마무리합니다."
+    }, {
+      "placeId" : 5,
+      "dayNumber" : 3,
+      "visitOrder" : 1,
+      "reason" : "서귀포 방면의 오름을 먼저 방문합니다."
+    }, {
+      "placeId" : 6,
+      "dayNumber" : 3,
+      "visitOrder" : 2,
+      "reason" : "각시바위오름 관람 뒤 가까운 카페에서 쉬어 갑니다."
+    }, {
+      "placeId" : 7,
+      "dayNumber" : 3,
+      "visitOrder" : 3,
+      "reason" : "서쪽으로 이동해 가시오름을 둘러봅니다."
+    }, {
+      "placeId" : 8,
+      "dayNumber" : 3,
+      "visitOrder" : 4,
+      "reason" : "가시오름 인근 카페에서 잠시 휴식합니다."
+    }, {
+      "placeId" : 9,
+      "dayNumber" : 3,
+      "visitOrder" : 5,
+      "reason" : "마지막으로 날쌘카페에 들러 일정을 마칩니다."
+    } ]
+  },
+  "error" : null
+}
