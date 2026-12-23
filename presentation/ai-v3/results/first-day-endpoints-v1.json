@@ -1,0 +1,57 @@
+{
+  "id" : "first-day-endpoints",
+  "version" : "v1",
+  "model" : "gpt-6-luna",
+  "calls" : 3,
+  "elapsedMs" : 5604,
+  "matched" : 5,
+  "possible" : 5,
+  "violations" : [ ],
+  "extracted" : [ ],
+  "output" : {
+    "title" : "제주 동부에서 서부로 이어지는 3일 일정",
+    "summaryReason" : "등록된 장소만 활용해 동부·남부·서부 권역별로 묶었습니다. 첫날은 각시바위오름에서 시작해 감따남에서 마치고, 둘째 날에는 가까운 관광지를 세 곳 배치했습니다. 셋째 날에는 나비정원을 포함하고 서쪽 장소를 중심으로 이동을 줄였습니다.",
+    "visits" : [ {
+      "placeId" : 5,
+      "dayNumber" : 1,
+      "visitOrder" : 1,
+      "reason" : "요청한 첫 방문지로 일정을 시작합니다."
+    }, {
+      "placeId" : 4,
+      "dayNumber" : 1,
+      "visitOrder" : 2,
+      "reason" : "첫 장소에서 동쪽으로 이동해 감귤밭을 방문합니다."
+    }, {
+      "placeId" : 6,
+      "dayNumber" : 1,
+      "visitOrder" : 3,
+      "reason" : "남서쪽으로 이동해 카페에서 첫날 일정을 마칩니다."
+    }, {
+      "placeId" : 2,
+      "dayNumber" : 2,
+      "visitOrder" : 1,
+      "reason" : "가시리 권역의 오름 방문으로 둘째 날을 시작합니다."
+    }, {
+      "placeId" : 3,
+      "dayNumber" : 2,
+      "visitOrder" : 2,
+      "reason" : "인근 풍력발전단지로 이어져 이동을 줄입니다."
+    }, {
+      "placeId" : 1,
+      "dayNumber" : 2,
+      "visitOrder" : 3,
+      "reason" : "주변의 다른 오름을 방문하며 둘째 날 관광을 마무리합니다."
+    }, {
+      "placeId" : 7,
+      "dayNumber" : 3,
+      "visitOrder" : 1,
+      "reason" : "서쪽 권역으로 이동해 오름을 먼저 둘러봅니다."
+    }, {
+      "placeId" : 8,
+      "dayNumber" : 3,
+      "visitOrder" : 2,
+      "reason" : "인근 나비정원에서 셋째 날 일정을 마칩니다."
+    } ]
+  },
+  "error" : null
+}

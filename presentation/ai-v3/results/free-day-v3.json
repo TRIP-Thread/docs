@@ -1,0 +1,99 @@
+{
+  "id" : "free-day",
+  "version" : "v3",
+  "model" : "gpt-6-luna",
+  "calls" : 4,
+  "elapsedMs" : 10985,
+  "matched" : 6,
+  "possible" : 6,
+  "violations" : [ ],
+  "extracted" : [ {
+    "type" : "FREE_DAY",
+    "day" : 2,
+    "placeId" : null,
+    "otherPlaceId" : null,
+    "category" : null,
+    "count" : null
+  }, {
+    "type" : "EXCLUDE",
+    "day" : null,
+    "placeId" : 5,
+    "otherPlaceId" : null,
+    "category" : null,
+    "count" : null
+  }, {
+    "type" : "FIRST",
+    "day" : 1,
+    "placeId" : 1,
+    "otherPlaceId" : null,
+    "category" : null,
+    "count" : null
+  }, {
+    "type" : "BEFORE",
+    "day" : 1,
+    "placeId" : 2,
+    "otherPlaceId" : 6,
+    "category" : null,
+    "count" : null
+  }, {
+    "type" : "INCLUDE",
+    "day" : 3,
+    "placeId" : 4,
+    "otherPlaceId" : null,
+    "category" : null,
+    "count" : null
+  }, {
+    "type" : "MAX_VISITS",
+    "day" : 3,
+    "placeId" : null,
+    "otherPlaceId" : null,
+    "category" : null,
+    "count" : 3
+  } ],
+  "output" : {
+    "title" : "제주 동부에서 서쪽으로 이어지는 3일 일정",
+    "summaryReason" : "첫날은 가문이오름에서 시작해 동부의 가세오름과 가시리국산화풍력발전단지를 둘러본 뒤, 서귀포 방향의 감따남과 인근 카페를 방문합니다. 둘째 날은 일정 없이 쉬고, 셋째 날은 가을동화 감귤밭을 포함해 서쪽 지역의 장소 세 곳으로 구성했습니다. 각시바위오름은 제외했습니다.",
+    "visits" : [ {
+      "placeId" : 1,
+      "dayNumber" : 1,
+      "visitOrder" : 1,
+      "reason" : "첫날 일정을 이곳에서 시작합니다."
+    }, {
+      "placeId" : 2,
+      "dayNumber" : 1,
+      "visitOrder" : 2,
+      "reason" : "가문이오름에 이어 동부 지역의 오름을 방문하며, 감따남보다 먼저 들릅니다."
+    }, {
+      "placeId" : 3,
+      "dayNumber" : 1,
+      "visitOrder" : 3,
+      "reason" : "가세오름과 가까운 동부 지역에 있어 함께 둘러보기 좋습니다."
+    }, {
+      "placeId" : 6,
+      "dayNumber" : 1,
+      "visitOrder" : 4,
+      "reason" : "동부 일정을 마친 뒤 서귀포 방향으로 이동하며 들르는 카페입니다."
+    }, {
+      "placeId" : 9,
+      "dayNumber" : 1,
+      "visitOrder" : 5,
+      "reason" : "감따남 다음에 서쪽으로 이동하며 카페를 방문합니다."
+    }, {
+      "placeId" : 4,
+      "dayNumber" : 3,
+      "visitOrder" : 1,
+      "reason" : "셋째 날 꼭 방문할 장소로 일정의 첫 순서에 배치했습니다."
+    }, {
+      "placeId" : 7,
+      "dayNumber" : 3,
+      "visitOrder" : 2,
+      "reason" : "가을동화 감귤밭 방문 후 서쪽 지역의 오름으로 이동합니다."
+    }, {
+      "placeId" : 8,
+      "dayNumber" : 3,
+      "visitOrder" : 3,
+      "reason" : "서쪽 지역의 일정을 카페 방문으로 마무리합니다."
+    } ]
+  },
+  "error" : null
+}

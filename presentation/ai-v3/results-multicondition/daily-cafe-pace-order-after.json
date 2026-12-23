@@ -1,0 +1,105 @@
+{
+  "id" : "daily-cafe-pace-order",
+  "mode" : "after",
+  "model" : "gpt-6-luna",
+  "calls" : 4,
+  "elapsedMs" : 8561,
+  "matched" : 6,
+  "possible" : 6,
+  "violations" : [ ],
+  "totalDistanceKm" : 99.72,
+  "extracted" : [ {
+    "type" : "MIN_CATEGORY",
+    "day" : null,
+    "placeId" : null,
+    "otherPlaceId" : null,
+    "category" : "CAFE",
+    "count" : 1
+  }, {
+    "type" : "MAX_VISITS",
+    "day" : null,
+    "placeId" : null,
+    "otherPlaceId" : null,
+    "category" : null,
+    "count" : 3
+  }, {
+    "type" : "LAST",
+    "day" : 1,
+    "placeId" : 6,
+    "otherPlaceId" : null,
+    "category" : null,
+    "count" : null
+  }, {
+    "type" : "INCLUDE",
+    "day" : 2,
+    "placeId" : 4,
+    "otherPlaceId" : null,
+    "category" : null,
+    "count" : null
+  }, {
+    "type" : "FIRST",
+    "day" : 3,
+    "placeId" : 7,
+    "otherPlaceId" : null,
+    "category" : null,
+    "count" : null
+  }, {
+    "type" : "BEFORE",
+    "day" : null,
+    "placeId" : 3,
+    "otherPlaceId" : 4,
+    "category" : null,
+    "count" : null
+  } ],
+  "output" : {
+    "title" : "제주 동부·남부·서남부를 잇는 3일 여행",
+    "summaryReason" : "맑은 날씨에 어울리는 오름과 야외 명소를 중심으로 배치하고, 매일 실내 카페를 포함했습니다. 각 날짜는 최대 세 곳이며, 가까운 장소끼리 묶어 이동을 줄였습니다.",
+    "visits" : [ {
+      "placeId" : 3,
+      "dayNumber" : 1,
+      "visitOrder" : 1,
+      "reason" : "맑은 날 풍력발전기 전망과 사진 촬영을 즐기기 좋고, 이후 동부 오름과 가까워 동선을 잇기 좋습니다."
+    }, {
+      "placeId" : 2,
+      "dayNumber" : 1,
+      "visitOrder" : 2,
+      "reason" : "앞선 풍력단지와 약 1km 거리라 이동이 적으며, 화창한 날 여유롭게 걷기 좋은 오름입니다."
+    }, {
+      "placeId" : 6,
+      "dayNumber" : 1,
+      "visitOrder" : 3,
+      "reason" : "첫날 마지막에는 실내 카페에서 감귤밭 풍경을 보며 쉬어 가도록 했습니다."
+    }, {
+      "placeId" : 9,
+      "dayNumber" : 2,
+      "visitOrder" : 1,
+      "reason" : "실내 카페에서 하루를 시작한 뒤 감귤밭으로 이동하는 구성입니다. 맑은 날에도 아기자기한 분위기에서 편히 머물 수 있습니다."
+    }, {
+      "placeId" : 4,
+      "dayNumber" : 2,
+      "visitOrder" : 2,
+      "reason" : "둘째 날 꼭 들르는 감귤밭으로, 맑은 날 햇살 아래 체험과 산책을 즐기기 좋습니다."
+    }, {
+      "placeId" : 1,
+      "dayNumber" : 2,
+      "visitOrder" : 3,
+      "reason" : "감귤밭에서 약 14km 떨어진 동부 오름으로 마무리해, 탁 트인 전경과 능선 산책을 즐길 수 있습니다."
+    }, {
+      "placeId" : 7,
+      "dayNumber" : 3,
+      "visitOrder" : 1,
+      "reason" : "요청한 대로 가시오름에서 시작합니다. 맑은 날 서남부 풍경을 조망하며 산책하기 좋습니다."
+    }, {
+      "placeId" : 8,
+      "dayNumber" : 3,
+      "visitOrder" : 2,
+      "reason" : "가시오름과 약 3km 거리라 부담 없이 이어 갈 수 있고, 실내 정원 분위기에서 쉬어 가기 좋습니다."
+    }, {
+      "placeId" : 5,
+      "dayNumber" : 3,
+      "visitOrder" : 3,
+      "reason" : "맑은 날 한적한 숲길 트레킹으로 일정을 마무리합니다. 앞선 서남부 일정과 연결해 자연 풍경을 이어 즐기기 좋습니다."
+    } ]
+  },
+  "error" : null
+}

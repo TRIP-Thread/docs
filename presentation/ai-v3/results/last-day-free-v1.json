@@ -1,0 +1,62 @@
+{
+  "id" : "last-day-free",
+  "version" : "v1",
+  "model" : "gpt-6-luna",
+  "calls" : 3,
+  "elapsedMs" : 7257,
+  "matched" : 5,
+  "possible" : 6,
+  "violations" : [ 4 ],
+  "extracted" : [ ],
+  "output" : {
+    "title" : "제주 동부에서 서부로 이어지는 3일 일정",
+    "summaryReason" : "등록된 장소를 좌표와 분류에 따라 가까운 곳끼리 묶어 이동을 줄였습니다. 셋째 날은 비워 두고, 첫날은 나비정원 방문으로 마무리하며 둘째 날에는 카페를 포함했습니다.",
+    "visits" : [ {
+      "placeId" : 1,
+      "dayNumber" : 1,
+      "visitOrder" : 1,
+      "reason" : "동부 쪽 오름에서 일정을 시작해 인근 명소로 이어갑니다."
+    }, {
+      "placeId" : 2,
+      "dayNumber" : 1,
+      "visitOrder" : 2,
+      "reason" : "첫 방문지에서 가까운 오름으로 이동해 동부 일대를 둘러봅니다."
+    }, {
+      "placeId" : 3,
+      "dayNumber" : 1,
+      "visitOrder" : 3,
+      "reason" : "가세오름과 가까워 함께 방문하기 좋습니다."
+    }, {
+      "placeId" : 7,
+      "dayNumber" : 1,
+      "visitOrder" : 4,
+      "reason" : "동부 일정 뒤 서쪽으로 이동해 방문하고, 감귤밭보다 먼저 들릅니다."
+    }, {
+      "placeId" : 8,
+      "dayNumber" : 1,
+      "visitOrder" : 5,
+      "reason" : "가시오름과 가까운 카페에서 첫날 일정을 마무리합니다."
+    }, {
+      "placeId" : 4,
+      "dayNumber" : 2,
+      "visitOrder" : 1,
+      "reason" : "서귀포 쪽 관광지 방문을 시작하며, 여행 전체 순서에서 가시오름보다 뒤에 배치했습니다."
+    }, {
+      "placeId" : 5,
+      "dayNumber" : 2,
+      "visitOrder" : 2,
+      "reason" : "감귤밭에서 멀지 않은 오름으로 이동합니다."
+    }, {
+      "placeId" : 6,
+      "dayNumber" : 2,
+      "visitOrder" : 3,
+      "reason" : "인근 카페에서 쉬어 가며 둘째 날을 마무리합니다."
+    }, {
+      "placeId" : 9,
+      "dayNumber" : 2,
+      "visitOrder" : 4,
+      "reason" : "서쪽 방향으로 이동해 카페에 들르며 일정을 마칩니다."
+    } ]
+  },
+  "error" : null
+}

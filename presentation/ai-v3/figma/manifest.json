@@ -1,0 +1,15 @@
+{
+  "name": "TRIP Thread · AI 일정 발표 2장",
+  "id": "1582160417423862211",
+  "api": "1.0.0",
+  "main": "code.js",
+  "editorType": [
+    "figma"
+  ],
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": [
+      "none"
+    ]
+  }
+}

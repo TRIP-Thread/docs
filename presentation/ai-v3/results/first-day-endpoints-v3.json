@@ -1,0 +1,92 @@
+{
+  "id" : "first-day-endpoints",
+  "version" : "v3",
+  "model" : "gpt-6-luna",
+  "calls" : 4,
+  "elapsedMs" : 8356,
+  "matched" : 5,
+  "possible" : 5,
+  "violations" : [ ],
+  "extracted" : [ {
+    "type" : "FIRST",
+    "day" : 1,
+    "placeId" : 5,
+    "otherPlaceId" : null,
+    "category" : null,
+    "count" : null
+  }, {
+    "type" : "LAST",
+    "day" : 1,
+    "placeId" : 6,
+    "otherPlaceId" : null,
+    "category" : null,
+    "count" : null
+  }, {
+    "type" : "MIN_CATEGORY",
+    "day" : 2,
+    "placeId" : null,
+    "otherPlaceId" : null,
+    "category" : "ATTRACTION",
+    "count" : 2
+  }, {
+    "type" : "INCLUDE",
+    "day" : 3,
+    "placeId" : 8,
+    "otherPlaceId" : null,
+    "category" : null,
+    "count" : null
+  }, {
+    "type" : "EXCLUDE",
+    "day" : 3,
+    "placeId" : 9,
+    "otherPlaceId" : null,
+    "category" : null,
+    "count" : null
+  } ],
+  "output" : {
+    "title" : "제주 남부·동부와 서부를 잇는 3일 여행",
+    "summaryReason" : "첫날은 각시바위오름에서 시작해 가까운 감따남에서 마무리합니다. 둘째 날은 동부권 관광지를 중심으로 둘러보고, 셋째 날은 서쪽의 나비정원을 포함하되 날쌘카페는 제외해 인접 장소끼리 묶었습니다.",
+    "visits" : [ {
+      "placeId" : 5,
+      "dayNumber" : 1,
+      "visitOrder" : 1,
+      "reason" : "요청한 대로 첫 방문지로 배치했습니다."
+    }, {
+      "placeId" : 6,
+      "dayNumber" : 1,
+      "visitOrder" : 2,
+      "reason" : "각시바위오름에서 비교적 가까워 이동을 줄이고, 요청한 대로 이날 일정을 마무리합니다."
+    }, {
+      "placeId" : 1,
+      "dayNumber" : 2,
+      "visitOrder" : 1,
+      "reason" : "동부권 오름 방문으로 둘째 날을 시작합니다."
+    }, {
+      "placeId" : 2,
+      "dayNumber" : 2,
+      "visitOrder" : 2,
+      "reason" : "가문이오름과 가까운 동부권 관광지입니다."
+    }, {
+      "placeId" : 3,
+      "dayNumber" : 2,
+      "visitOrder" : 3,
+      "reason" : "앞선 두 관광지와 함께 동부권에 모아 이동을 줄였습니다."
+    }, {
+      "placeId" : 4,
+      "dayNumber" : 2,
+      "visitOrder" : 4,
+      "reason" : "동부권 일정 뒤 남쪽 방향으로 이어 방문하기 적합합니다."
+    }, {
+      "placeId" : 7,
+      "dayNumber" : 3,
+      "visitOrder" : 1,
+      "reason" : "서쪽 지역의 관광지부터 둘러보고 나비정원으로 이어갑니다."
+    }, {
+      "placeId" : 8,
+      "dayNumber" : 3,
+      "visitOrder" : 2,
+      "reason" : "셋째 날 일정에 포함했으며, 인근 서쪽 지역에서 마무리하도록 배치했습니다."
+    } ]
+  },
+  "error" : null
+}

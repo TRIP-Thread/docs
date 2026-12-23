@@ -1,0 +1,63 @@
+{
+  "id" : "weather-rain-indoor-mix",
+  "mode" : "before",
+  "model" : "gpt-6-luna",
+  "calls" : 3,
+  "elapsedMs" : 9377,
+  "matched" : 6,
+  "possible" : 6,
+  "violations" : [ ],
+  "totalDistanceKm" : 73.27,
+  "extracted" : [ ],
+  "output" : {
+    "title" : "제주 동부에서 서부로 이어지는 3일 일정",
+    "summaryReason" : "동부의 오름과 풍력발전단지를 먼저 둘러보고, 비 예보가 있는 둘째 날에는 카페를 중심으로 쉬어 갑니다. 마지막 날에는 감귤밭을 포함해 서쪽으로 이동하며, 하루 최대 세 곳으로 일정을 구성했습니다.",
+    "visits" : [ {
+      "placeId" : 1,
+      "dayNumber" : 1,
+      "visitOrder" : 1,
+      "reason" : "맑은 날 야외 일정의 시작점으로 방문합니다."
+    }, {
+      "placeId" : 2,
+      "dayNumber" : 1,
+      "visitOrder" : 2,
+      "reason" : "가문이오름과 가까운 오름으로 묶어 이동을 줄입니다."
+    }, {
+      "placeId" : 3,
+      "dayNumber" : 1,
+      "visitOrder" : 3,
+      "reason" : "앞선 두 곳에서 멀지 않아 동부 야외 관광을 이어가기 좋습니다."
+    }, {
+      "placeId" : 6,
+      "dayNumber" : 2,
+      "visitOrder" : 1,
+      "reason" : "요청한 카페를 비 예보가 있는 날의 첫 일정으로 배치했습니다."
+    }, {
+      "placeId" : 8,
+      "dayNumber" : 2,
+      "visitOrder" : 2,
+      "reason" : "서쪽으로 이동하며 실내에서 쉬어 가기 좋습니다."
+    }, {
+      "placeId" : 9,
+      "dayNumber" : 2,
+      "visitOrder" : 3,
+      "reason" : "가까운 서쪽 지역의 카페로 마무리해 이동을 줄였습니다."
+    }, {
+      "placeId" : 4,
+      "dayNumber" : 3,
+      "visitOrder" : 1,
+      "reason" : "요청한 감귤밭을 마지막 날의 첫 방문지로 배치했습니다."
+    }, {
+      "placeId" : 5,
+      "dayNumber" : 3,
+      "visitOrder" : 2,
+      "reason" : "감귤밭에서 서쪽으로 이동하는 동선에 있는 오름입니다."
+    }, {
+      "placeId" : 7,
+      "dayNumber" : 3,
+      "visitOrder" : 3,
+      "reason" : "서쪽 일정의 끝에 배치해 하루 동선을 이어갑니다."
+    } ]
+  },
+  "error" : null
+}

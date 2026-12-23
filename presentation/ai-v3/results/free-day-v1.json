@@ -1,0 +1,57 @@
+{
+  "id" : "free-day",
+  "version" : "v1",
+  "model" : "gpt-6-luna",
+  "calls" : 3,
+  "elapsedMs" : 12385,
+  "matched" : 5,
+  "possible" : 6,
+  "violations" : [ 5 ],
+  "extracted" : [ ],
+  "output" : {
+    "title" : "제주 동부 오름에서 서부 카페까지 3일 여행",
+    "summaryReason" : "장소의 좌표를 고려해 동부와 남부·서부 권역을 나누어 이동을 줄였습니다. 등록된 장소를 일정에 배치했으며, 둘째 날은 비워 두었습니다.",
+    "visits" : [ {
+      "placeId" : 1,
+      "dayNumber" : 1,
+      "visitOrder" : 1,
+      "reason" : "첫 방문지로 배치해 동부 일정의 출발점으로 삼았습니다."
+    }, {
+      "placeId" : 2,
+      "dayNumber" : 1,
+      "visitOrder" : 2,
+      "reason" : "가문이오름에서 가까운 동부에 있어 다음으로 이동하기 좋습니다."
+    }, {
+      "placeId" : 3,
+      "dayNumber" : 1,
+      "visitOrder" : 3,
+      "reason" : "가세오름과 가까운 풍력발전단지를 이어 방문합니다."
+    }, {
+      "placeId" : 6,
+      "dayNumber" : 1,
+      "visitOrder" : 4,
+      "reason" : "동부 관광을 마친 뒤 남서쪽으로 이동해 카페에서 쉬어갑니다."
+    }, {
+      "placeId" : 4,
+      "dayNumber" : 3,
+      "visitOrder" : 1,
+      "reason" : "셋째 날 첫 일정으로 감귤밭을 방문합니다."
+    }, {
+      "placeId" : 9,
+      "dayNumber" : 3,
+      "visitOrder" : 2,
+      "reason" : "감귤밭에서 서쪽으로 이동하며 들르기 좋은 카페입니다."
+    }, {
+      "placeId" : 8,
+      "dayNumber" : 3,
+      "visitOrder" : 3,
+      "reason" : "서쪽 권역의 카페에서 마지막 일정을 마무리합니다."
+    }, {
+      "placeId" : 7,
+      "dayNumber" : 3,
+      "visitOrder" : 4,
+      "reason" : "서부 지역의 오름을 이어 방문하며 일정을 마칩니다."
+    } ]
+  },
+  "error" : null
+}

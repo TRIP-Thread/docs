@@ -1,0 +1,105 @@
+{
+  "id" : "rainy-final-day-vibe",
+  "mode" : "after",
+  "model" : "gpt-6-luna",
+  "calls" : 4,
+  "elapsedMs" : 8548,
+  "matched" : 6,
+  "possible" : 6,
+  "violations" : [ ],
+  "totalDistanceKm" : 33.37,
+  "extracted" : [ {
+    "type" : "MAX_CATEGORY",
+    "day" : 1,
+    "placeId" : null,
+    "otherPlaceId" : null,
+    "category" : "ATTRACTION",
+    "count" : 1
+  }, {
+    "type" : "MIN_CATEGORY",
+    "day" : 2,
+    "placeId" : null,
+    "otherPlaceId" : null,
+    "category" : "ATTRACTION",
+    "count" : 3
+  }, {
+    "type" : "PREFER_OUTDOOR",
+    "day" : 2,
+    "placeId" : null,
+    "otherPlaceId" : null,
+    "category" : null,
+    "count" : null
+  }, {
+    "type" : "BEFORE",
+    "day" : 2,
+    "placeId" : 5,
+    "otherPlaceId" : 6,
+    "category" : null,
+    "count" : null
+  }, {
+    "type" : "PREFER_INDOOR",
+    "day" : 3,
+    "placeId" : null,
+    "otherPlaceId" : null,
+    "category" : null,
+    "count" : null
+  }, {
+    "type" : "LAST",
+    "day" : 3,
+    "placeId" : 9,
+    "otherPlaceId" : null,
+    "category" : null,
+    "count" : null
+  } ],
+  "output" : {
+    "title" : "요청 조건과 동선을 반영한 여행 일정",
+    "summaryReason" : "AI가 해석한 복합 조건(장소·방문 수·순서·날씨·실내외)을 기준으로 서버가 최단 동선과 적합도를 고려해 방문 날짜와 순서를 보정했습니다.",
+    "visits" : [ {
+      "placeId" : 8,
+      "dayNumber" : 1,
+      "visitOrder" : 1,
+      "reason" : "1일 차 1번째로 요청 조건에 맞춰 배치했습니다."
+    }, {
+      "placeId" : 7,
+      "dayNumber" : 1,
+      "visitOrder" : 2,
+      "reason" : "1일 차 2번째로 직전 장소에서 직선거리 약 3.0km 동선과 요청 조건에 맞춰 배치했습니다."
+    }, {
+      "placeId" : 3,
+      "dayNumber" : 2,
+      "visitOrder" : 1,
+      "reason" : "2일 차 1번째로 맑은 날씨의 야외 일정을 고려해 요청 조건에 맞춰 배치했습니다."
+    }, {
+      "placeId" : 2,
+      "dayNumber" : 2,
+      "visitOrder" : 2,
+      "reason" : "2일 차 2번째로 직전 장소에서 직선거리 약 1.0km 동선과 맑은 날씨의 야외 일정을 고려해 요청 조건에 맞춰 배치했습니다."
+    }, {
+      "placeId" : 1,
+      "dayNumber" : 2,
+      "visitOrder" : 3,
+      "reason" : "2일 차 3번째로 직전 장소에서 직선거리 약 3.4km 동선과 맑은 날씨의 야외 일정을 고려해 요청 조건에 맞춰 배치했습니다."
+    }, {
+      "placeId" : 4,
+      "dayNumber" : 2,
+      "visitOrder" : 4,
+      "reason" : "2일 차 4번째로 직전 장소에서 직선거리 약 13.9km 동선과 맑은 날씨의 야외 일정을 고려해 요청 조건에 맞춰 배치했습니다."
+    }, {
+      "placeId" : 5,
+      "dayNumber" : 2,
+      "visitOrder" : 5,
+      "reason" : "2일 차 5번째로 직전 장소에서 직선거리 약 8.6km 동선과 맑은 날씨의 야외 일정을 고려해 요청 조건에 맞춰 배치했습니다."
+    }, {
+      "placeId" : 6,
+      "dayNumber" : 2,
+      "visitOrder" : 6,
+      "reason" : "2일 차 6번째로 직전 장소에서 직선거리 약 3.4km 동선과 요청 조건에 맞춰 배치했습니다."
+    }, {
+      "placeId" : 9,
+      "dayNumber" : 3,
+      "visitOrder" : 1,
+      "reason" : "3일 차 1번째로 비 날씨에 어울리는 실내 일정을 고려해 요청 조건에 맞춰 배치했습니다."
+    } ]
+  },
+  "error" : null
+}
