@@ -1,0 +1,22 @@
+{
+  "warnings": [],
+  "diagrams": [
+    "diagram_06_aws_architecture_stage.png",
+    "diagram_08_screen_flow_stage.png",
+    "diagram_10_optimistic_lock_409_stage.png",
+    "diagram_11_spring_ai_pipeline_stage.png"
+  ],
+  "svg_sources": [
+    "cover_route.svg",
+    "diagram_06_aws_architecture_stage.svg",
+    "diagram_08_screen_flow_stage.svg",
+    "diagram_10_optimistic_lock_409_stage.svg",
+    "diagram_11_spring_ai_pipeline_stage.svg"
+  ],
+  "slide_size": {
+    "cx": "12192000",
+    "cy": "6858000",
+    "type": "screen16x9"
+  },
+  "verified_scripts": 15
+}
